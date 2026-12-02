@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_snc_onboard_x_task_dependency</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Validate Task Dependency</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+    // Update these two variable strings if your column names differ (e.g., 'parent_task', 'child_task')
+    var UPSTREAM_FIELD = 'upstream_task';
+    var DOWNSTREAM_FIELD = 'downstream_task';
+
+    var upstream = current.getValue(UPSTREAM_FIELD);
+    var downstream = current.getValue(DOWNSTREAM_FIELD);
+
+    if (!upstream || !downstream) {
+        return;
+    }
+
+    // 1. Block Self-Link (Upstream == Downstream)
+    if (upstream === downstream) {
+        gs.addErrorMessage('Upstream task and Downstream task cannot be the same.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // 2. Block Duplicate Links
+    var dup = new GlideRecord(current.getTableName());
+    dup.addQuery(UPSTREAM_FIELD, upstream);
+    dup.addQuery(DOWNSTREAM_FIELD, downstream);
+    dup.addQuery('sys_id', '!=', current.getUniqueValue());
+    dup.query();
+    if (dup.hasNext()) {
+        gs.addErrorMessage('This task dependency already exists.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // 3. Block Circular Dependencies (walk upstream from the proposed upstream task)
+    var queue = [upstream];
+    var visited = {};
+
+    while (queue.length > 0) {
+        var checkTask = queue.shift();
+
+        if (checkTask === downstream) {
+            gs.addErrorMessage('Circular dependency detected: this link creates a loop.');
+            current.setAbortAction(true);
+            return;
+        }
+
+        if (!visited[checkTask]) {
+            visited[checkTask] = true;
+            var gr = new GlideRecord(current.getTableName());
+            gr.addQuery(DOWNSTREAM_FIELD, checkTask);
+            gr.query();
+            while (gr.next()) {
+                var nextUpstream = gr.getValue(UPSTREAM_FIELD);
+                if (nextUpstream) {
+                    queue.push(nextUpstream);
+                }
+            }
+        }
+    }
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 13:54:57</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>6e4a00272d3453107f44796e7702be9e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Validate Task Dependency</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_6e4a00272d3453107f44796e7702be9e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 13:54:57</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=6e4a00272d3453107f44796e7702be9e"/>
+</record_update>

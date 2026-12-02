@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_index">
+    <sys_index action="INSERT_OR_UPDATE">
+        <access_method>btree</access_method>
+        <col_name_string>personal_email</col_name_string>
+        <index_col_name element="personal_email" name="x_snc_onboard_x_joiner">421c3a532d3813107f44796e7702beb7</index_col_name>
+        <logical_table_name>x_snc_onboard_x_joiner</logical_table_name>
+        <sys_class_name>sys_index</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2026-12-02 15:02:46</sys_created_on>
+        <sys_id>62f95ce32db453107f44796e7702be07</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_onboard_x_joiner</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_index_x_snc_onboard_x_joiner_personal_email</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-02 15:02:46</sys_updated_on>
+        <table display_value="Joiner" name="x_snc_onboard_x_joiner">b5c8290ba47813107f4452328a3065ef</table>
+        <unique_index>false</unique_index>
+    </sys_index>
+</record_update>

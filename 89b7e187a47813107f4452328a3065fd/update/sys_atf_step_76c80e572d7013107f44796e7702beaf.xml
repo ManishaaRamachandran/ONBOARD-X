@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Run Server Side Validation Script</description>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes>Test mandatory readiness gates and approval eligibility.</notes>
+        <order>1</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 04:32:04</sys_created_on>
+        <sys_id>76c80e572d7013107f44796e7702beaf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_atf_step_76c80e572d7013107f44796e7702beaf</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 04:32:04</sys_updated_on>
+        <table/>
+        <test display_value="ONBOARD-X Readiness Engine Test">1e2806172d7013107f44796e7702be8b</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=76c80e572d7013107f44796e7702beaf"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>76c80e572d7013107f44796e7702beaf</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 04:32:04</sys_created_on>
+        <sys_id>a39902d72d7013107f44796e7702be35</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 04:32:04</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>76c80e572d7013107f44796e7702beaf</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 04:32:04</sys_created_on>
+        <sys_id>6f9902d72d7013107f44796e7702be35</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 04:32:04</sys_updated_on>
+        <value>(function(outputs, steps, params, stepResult, assertEqual) {&#13;
+&#13;
+    var gates = [&#13;
+        {name:"Offer",applicable:true,completed:true},&#13;
+        {name:"Verification",applicable:true,completed:false},&#13;
+        {name:"Laptop",applicable:true,completed:false},&#13;
+        {name:"IT Access",applicable:true,completed:true},&#13;
+        {name:"Facilities",applicable:true,completed:true},&#13;
+        {name:"Payroll",applicable:true,completed:true},&#13;
+        {name:"Statutory",applicable:true,completed:true}&#13;
+    ];&#13;
+&#13;
+    var r = new ReadinessEngine().calculateReadiness(gates);&#13;
+&#13;
+    stepResult.setOutputMessage(&#13;
+        "Readiness: " + r.percentage +&#13;
+        "% | Approval: " + r.eligibleForApproval&#13;
+    );&#13;
+&#13;
+    return r.percentage === 71.43 &amp;&amp;&#13;
+           r.totalGates === 7 &amp;&amp;&#13;
+           r.completedGates === 5 &amp;&amp;&#13;
+           r.eligibleForApproval === false;&#13;
+&#13;
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+</record_update>

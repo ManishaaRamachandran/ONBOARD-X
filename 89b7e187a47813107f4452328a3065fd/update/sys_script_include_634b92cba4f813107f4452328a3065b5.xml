@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.ReadinessEngine</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Calculates employee readiness and validates mandatory onboarding gates.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>ReadinessEngine</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var ReadinessEngine = Class.create();
+
+ReadinessEngine.prototype = {
+
+    initialize: function() {
+    },
+
+    calculateReadiness: function(gates) {
+
+        var total = 0;
+        var completed = 0;
+        var pending = [];
+
+        for (var i = 0; i < gates.length; i++) {
+
+            if (gates[i].applicable === false) {
+                continue;
+            }
+
+            total++;
+
+            if (gates[i].completed === true) {
+                completed++;
+            } else {
+                pending.push(gates[i].name);
+            }
+        }
+
+        var percentage = total > 0
+            ? (completed / total) * 100
+            : 0;
+
+        percentage = Math.round(percentage * 100) / 100;
+
+        return {
+            totalGates: total,
+            completedGates: completed,
+            pendingGates: pending,
+            percentage: percentage,
+            eligibleForApproval:
+                total === 7 - gates.filter(function(g) {
+                    return g.applicable === false;
+                }).length &&
+                total > 0 &&
+                completed === total
+        };
+    },
+
+    type: 'ReadinessEngine'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 11:12:09</sys_created_on>
+        <sys_id>634b92cba4f813107f4452328a3065b5</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>ReadinessEngine</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_634b92cba4f813107f4452328a3065b5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 04:14:07</sys_updated_on>
+    </sys_script_include>
+</record_update>

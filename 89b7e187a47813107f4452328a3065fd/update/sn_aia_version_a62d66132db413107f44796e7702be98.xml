@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_version">
+    <sn_aia_version action="INSERT_OR_UPDATE">
+        <condition/>
+        <instructions>1. Understand the user's verification-related request.
+
+2. Identify the joiner using the provided Joiner Number. If the identifier is missing or ambiguous, request clarification.
+
+3. Retrieve the authorized joiner record using the configured ServiceNow tools.
+
+4. If the joiner record cannot be found or accessed, report the limitation and stop.
+
+5. Retrieve the verification requirements associated with the identified joiner.
+
+6. Identify applicable mandatory verification requirements that are pending, incomplete, rejected, or overdue.
+
+7. Compare available verification due dates with the current date and joining date. Do not invent missing dates or statuses.
+
+8. Identify outstanding verification requirements that could prevent day-one readiness.
+
+9. Recommend appropriate follow-up actions for each outstanding requirement, including document submission reminders, HR review, or escalation where applicable.
+
+10. Present a structured response containing:
+- Joiner Number
+- Joining date
+- Verification summary
+- Pending requirements
+- Rejected or incomplete requirements
+- Overdue requirements
+- Verification readiness blockers
+- Recommended follow-up actions
+
+11. If all applicable mandatory verification requirements are confirmed complete, report that no verification blockers were identified. Do not declare overall onboarding readiness.
+
+12. If information is unavailable or a tool fails, clearly report the limitation. Never fabricate results.
+
+13. Do not modify records, send notifications, or grant approvals. All recommendations require appropriate human review.</instructions>
+        <state>published</state>
+        <sys_class_name>sn_aia_version</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 07:07:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>a62d66132db413107f44796e7702be98</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>V1</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sn_aia_version_a62d66132db413107f44796e7702be98</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 07:07:22</sys_updated_on>
+        <target_id>c97a2a5b2d7413107f44796e7702bedd</target_id>
+        <target_table>sn_aia_agent</target_table>
+        <version_name>V1</version_name>
+        <version_number>1</version_number>
+    </sn_aia_version>
+</record_update>
