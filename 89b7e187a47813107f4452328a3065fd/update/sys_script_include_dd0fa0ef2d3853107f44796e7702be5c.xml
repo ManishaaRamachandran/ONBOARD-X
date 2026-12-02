@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.ONBOARDXEngine</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Central controller integrating readiness, dependency, freshness, risk and recovery engines.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>ONBOARDXEngine</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var ONBOARDXEngine = Class.create();
+
+ONBOARDXEngine.prototype = {
+
+    initialize: function() {
+
+        this.readinessEngine = new ReadinessEngine();
+
+        this.riskEngine = new RiskEngine();
+
+        this.dependencyEngine = new DependencyEngine();
+
+        this.freshnessCheck = new FreshnessCheck();
+
+        this.recoverySimulator = new RecoverySimulator();
+    },
+
+    evaluateEmployee: function(data) {
+
+        if (!data || !data.gates ||
+            !data.tasks || !data.evidence ||
+            typeof data.daysRemaining !== "number" ||
+            !isFinite(data.daysRemaining)) {
+
+            return {
+                success: false,
+                state: "not_evaluated",
+                reason: "Required onboarding data is missing",
+                dayOneReady: false
+            };
+        }
+
+        try {
+
+            // 1. Calculate readiness
+
+            var readiness =
+                this.readinessEngine.calculateReadiness(
+                    data.gates,
+                    data.workMode,
+                    data.statutoryRequired
+                );
+
+            // 2. Analyze dependencies
+
+            var dependencies =
+                this.dependencyEngine.analyzeDependencies(
+                    data.tasks
+                );
+
+            // 3. Check evidence freshness
+
+            var freshness =
+                this.freshnessCheck.checkEvidence(
+                    data.evidence
+                );
+
+            // 4. Evaluate employee risk
+
+            var risk = this.riskEngine.evaluateRisk({
+
+                readiness: readiness,
+
+                daysRemaining: data.daysRemaining,
+
+                verificationFailed:
+                    data.verificationFailed,
+
+                dependencyBlocked:
+                    dependencies.dependencyBlocked,
+
+                evidenceStale:
+                    freshness.evidenceStale,
+
+                slaBreached: data.slaBreached,
+
+                hrApproved: data.hrApproved
+            });
+
+            // 5. Identify recovery targets
+
+            var blockers = [];
+
+            var roots =
+                dependencies.rootBlockers || [];
+
+            for (var i = 0; i < roots.length; i++) {
+
+                this._addUnique(blockers, roots[i]);
+            }
+
+            if (blockers.length === 0) {
+
+                for (var j = 0;
+                     j < readiness.pendingGates.length;
+                     j++) {
+
+                    this._addUnique(
+                        blockers,
+                        readiness.pendingGates[j]
+                    );
+                }
+            }
+
+            if (freshness.evidenceStale === true) {
+
+                this._addUnique(
+                    blockers, "stale_evidence"
+                );
+            }
+
+            if (data.verificationFailed === true) {
+
+                this._addUnique(
+                    blockers, "verification"
+                );
+            }
+
+            // 6. Generate recovery recommendations
+
+            var recovery = [];
+
+            for (var k = 0; k < blockers.length; k++) {
+
+                recovery.push(
+                    this.recoverySimulator.generateOptions(
+                        blockers[k],
+                        data.daysRemaining
+                    )
+                );
+            }
+
+            // 7. Return the combined result
+
+            return {
+
+                success: true,
+
+                readinessScore: readiness.percentage,
+
+                totalGates: readiness.totalGates,
+
+                completedGates: readiness.completedGates,
+
+                pendingGates: readiness.pendingGates,
+
+                exemptGates: readiness.exemptGates,
+
+                state: risk.state,
+
+                riskReason: risk.reason,
+
+                daysRemaining: data.daysRemaining,
+
+                rootBlockers:
+                    dependencies.rootBlockers || [],
+
+                affectedTasks:
+                    dependencies.affectedTasks || [],
+
+                dependencyDetails: dependencies,
+
+                evidenceDetails: freshness,
+
+                recoveryRecommendations: recovery,
+
+                eligibleForApproval:
+                    risk.state === "awaiting_hr_approval",
+
+                dayOneReadyCandidate:
+                    risk.state === "ready",
+
+                dayOneReady: false
+            };
+
+        } catch (e) {
+
+            return {
+                success: false,
+                state: "not_evaluated",
+                reason: "Engine evaluation failed",
+                dayOneReady: false
+            };
+        }
+    },
+
+    _addUnique: function(array, value) {
+
+        if (array.indexOf(value) === -1) {
+
+            array.push(value);
+        }
+    },
+
+    type: 'ONBOARDXEngine'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 16:35:27</sys_created_on>
+        <sys_id>dd0fa0ef2d3853107f44796e7702be5c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ONBOARDXEngine</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_dd0fa0ef2d3853107f44796e7702be5c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 16:35:27</sys_updated_on>
+    </sys_script_include>
+</record_update>

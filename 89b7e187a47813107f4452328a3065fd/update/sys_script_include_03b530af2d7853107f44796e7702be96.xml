@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.VerificationDataService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Retrieves mandatory verification documents and validates evidence freshness.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>VerificationDataService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var VerificationDataService = Class.create();
+
+VerificationDataService.prototype = {
+
+    initialize: function() {
+
+        this.TABLE =
+            "x_snc_onboard_x_verification_document";
+
+        this.VALID_DAYS = 7;
+    },
+
+    getVerificationData: function(joinerId, requiredTypes) {
+
+        var total = 0;
+        var verified = 0;
+
+        var pending = [];
+        var rejected = [];
+        var overdue = [];
+        var evidence = [];
+        var missing = [];
+        var errors = [];
+
+        var foundTypes = {};
+
+        if (!joinerId) {
+            return {
+                success: false,
+                verificationComplete: false,
+                reason: "Joiner ID missing"
+            };
+        }
+
+        var gr = new GlideRecordSecure(this.TABLE);
+
+        var fields = [
+            "joiner",
+            "active",
+            "mandatory",
+            "document_type",
+            "verification_status",
+            "verified_on",
+            "verified_by",
+            "due_date"
+        ];
+
+        if (!gr.isValid()) {
+            return {
+                success: false,
+                verificationComplete: false,
+                reason: "Invalid verification table"
+            };
+        }
+
+        for (var i = 0; i < fields.length; i++) {
+
+            if (!gr.isValidField(fields[i])) {
+                return {
+                    success: false,
+                    verificationComplete: false,
+                    reason: "Missing field: " + fields[i]
+                };
+            }
+        }
+
+        gr.addQuery("joiner", joinerId);
+        gr.addQuery("active", true);
+        gr.addQuery("mandatory", true);
+        gr.query();
+
+        var today = new GlideDateTime()
+            .getDate().getValue();
+
+        while (gr.next()) {
+
+            for (var j = 0; j < fields.length; j++) {
+
+                if (!gr.getElement(fields[j]).canRead()) {
+                    return {
+                        success: false,
+                        verificationComplete: false,
+                        reason: "Document field access denied"
+                    };
+                }
+            }
+
+            var type = gr.getValue("document_type");
+
+            var status =
+                gr.getValue("verification_status");
+
+            var verifiedOn =
+                gr.getValue("verified_on");
+
+            var verifiedBy =
+                gr.getValue("verified_by");
+
+            var dueDate =
+                gr.getValue("due_date");
+
+            total++;
+
+            if (!type) {
+                errors.push("Document type missing");
+                continue;
+            }
+
+            foundTypes[type] = true;
+
+            if (status === "verified") {
+
+                if (verifiedOn && verifiedBy) {
+
+                    verified++;
+
+                    evidence.push({
+                        name: type,
+                        applicable: true,
+                        completed: true,
+                        verifiedAt: verifiedOn,
+                        validDays: this.VALID_DAYS,
+                        contradictory: false
+                    });
+
+                } else {
+
+                    pending.push(type);
+
+                    errors.push(
+                        "Verification evidence missing: " + type
+                    );
+                }
+
+            } else if (status === "rejected") {
+
+                rejected.push(type);
+
+            } else {
+
+                pending.push(type);
+
+                if (status !== "pending" &&
+                    status !== "missing" &&
+                    status !== "submitted" &&
+                    status !== "under_review") {
+
+                    errors.push(
+                        "Unknown verification status"
+                    );
+                }
+            }
+
+            if (status !== "verified" &&
+                dueDate && dueDate < today) {
+
+                overdue.push(type);
+            }
+        }
+
+        var policyConfirmed =
+            Array.isArray(requiredTypes) &&
+            requiredTypes.length > 0;
+
+        if (policyConfirmed) {
+
+            for (var k = 0; k < requiredTypes.length; k++) {
+
+                if (!foundTypes[requiredTypes[k]]) {
+
+                    missing.push(requiredTypes[k]);
+                }
+            }
+        }
+
+        var freshness = {
+            evidenceStale: false
+        };
+
+        if (evidence.length > 0) {
+
+            freshness =
+                new FreshnessCheck().checkEvidence(evidence);
+        }
+
+        var documentsComplete =
+            total > 0 &&
+            verified === total &&
+            rejected.length === 0 &&
+            pending.length === 0 &&
+            missing.length === 0 &&
+            errors.length === 0;
+
+        return {
+
+            success: errors.length === 0,
+
+            totalDocuments: total,
+
+            verifiedDocuments: verified,
+
+            pendingDocuments: pending,
+
+            rejectedDocuments: rejected,
+
+            missingDocuments: missing,
+
+            overdueDocuments: overdue,
+
+            verificationFailed:
+                rejected.length > 0,
+
+            evidenceStale:
+                freshness.evidenceStale === true ||
+                errors.length > 0,
+
+            policyConfirmed: policyConfirmed,
+
+            verificationComplete:
+                documentsComplete &&
+                policyConfirmed &&
+                freshness.evidenceStale === false,
+
+            evidence: evidence,
+
+            freshnessDetails: freshness,
+
+            errors: errors
+        };
+    },
+
+    type: 'VerificationDataService'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 17:06:53</sys_created_on>
+        <sys_id>03b530af2d7853107f44796e7702be96</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>VerificationDataService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_03b530af2d7853107f44796e7702be96</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 17:06:53</sys_updated_on>
+    </sys_script_include>
+</record_update>

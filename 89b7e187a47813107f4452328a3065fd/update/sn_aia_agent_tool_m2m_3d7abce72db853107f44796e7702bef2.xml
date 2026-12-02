@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m">
+    <sn_aia_agent_tool_m2m action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <agent display_value="ONBOARD X Verification Agent">c97a2a5b2d7413107f44796e7702bedd</agent>
+        <description>Retrieves verification document records associated with a specific Joiner using the Joiner Sys ID returned by the ONBOARD X Retrieve Joiner Records tool. Identifies pending, missing, submitted, under review, verified and rejected documents, including mandatory requirements, due dates and reminder tracking information. Use this tool only for read-only retrieval. Do not create, update, delete, approve or reject records. Do not disclose sensitive document contents or information beyond the requesting user's authorized access. Never invent a Joiner Sys ID or retrieve unrelated Joiner records.</description>
+        <display_mode>inline</display_mode>
+        <display_output>false</display_output>
+        <document_status/>
+        <entity>sn_aia_agent</entity>
+        <entity_id>c97a2a5b2d7413107f44796e7702bedd</entity_id>
+        <execution_mode>copilot</execution_mode>
+        <inputs>[{"name":"joiner_sys_id","value":"","description":"The unique 32-character ServiceNow Sys ID of the Joiner record returned by the ONBOARD X Retrieve Joiner Records tool. Use the exact Sys ID returned by Tool 1. Do not substitute the Joiner Name or Joiner Number.","mandatory":false},{"name":"crudInputs","value":{"operation":"lookup","table":{"value":"x_snc_onboard_x_verification_document","displayValue":"Verification Document"},"query":"joiner={{joiner_sys_id}}","returnFields":[{"name":"number","label":"Verification Number","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"number","sublabel":"number"},{"name":"document_type","label":"Document Type","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"document_type","sublabel":"document_type"},{"name":"verification_status","label":"Verification Status","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"verification_status","sublabel":"verification_status"},{"name":"mandatory","label":"Mandatory","type":"boolean","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"mandatory","sublabel":"mandatory"},{"name":"due_date","label":"Due Date","type":"glide_date","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"due_date","sublabel":"due_date"},{"name":"active","label":"Active","type":"boolean","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"active","sublabel":"active"},{"name":"last_reminder_sent","label":"Last Reminder Sent","type":"glide_date_time","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"last_reminder_sent","sublabel":"last_reminder_sent"},{"name":"reminder_count","label":"Reminder Count","type":"integer","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"reminder_count","sublabel":"reminder_count"}],"limit":"50","orderBy":"due_date","sortType":"a_to_z"},"description":"CRUD Input Variables. These are already pre-defined. Under no circumstances should you prompt the user for this information or attempt to change these values."}]</inputs>
+        <max_auto_executions>10</max_auto_executions>
+        <name>ONBOARD X Verification Document Lookup</name>
+        <output_transformation_strategy>none</output_transformation_strategy>
+        <post_message/>
+        <post_processing_script/>
+        <pre_message/>
+        <pre_run>false</pre_run>
+        <requires_text_refined_message>false</requires_text_refined_message>
+        <requires_widget_transformation>true</requires_widget_transformation>
+        <should_display_refined_message>false</should_display_refined_message>
+        <sys_class_name>sn_aia_agent_tool_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 17:24:43</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>3d7abce72db853107f44796e7702bef2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ONBOARD X Verification Document Lookup</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sn_aia_agent_tool_m2m_3d7abce72db853107f44796e7702bef2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 17:24:43</sys_updated_on>
+        <timeout/>
+        <tool display_value="ONBOARD X Verification Document Lookup">bd7abce72db853107f44796e7702beee</tool>
+        <tool_attributes>{}</tool_attributes>
+        <transformation_instructions/>
+        <widgets>db0e858eff62b210f465ffffffffff2c</widgets>
+    </sn_aia_agent_tool_m2m>
+</record_update>

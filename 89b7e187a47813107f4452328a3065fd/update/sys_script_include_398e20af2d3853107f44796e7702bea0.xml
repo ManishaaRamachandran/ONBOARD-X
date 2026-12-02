@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.RecoverySimulator</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Generates policy-safe recovery recommendations for blocked and delayed onboarding activities.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>RecoverySimulator</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var RecoverySimulator = Class.create();
+
+RecoverySimulator.prototype = {
+
+    initialize: function() {
+    },
+
+    generateOptions: function(blocker, daysRemaining) {
+
+        var options = [];
+
+        blocker = String(blocker || "").toLowerCase();
+
+        switch (blocker) {
+
+            case "offer":
+
+                options.push(this._createOption(
+                    "Confirm offer acceptance",
+                    "HR",
+                    1,
+                    "low",
+                    false
+                ));
+
+                break;
+
+            case "verification":
+
+                options.push(this._createOption(
+                    "Request missing documents",
+                    "HR",
+                    1,
+                    "low",
+                    false
+                ));
+
+                options.push(this._createOption(
+                    "Expedite verification review",
+                    "HR",
+                    2,
+                    "medium",
+                    true
+                ));
+
+                break;
+
+            case "laptop":
+
+                options.push(this._createOption(
+                    "Expedite laptop allocation",
+                    "IT",
+                    1,
+                    "low",
+                    false
+                ));
+
+                options.push(this._createOption(
+                    "Allocate approved temporary laptop",
+                    "IT",
+                    1,
+                    "medium",
+                    true
+                ));
+
+                break;
+
+            case "it_access":
+
+                options.push(this._createOption(
+                    "Expedite authorized access provisioning",
+                    "IT",
+                    1,
+                    "medium",
+                    true
+                ));
+
+                break;
+
+            case "facilities":
+
+                options.push(this._createOption(
+                    "Allocate alternative approved workspace",
+                    "Facilities",
+                    1,
+                    "medium",
+                    true
+                ));
+
+                break;
+
+            case "payroll":
+
+                options.push(this._createOption(
+                    "Escalate payroll setup",
+                    "Finance",
+                    2,
+                    "low",
+                    false
+                ));
+
+                break;
+
+            case "statutory":
+
+                options.push(this._createOption(
+                    "Escalate statutory enrolment review",
+                    "Finance",
+                    2,
+                    "medium",
+                    true
+                ));
+
+                break;
+
+            case "stale_evidence":
+
+                options.push(this._createOption(
+                    "Request evidence revalidation",
+                    "Responsible Department",
+                    1,
+                    "medium",
+                    true
+                ));
+
+                break;
+
+            default:
+
+                options.push(this._createOption(
+                    "Investigate unresolved blocker",
+                    "HR",
+                    1,
+                    "medium",
+                    true
+                ));
+        }
+
+        var validDeadline =
+            typeof daysRemaining === "number" &&
+            isFinite(daysRemaining);
+
+        if (validDeadline && daysRemaining <= 2) {
+
+            options.push(this._createOption(
+                "Review joining date rescheduling",
+                "HR",
+                3,
+                "high",
+                true
+            ));
+        }
+
+        for (var i = 0; i < options.length; i++) {
+
+            options[i].deadlineFeasible =
+                validDeadline
+                ? options[i].estimatedDays <= daysRemaining
+                : null;
+        }
+
+        return {
+            blocker: blocker,
+            daysRemaining: daysRemaining,
+            recoveryOptions: options,
+            totalOptions: options.length,
+            mandatoryGateBypass: false,
+            simulationOnly: true
+        };
+    },
+
+    _createOption: function(action, department,
+                            days, risk, approval) {
+
+        return {
+            action: action,
+            department: department,
+            estimatedDays: days,
+            riskLevel: risk,
+            approvalRequired: approval,
+            status: "proposed"
+        };
+    },
+
+    type: 'RecoverySimulator'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 16:33:18</sys_created_on>
+        <sys_id>398e20af2d3853107f44796e7702bea0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>RecoverySimulator</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_398e20af2d3853107f44796e7702bea0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 16:33:18</sys_updated_on>
+    </sys_script_include>
+</record_update>

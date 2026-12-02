@@ -4,13 +4,13 @@
             <element>number</element>
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 07:43:09</sys_created_on>
-            <sys_id>85cb698fa47813107f4452328a30652d</sys_id>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>cfa701272d3c53107f44796e7702be63</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 07:43:09</sys_updated_on>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -18,13 +18,13 @@
             <element>employee_name</element>
             <position>1</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 07:43:09</sys_created_on>
-            <sys_id>81cb698fa47813107f4452328a30652e</sys_id>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>c7a701272d3c53107f44796e7702be64</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 07:43:09</sys_updated_on>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -32,71 +32,183 @@
             <element>.begin_split</element>
             <position>2</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 07:43:09</sys_created_on>
-            <sys_id>89cb698fa47813107f4452328a30652e</sys_id>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>8fa701272d3c53107f44796e7702be64</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 07:43:09</sys_updated_on>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
             <sys_user/>
             <type>.begin_split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>candidate_id</element>
+            <element>.split</element>
             <position>3</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 07:43:09</sys_created_on>
-            <sys_id>81cb698fa47813107f4452328a30652f</sys_id>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>47a701272d3c53107f44796e7702be65</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 07:43:09</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>.split</element>
-            <position>4</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 07:43:09</sys_created_on>
-            <sys_id>89cb698fa47813107f4452328a30652f</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 07:43:09</sys_updated_on>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
             <sys_user/>
             <type>.split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>employee</element>
-            <position>5</position>
+            <position>4</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 07:43:09</sys_created_on>
-            <sys_id>81cb698fa47813107f4452328a306530</sys_id>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>0fa701272d3c53107f44796e7702be65</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 07:43:09</sys_updated_on>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.end_split</element>
-            <position>6</position>
+            <position>5</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 07:43:09</sys_created_on>
-            <sys_id>89cb698fa47813107f4452328a306530</sys_id>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>c3a701272d3c53107f44796e7702be66</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 07:43:09</sys_updated_on>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
             <sys_user/>
             <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>department</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>8ba701272d3c53107f44796e7702be66</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>joining_date</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>43a701272d3c53107f44796e7702be67</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>personal_email</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>0ba701272d3c53107f44796e7702be67</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>readiness_score</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>cfa701272d3c53107f44796e7702be67</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>readiness_state</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>87a701272d3c53107f44796e7702be68</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>role_designation</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>4fa701272d3c53107f44796e7702be68</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>stage</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>07a701272d3c53107f44796e7702be69</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>batch</element>
+            <position>13</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>dba701272d3c53107f44796e7702be69</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>location</element>
+            <position>14</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 18:22:26</sys_created_on>
+            <sys_id>93a701272d3c53107f44796e7702be6a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_snc_onboard_x_joiner" sys_domain="global" view="Default view">45cb698fa47813107f4452328a306528</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 18:22:26</sys_updated_on>
+            <sys_user/>
+            <type/>
         </sys_ui_element>
         <sys_ui_section action="INSERT_OR_UPDATE">
             <caption/>

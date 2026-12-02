@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.DecisionDataService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Retrieves employee recovery decisions and approval information.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DecisionDataService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var DecisionDataService = Class.create();
+
+DecisionDataService.prototype = {
+
+    initialize: function() {
+
+        this.TABLE =
+            "x_snc_onboard_x_decision_record";
+    },
+
+    getDecisionData: function(joinerId) {
+
+        var result = {
+            success: false,
+            totalDecisions: 0,
+            decisions: [],
+            errors: []
+        };
+
+        if (!joinerId) {
+
+            result.errors.push("Joiner ID missing");
+            return result;
+        }
+
+        var gr = new GlideRecordSecure(this.TABLE);
+
+        var fields = [
+            "joiner",
+            "number",
+            "blocked_task",
+            "option_chosen",
+            "approved_by",
+            "approved_on",
+            "actual_ready_date"
+        ];
+
+        if (!gr.isValid()) {
+
+            result.errors.push("Invalid Decision table");
+            return result;
+        }
+
+        for (var i = 0; i < fields.length; i++) {
+
+            if (!gr.isValidField(fields[i])) {
+
+                result.errors.push(
+                    "Missing field: " + fields[i]
+                );
+
+                return result;
+            }
+        }
+
+        gr.addQuery("joiner", joinerId);
+        gr.orderByDesc("sys_created_on");
+        gr.query();
+
+        while (gr.next()) {
+
+            for (var j = 0; j < fields.length; j++) {
+
+                if (!gr.getElement(fields[j]).canRead()) {
+
+                    result.errors.push(
+                        "Decision field access denied"
+                    );
+
+                    return result;
+                }
+            }
+
+            var approvedBy =
+                gr.getValue("approved_by");
+
+            var approvedOn =
+                gr.getValue("approved_on");
+
+            var decision = {
+
+                decisionId: gr.getUniqueValue(),
+
+                number: gr.getValue("number"),
+
+                blockedTask:
+                    gr.getValue("blocked_task"),
+
+                optionChosen:
+                    gr.getValue("option_chosen"),
+
+                approvalMetadataPresent:
+                    !!(approvedBy && approvedOn),
+
+                actualReadyDate:
+                    gr.getValue("actual_ready_date")
+            };
+
+            result.decisions.push(decision);
+
+            result.totalDecisions++;
+        }
+
+        result.success = result.errors.length === 0;
+
+        return result;
+    },
+
+    type: 'DecisionDataService'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 17:47:59</sys_created_on>
+        <sys_id>db9fb0a32df853107f44796e7702bef5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DecisionDataService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_db9fb0a32df853107f44796e7702bef5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 17:47:59</sys_updated_on>
+    </sys_script_include>
+</record_update>

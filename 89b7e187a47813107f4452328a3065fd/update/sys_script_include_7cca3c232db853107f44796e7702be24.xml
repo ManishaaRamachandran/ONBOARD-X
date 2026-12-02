@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.AssetDataService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Validates laptop and facilities asset allocation for employee readiness.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>AssetDataService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var AssetDataService = Class.create();
+
+AssetDataService.prototype = {
+
+    initialize: function() {
+
+        this.TABLE = "x_snc_onboard_x_asset";
+    },
+
+    getAssetData: function(joinerId) {
+
+        var result = {
+            success: false,
+            laptopAllocated: false,
+            laptopUnavailable: false,
+            seatAllocated: false,
+            accessCardDelivered: false,
+            vpnTokenDelivered: false,
+            laptopGatePassed: false,
+            totalAssets: 0,
+            pendingAssets: [],
+            unavailableAssets: [],
+            errors: []
+        };
+
+        if (!joinerId) {
+            result.errors.push("Joiner ID missing");
+            return result;
+        }
+
+        var gr = new GlideRecordSecure(this.TABLE);
+
+        var fields = [
+            "joiner",
+            "asset_type",
+            "status",
+            "asset_tag",
+            "assigned_date"
+        ];
+
+        if (!gr.isValid()) {
+            result.errors.push("Invalid Asset table");
+            return result;
+        }
+
+        for (var i = 0; i < fields.length; i++) {
+
+            if (!gr.isValidField(fields[i])) {
+
+                result.errors.push(
+                    "Missing field: " + fields[i]
+                );
+
+                return result;
+            }
+        }
+
+        gr.addQuery("joiner", joinerId);
+        gr.query();
+
+        var today = new GlideDateTime()
+            .getDate().getValue();
+
+        while (gr.next()) {
+
+            for (var j = 0; j < fields.length; j++) {
+
+                if (!gr.getElement(fields[j]).canRead()) {
+
+                    result.errors.push(
+                        "Asset field access denied"
+                    );
+
+                    return result;
+                }
+            }
+
+            result.totalAssets++;
+
+            var type = gr.getValue("asset_type");
+            var status = gr.getValue("status");
+            var tag = gr.getValue("asset_tag");
+            var assignedDate = gr.getValue("assigned_date");
+
+            if (type !== "laptop" &&
+                type !== "seat" &&
+                type !== "access_card" &&
+                type !== "vpn_token") {
+
+                result.errors.push("Unknown asset type");
+                continue;
+            }
+
+            if (status === "delivered") {
+
+                if (!tag || !assignedDate ||
+                    assignedDate > today) {
+
+                    result.errors.push(
+                        "Invalid allocation evidence: " + type
+                    );
+
+                    continue;
+                }
+
+                if (type === "laptop") {
+
+                    result.laptopAllocated = true;
+
+                } else if (type === "seat") {
+
+                    result.seatAllocated = true;
+
+                } else if (type === "access_card") {
+
+                    result.accessCardDelivered = true;
+
+                } else if (type === "vpn_token") {
+
+                    result.vpnTokenDelivered = true;
+                }
+
+            } else if (status === "unavailable") {
+
+                result.unavailableAssets.push(type);
+
+                if (type === "laptop") {
+
+                    result.laptopUnavailable = true;
+                }
+
+            } else if (status === "requested" ||
+                       status === "in_stock" ||
+                       status === "assigned") {
+
+                result.pendingAssets.push(type);
+
+            } else {
+
+                result.errors.push("Unknown asset status");
+            }
+        }
+
+        if (result.laptopAllocated &&
+            result.laptopUnavailable) {
+
+            result.errors.push(
+                "Conflicting laptop allocation records"
+            );
+        }
+
+        result.success = result.errors.length === 0;
+
+        result.laptopGatePassed =
+            result.success &&
+            result.laptopAllocated &&
+            !result.laptopUnavailable;
+
+        return result;
+    },
+
+    type: 'AssetDataService'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 17:26:41</sys_created_on>
+        <sys_id>7cca3c232db853107f44796e7702be24</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AssetDataService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_7cca3c232db853107f44796e7702be24</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 17:26:41</sys_updated_on>
+    </sys_script_include>
+</record_update>

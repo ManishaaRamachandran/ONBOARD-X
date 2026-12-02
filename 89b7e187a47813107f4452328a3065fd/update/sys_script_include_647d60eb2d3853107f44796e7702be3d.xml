@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.RiskEngine</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Identifies onboarding risks, blocked employees, delays and readiness approval status.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>RiskEngine</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var RiskEngine = Class.create();
+
+RiskEngine.prototype = {
+
+    initialize: function() {
+    },
+
+    evaluateRisk: function(data) {
+
+        var state = "not_evaluated";
+        var reason = "";
+
+        if (!data || !data.readiness ||
+            data.readiness.errors.length > 0 ||
+            typeof data.daysRemaining !== "number" ||
+            !isFinite(data.daysRemaining)) {
+
+            return {
+                state: "not_evaluated",
+                reason: "Required onboarding data is missing or invalid"
+            };
+        }
+
+        var readiness = data.readiness;
+
+        if (data.verificationFailed === true) {
+
+            state = "blocked";
+            reason = "Background verification failed";
+
+        } else if (data.dependencyBlocked === true) {
+
+            state = "blocked";
+            reason = "Critical dependency is blocked";
+
+        } else if (data.evidenceStale === true) {
+
+            state = "needs_revalidation";
+            reason = "Verification evidence has expired";
+
+        } else if (data.daysRemaining < 0 &&
+                   readiness.pendingGates.length > 0) {
+
+            state = "delayed";
+            reason = "Joining date passed with incomplete gates";
+
+        } else if (data.slaBreached === true) {
+
+            state = "at_risk";
+            reason = "Mandatory activity SLA breached";
+
+        } else if (readiness.eligibleForApproval === true &&
+                   data.verificationFailed === false &&
+                   data.dependencyBlocked === false &&
+                   data.evidenceStale === false &&
+                   data.slaBreached === false) {
+
+            if (data.hrApproved === true) {
+
+                state = "ready";
+                reason = "All gates completed and HR approved";
+
+            } else {
+
+                state = "awaiting_hr_approval";
+                reason = "Final HR approval is pending";
+            }
+
+        } else if (readiness.pendingGates.length === 0) {
+
+            state = "not_evaluated";
+            reason = "Risk validation information is incomplete";
+
+        } else if (data.daysRemaining <= 3) {
+
+            state = "at_risk";
+            reason = "Joining date approaching with pending gates";
+
+        } else {
+
+            state = "on_track";
+            reason = "Onboarding is progressing";
+        }
+
+        return {
+            state: state,
+            reason: reason,
+            readinessScore: readiness.percentage,
+            pendingGates: readiness.pendingGates,
+            daysRemaining: data.daysRemaining
+        };
+    },
+
+    type: 'RiskEngine'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 16:28:47</sys_created_on>
+        <sys_id>647d60eb2d3853107f44796e7702be3d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>RiskEngine</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_647d60eb2d3853107f44796e7702be3d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 16:28:47</sys_updated_on>
+    </sys_script_include>
+</record_update>

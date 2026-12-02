@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m">
+    <sn_aia_agent_tool_m2m action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <agent display_value="ONBOARD X Verification Agent">c97a2a5b2d7413107f44796e7702bedd</agent>
+        <description>Retrieve authorized ONBOARD-X joiner records to identify onboarding and verification status. Use this tool only for read-only retrieval of relevant joiner information. Retrieve only the minimum necessary information for the requested joiner. Do not create, update, delete, or approve records. Do not disclose sensitive personal information or verification documents.</description>
+        <display_mode>inline</display_mode>
+        <display_output>false</display_output>
+        <document_status/>
+        <entity>sn_aia_agent</entity>
+        <entity_id>c97a2a5b2d7413107f44796e7702bedd</entity_id>
+        <execution_mode>copilot</execution_mode>
+        <inputs>[{"name":"joiner_number","value":"","description":"Unique Joiner Number provided by the user to identify the requested joiner record.","mandatory":false},{"name":"crudInputs","value":{"operation":"lookup","table":{"value":"x_snc_onboard_x_joiner","displayValue":"Joiner"},"query":"number={{joiner_number}}","returnFields":[{"name":"employee_name","label":"Joiner Name","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"employee_name","sublabel":"employee_name"},{"name":"number","label":"Number","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"number","sublabel":"number"},{"name":"sys_id","label":"Sys ID","type":"GUID","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"sys_id","sublabel":"sys_id"}],"limit":"1","orderBy":"","sortType":""},"description":"CRUD Input Variables. These are already pre-defined. Under no circumstances should you prompt the user for this information or attempt to change these values."}]</inputs>
+        <max_auto_executions>10</max_auto_executions>
+        <name>ONBOARD X Retrieve Joiner Records</name>
+        <output_transformation_strategy>none</output_transformation_strategy>
+        <post_message/>
+        <post_processing_script/>
+        <pre_message/>
+        <pre_run>false</pre_run>
+        <requires_text_refined_message>false</requires_text_refined_message>
+        <requires_widget_transformation>true</requires_widget_transformation>
+        <should_display_refined_message>false</should_display_refined_message>
+        <sys_class_name>sn_aia_agent_tool_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 17:24:43</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>fd7abce72db853107f44796e7702be12</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ONBOARD X Retrieve Joiner Records</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sn_aia_agent_tool_m2m_fd7abce72db853107f44796e7702be12</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 17:24:43</sys_updated_on>
+        <timeout/>
+        <tool display_value="ONBOARD X Retrieve Joiner Records">ad7abce72db853107f44796e7702be0b</tool>
+        <tool_attributes>{}</tool_attributes>
+        <transformation_instructions/>
+        <widgets>db0e858eff62b210f465ffffffffff2c</widgets>
+    </sn_aia_agent_tool_m2m>
+</record_update>

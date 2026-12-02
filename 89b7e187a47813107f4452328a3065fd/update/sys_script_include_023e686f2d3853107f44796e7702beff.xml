@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.FreshnessCheck</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Detects stale, missing, invalid and contradictory onboarding evidence.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>FreshnessCheck</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var FreshnessCheck = Class.create();
+
+FreshnessCheck.prototype = {
+
+    initialize: function() {
+    },
+
+    checkEvidence: function(evidence) {
+
+        var stale = [];
+        var fresh = [];
+        var missing = [];
+        var invalid = [];
+
+        if (!evidence || evidence.length === 0) {
+
+            return {
+                evidenceStale: true,
+                reason: "Required evidence is missing"
+            };
+        }
+
+        var now = new GlideDateTime();
+        var currentTime = Number(now.getNumericValue());
+
+        for (var i = 0; i < evidence.length; i++) {
+
+            var item = evidence[i];
+
+            if (item.applicable === false) {
+                continue;
+            }
+
+            if (item.contradictory === true) {
+
+                invalid.push(item.name);
+                continue;
+            }
+
+            if (!item.verifiedAt ||
+                item.completed !== true) {
+
+                missing.push(item.name);
+                continue;
+            }
+
+            if (typeof item.validDays !== "number" ||
+                !isFinite(item.validDays) ||
+                item.validDays <= 0) {
+
+                invalid.push(item.name);
+                continue;
+            }
+
+            try {
+
+                var verified = new GlideDateTime(
+                    item.verifiedAt
+                );
+
+                if (!verified.isValid()) {
+
+                    invalid.push(item.name);
+                    continue;
+                }
+
+                var verifiedTime =
+                    Number(verified.getNumericValue());
+
+                var age = (currentTime - verifiedTime)
+                    / 86400000;
+
+                if (!isFinite(age) || age < 0) {
+
+                    invalid.push(item.name);
+
+                } else if (age > item.validDays) {
+
+                    stale.push(item.name);
+
+                } else {
+
+                    fresh.push(item.name);
+                }
+
+            } catch (e) {
+
+                invalid.push(item.name);
+            }
+        }
+
+        return {
+
+            freshEvidence: fresh,
+
+            staleEvidence: stale,
+
+            missingEvidence: missing,
+
+            invalidEvidence: invalid,
+
+            evidenceStale:
+                stale.length > 0 ||
+                missing.length > 0 ||
+                invalid.length > 0 ||
+                fresh.length === 0,
+
+            reason: "Evidence validation completed"
+        };
+    },
+
+    type: 'FreshnessCheck'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 16:32:01</sys_created_on>
+        <sys_id>023e686f2d3853107f44796e7702beff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FreshnessCheck</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_023e686f2d3853107f44796e7702beff</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 16:32:01</sys_updated_on>
+    </sys_script_include>
+</record_update>
