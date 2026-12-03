@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.OnboardXPortalHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>OnboardXPortalHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var OnboardXPortalHelper = Class.create();
+OnboardXPortalHelper.prototype = {
+    initialize: function() {
+        this.TASK = 'x_snc_onboard_x_onboarding_task';
+        this.READY = 'x_snc_onboard_x_readiness';
+        this.JOINER = 'x_snc_onboard_x_joiner';
+    },
+
+    // Find the joiner record linked to a user
+    getJoinerForUser: function(userId) {
+        var j = new GlideRecord(this.JOINER);
+        j.addQuery('employee', userId || gs.getUserID());
+        j.setLimit(1);
+        j.query();
+        return j.next() ? j.getUniqueValue() : '';
+    },
+
+    // Returns everything the home page needs
+    getSummary: function(userId) {
+        var joinerId = this.getJoinerForUser(userId);
+        var result = {
+            found: false, percent: 0, done: 0, total: 0,
+            readiness: 'not_evaluated', reason: '', blocking: '',
+            nextTask: '', nextDue: '', daysToJoin: ''
+        };
+        if (!joinerId) return result;
+        result.found = true;
+
+        // Progress = completed mandatory / total mandatory
+        var total = new GlideAggregate(this.TASK);
+        total.addQuery('onboarding', joinerId);
+        total.addQuery('mandatory', true);
+        total.addQuery('status', '!=', 'cancelled');
+        total.addAggregate('COUNT');
+        total.query();
+        if (total.next()) result.total = parseInt(total.getAggregate('COUNT'), 10);
+
+        var done = new GlideAggregate(this.TASK);
+        done.addQuery('onboarding', joinerId);
+        done.addQuery('mandatory', true);
+        done.addQuery('status', 'completed');
+        done.addAggregate('COUNT');
+        done.query();
+        if (done.next()) result.done = parseInt(done.getAggregate('COUNT'), 10);
+
+        result.percent = result.total ? Math.round(100 * result.done / result.total) : 0;
+
+        // Latest readiness row
+        var r = new GlideRecord(this.READY);
+        r.addQuery('onboarding', joinerId);
+        r.orderByDesc('last_calculated');
+        r.setLimit(1);
+        r.query();
+        if (r.next()) {
+            result.readiness = r.getValue('risk_level');
+            result.reason = r.getValue('reason') || '';
+            result.blocking = r.blocking_item.getDisplayValue() || '';
+        }
+
+        // Next pending task
+        var n = new GlideRecord(this.TASK);
+        n.addQuery('onboarding', joinerId);
+        n.addQuery('status', 'NOT IN', 'completed,cancelled');
+        n.orderBy('due_date');
+        n.setLimit(1);
+        n.query();
+        if (n.next()) {
+            result.nextTask = n.getValue('portal_label') || n.getValue('task');
+            result.nextDue = n.getValue('due_date');
+        }
+
+        // Days to joining
+        var jr = new GlideRecord(this.JOINER);
+        if (jr.get(joinerId) && jr.getValue('joining_date')) {
+            var jd = new GlideDateTime(jr.getValue('joining_date'));
+            var diff = gs.dateDiff(new GlideDateTime().getDisplayValue(), jd.getDisplayValue(), true);
+            result.daysToJoin = Math.ceil(parseInt(diff, 10) / 86400);
+        }
+        return result;
+    },
+
+    type: 'OnboardXPortalHelper'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 15:44:37</sys_created_on>
+        <sys_id>7decad3b2c7853107f448119a4a48435</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>OnboardXPortalHelper</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_7decad3b2c7853107f448119a4a48435</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 15:44:37</sys_updated_on>
+    </sys_script_include>
+</record_update>

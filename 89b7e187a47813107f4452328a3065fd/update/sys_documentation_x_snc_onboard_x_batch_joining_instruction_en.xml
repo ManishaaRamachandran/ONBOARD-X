@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="joining_instruction" label="Joining instruction" language="en" table="x_snc_onboard_x_batch">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>joining_instruction</element>
+            <help/>
+            <hint/>
+            <label>Joining instruction</label>
+            <language>en</language>
+            <name>x_snc_onboard_x_batch</name>
+            <plural>Joining instructions</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 14:10:43</sys_created_on>
+            <sys_id>f1a711bf2cb453107f448119a4a48433</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Joining instruction</sys_name>
+            <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+            <sys_update_name>sys_documentation_x_snc_onboard_x_batch_joining_instruction_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 14:10:43</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>
