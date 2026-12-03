@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.GateDataService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Normalizes mandatory onboarding gate statuses for the Readiness Engine.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>GateDataService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var GateDataService = Class.create();
+
+GateDataService.prototype = {
+
+    initialize: function() {
+
+		this.compatibilityUtil =
+    new ReadinessCompatibilityUtil();
+
+        this.TABLE =
+            "x_snc_onboard_x_onboarding_task";
+
+        this.requiredGates = [
+            "offer",
+            "verification",
+            "laptop",
+            "it_access",
+            "facilities",
+            "payroll",
+            "statutory"
+        ];
+    },
+
+    getTaskData: function(joinerId) {
+
+        var types = [
+            "document",
+            "Verification",
+            "Laptop",
+            "Access",
+            "Facilities",
+            "Payroll",
+            "Statutory",
+            "Induction"
+        ];
+
+        var summary = {};
+
+        for (var i = 0; i < types.length; i++) {
+
+            summary[types[i]] = {
+                total: 0,
+                completed: 0,
+                overdue: 0
+            };
+        }
+
+        if (!joinerId) {
+
+            return {
+                success: false,
+                reason: "Joiner ID missing"
+            };
+        }
+
+        var gr = new GlideRecordSecure(this.TABLE);
+
+        if (!gr.isValid() ||
+            !gr.isValidField("joiner") ||
+            !gr.isValidField("task_type") ||
+            !gr.isValidField("status") ||
+            !gr.isValidField("due_date")) {
+
+            return {
+                success: false,
+                reason: "Invalid task table configuration"
+            };
+        }
+
+        gr.addQuery("joiner", joinerId);
+        gr.query();
+
+        var today = new GlideDateTime()
+            .getDate().getValue();
+
+        var count = 0;
+        var errors = [];
+
+        while (gr.next()) {
+
+            if (!gr.getElement("joiner").canRead() ||
+                !gr.getElement("task_type").canRead() ||
+                !gr.getElement("status").canRead() ||
+                !gr.getElement("due_date").canRead()) {
+
+                return {
+                    success: false,
+                    reason: "Task field access denied"
+                };
+            }
+
+            var type = this.compatibilityUtil.normalizeTaskType(
+    gr.getValue("task_type")
+);
+
+            var rawStatus = gr.getValue("status");
+
+            var status =
+                this._normalizeStatus(rawStatus);
+
+            var dueDate = gr.getValue("due_date");
+
+            count++;
+
+            if (!summary.hasOwnProperty(type)) {
+
+                errors.push("Unknown task type");
+
+                continue;
+            }
+
+            summary[type].total++;
+
+            if (!status) {
+
+                errors.push(
+                    "Unknown task status: " +
+                    rawStatus +
+                    " | Task ID: " +
+                    gr.getUniqueValue()
+                );
+
+                continue;
+            }
+
+            if (status === "completed") {
+
+                summary[type].completed++;
+
+            } else {
+
+                if (dueDate && dueDate < today) {
+
+                    summary[type].overdue++;
+                }
+            }
+        }
+
+        var taskGates = {
+
+            offer: false,
+
+            verification:
+                this._isComplete(summary.document) &&
+                this._isComplete(summary.Verification),
+
+            laptop:
+                this._isComplete(summary.Laptop),
+
+            it_access:
+                this._isComplete(summary.Access),
+
+            facilities:
+                this._isComplete(summary.Facilities),
+
+            payroll:
+                this._isComplete(summary.Payroll),
+
+            statutory:
+                this._isComplete(summary.Statutory)
+        };
+
+        var overdueTasks = [];
+
+        for (var j = 0; j < types.length; j++) {
+
+            var key = types[j];
+
+            if (key !== "Induction" &&
+                summary[key].overdue > 0) {
+
+                overdueTasks.push(key);
+            }
+        }
+
+        return {
+
+            success: count > 0 &&
+                     errors.length === 0,
+
+            taskCount: count,
+
+            taskGates: taskGates,
+
+            taskSummary: summary,
+
+            overdueTasks: overdueTasks,
+
+            hasOverdueTasks:
+                overdueTasks.length > 0,
+
+            errors: errors,
+
+            evidenceValidated: false
+        };
+    },
+
+    // Normalize task status values
+
+    _normalizeStatus: function(status) {
+
+    return this.compatibilityUtil.normalizeStatus(
+        status
+    );
+},
+
+    _isComplete: function(item) {
+
+        return item.total > 0 &&
+               item.completed === item.total;
+    },
+
+    buildGateData: function(records) {
+
+        var gates = {};
+        var pending = [];
+        var missing = [];
+        var errors = [];
+
+        records = records || {};
+
+        for (var i = 0;
+             i < this.requiredGates.length; i++) {
+
+            var key = this.requiredGates[i];
+
+            gates[key] = false;
+
+            if (!records.hasOwnProperty(key)) {
+
+                missing.push(key);
+                pending.push(key);
+
+                continue;
+            }
+
+            var record = records[key];
+
+            if (!record ||
+                typeof record.completed !== "boolean") {
+
+                errors.push("Invalid gate: " + key);
+
+                pending.push(key);
+
+                continue;
+            }
+
+            if (record.completed === true &&
+                record.verified === true &&
+                record.contradictory === false) {
+
+                gates[key] = true;
+
+            } else {
+
+                pending.push(key);
+            }
+        }
+
+        return {
+
+            gates: gates,
+
+            pendingGates: pending,
+
+            missingGates: missing,
+
+            errors: errors,
+
+            mappingComplete:
+                missing.length === 0 &&
+                errors.length === 0
+        };
+    },
+
+    type: 'GateDataService'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 16:39:50</sys_created_on>
+        <sys_id>f410f4632d7853107f44796e7702bec4</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>GateDataService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_f410f4632d7853107f44796e7702bec4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 18:18:13</sys_updated_on>
+    </sys_script_include>
+</record_update>

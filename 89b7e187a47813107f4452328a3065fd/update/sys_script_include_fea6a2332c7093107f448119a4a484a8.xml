@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDWorkflowService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Reusable HRSD workflow service for onboarding task management, deadline calculation, dependency creation, overdue detection and duplicate prevention.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDWorkflowService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDWorkflowService = Class.create();
+
+HRSDWorkflowService.prototype = {
+
+    initialize: function() {
+
+        this.JOINER = "x_snc_onboard_x_joiner";
+
+        this.TASK = "x_snc_onboard_x_onboarding_task";
+
+        this.DEP = "x_snc_onboard_x_task_dependency";
+
+        this.TEST_JOINER =
+            "dfa701272d3c53107f44796e7702bea2";
+    },
+
+    // =====================================
+    // 1. ONBOARDING TASK CONFIGURATION
+    // =====================================
+
+    getTaskConfiguration: function() {
+
+        return [
+
+            {
+                name: "Document Collection",
+                type: "document",
+                department: "HR",
+                priority: "high",
+                daysBefore: 7
+            },
+
+            {
+                name: "Background Verification",
+                type: "verification",
+                department: "HR",
+                priority: "high",
+                daysBefore: 5
+            },
+
+            {
+                name: "Laptop Allocation",
+                type: "laptop",
+                department: "IT",
+                priority: "high",
+                daysBefore: 3
+            },
+
+            {
+                name: "IT Access Provisioning",
+                type: "access",
+                department: "IT",
+                priority: "high",
+                daysBefore: 3
+            },
+
+            {
+                name: "Workspace Allocation",
+                type: "facilities",
+                department: "Facilities",
+                priority: "medium",
+                daysBefore: 2
+            },
+
+            {
+                name: "Payroll Setup",
+                type: "payroll",
+                department: "Finance",
+                priority: "high",
+                daysBefore: 1
+            },
+
+            {
+                name: "Employee Induction",
+                type: "induction",
+                department: "HR",
+                priority: "medium",
+                daysBefore: 0
+            }
+        ];
+    },
+
+    // =====================================
+    // 2. DEADLINE CALCULATION
+    // =====================================
+
+    calculateDueDate: function(joiningDate, daysBefore) {
+
+        if (!joiningDate ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(joiningDate)) {
+
+            throw new Error("Invalid joining date");
+        }
+
+        var date = new GlideDateTime(
+            joiningDate + " 00:00:00"
+        );
+
+        date.addDaysUTC(-daysBefore);
+
+        return date.getDate().getValue();
+    },
+
+    // =====================================
+    // 3. TASK DEPENDENCY CONFIGURATION
+    // =====================================
+
+    getDependencyConfiguration: function() {
+
+        return [
+
+            [
+                "Document Collection",
+                "Background Verification",
+                "hard_block"
+            ],
+
+            [
+                "Background Verification",
+                "Laptop Allocation",
+                "hard_block"
+            ],
+
+            [
+                "Background Verification",
+                "IT Access Provisioning",
+                "hard_block"
+            ],
+
+            [
+                "Laptop Allocation",
+                "Employee Induction",
+                "soft_block"
+            ],
+
+            [
+                "IT Access Provisioning",
+                "Employee Induction",
+                "soft_block"
+            ],
+
+            [
+                "Workspace Allocation",
+                "Employee Induction",
+                "soft_block"
+            ]
+        ];
+    },
+
+    // =====================================
+    // 4. INSPECT AND PREPARE WORKFLOW
+    // =====================================
+
+    prepareOnboarding: function(joinerId, applyChanges) {
+
+        var result = {
+
+            success: false,
+
+            dryRun: applyChanges !== true,
+
+            tasksFound: 0,
+
+            missingTasks: [],
+
+            duplicateTasks: [],
+
+            deadlineUpdates: [],
+
+            dependenciesExisting: 0,
+
+            dependenciesPlanned: [],
+
+            dependenciesCreated: 0,
+
+            deadlinesUpdated: 0,
+
+            warnings: [],
+
+            errors: []
+        };
+
+        try {
+
+            // Restrict development writes to test employee
+
+            if (applyChanges === true &&
+                joinerId !== this.TEST_JOINER) {
+
+                throw new Error(
+                    "Writes restricted to test Joiner"
+                );
+            }
+
+            var joiner = new GlideRecordSecure(
+                this.JOINER
+            );
+
+            if (!joiner.get(joinerId)) {
+
+                throw new Error("Joiner not found");
+            }
+
+            var joiningDate =
+                joiner.getValue("joining_date");
+
+            if (!joiningDate) {
+
+                throw new Error("Joining date missing");
+            }
+
+            var config = this.getTaskConfiguration();
+
+            var taskMap = {};
+
+            // Inspect required onboarding tasks
+
+            for (var i = 0; i < config.length; i++) {
+
+                var item = config[i];
+
+                var task = new GlideRecordSecure(
+                    this.TASK
+                );
+
+                task.addQuery("joiner", joinerId);
+
+                task.addQuery("task", item.name);
+
+                task.query();
+
+                var matches = [];
+
+                while (task.next()) {
+
+                    matches.push({
+
+                        id: task.getUniqueValue(),
+
+                        dueDate: task.getValue("due_date"),
+
+                        status: task.getValue("status"),
+
+                        type: task.getValue("task_type"),
+
+                        assignedTo: task.getValue("assigned_to")
+                    });
+                }
+
+                result.tasksFound += matches.length;
+
+                if (matches.length === 0) {
+
+                    result.missingTasks.push(item.name);
+
+                    continue;
+                }
+
+                if (matches.length > 1) {
+
+                    result.duplicateTasks.push({
+
+                        task: item.name,
+
+                        count: matches.length
+                    });
+
+                    continue;
+                }
+
+                var record = matches[0];
+
+                if (this._normalize(record.type) !==
+                    item.type) {
+
+                    result.errors.push(
+                        "Task type mismatch: " + item.name
+                    );
+
+                    continue;
+                }
+
+                taskMap[item.name] = record.id;
+
+                // Fill missing deadlines only
+
+                if (!record.dueDate) {
+
+                    result.deadlineUpdates.push({
+
+                        taskId: record.id,
+
+                        task: item.name,
+
+                        dueDate: this.calculateDueDate(
+                            joiningDate,
+                            item.daysBefore
+                        )
+                    });
+                }
+
+                if (!record.assignedTo) {
+
+                    result.warnings.push(
+                        "Assignment required: " + item.name
+                    );
+                }
+            }
+
+            // Prepare dependencies
+
+            var dependencies =
+                this.getDependencyConfiguration();
+
+            for (var j = 0;
+                 j < dependencies.length;
+                 j++) {
+
+                var rule = dependencies[j];
+
+                var upstream = taskMap[rule[0]];
+
+                var downstream = taskMap[rule[1]];
+
+                if (!upstream || !downstream) {
+
+                    result.warnings.push(
+                        "Dependency skipped: " +
+                        rule[0] + " -> " + rule[1]
+                    );
+
+                    continue;
+                }
+
+                var dep = new GlideRecordSecure(
+                    this.DEP
+                );
+
+                dep.addQuery(
+                    "upstream_task",
+                    upstream
+                );
+
+                dep.addQuery(
+                    "downstream_task",
+                    downstream
+                );
+
+                dep.query();
+
+                var count = 0;
+
+                var correct = false;
+
+                while (dep.next()) {
+
+                    count++;
+
+                    var active = dep.getValue("active");
+
+                    if (
+                        dep.getValue("dependency_type") ===
+                        rule[2] &&
+                        (active === "1" || active === "true")
+                    ) {
+
+                        correct = true;
+                    }
+                }
+
+                if (count === 1 && correct) {
+
+                    result.dependenciesExisting++;
+
+                } else if (count > 0) {
+
+                    result.errors.push(
+                        "Conflicting dependency: " +
+                        rule[0] + " -> " + rule[1]
+                    );
+
+                } else {
+
+                    result.dependenciesPlanned.push({
+
+                        upstream: upstream,
+
+                        downstream: downstream,
+
+                        type: rule[2],
+
+                        description:
+                            rule[0] + " -> " + rule[1]
+                    });
+                }
+            }
+
+            // Block writes if input data is incomplete
+
+            if (result.missingTasks.length > 0 ||
+                result.duplicateTasks.length > 0 ||
+                result.errors.length > 0) {
+
+                return result;
+            }
+
+            // Apply only when explicitly requested
+
+            if (applyChanges === true) {
+
+                this._applyDeadlines(
+                    joinerId, result
+                );
+
+                this._applyDependencies(
+                    joinerId, result
+                );
+            }
+
+            result.success =
+                result.errors.length === 0;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    // =====================================
+    // 5. APPLY MISSING DEADLINES
+    // =====================================
+
+    _applyDeadlines: function(joinerId, result) {
+
+        for (var i = 0;
+             i < result.deadlineUpdates.length;
+             i++) {
+
+            var item = result.deadlineUpdates[i];
+
+            var task = new GlideRecordSecure(
+                this.TASK
+            );
+
+            if (!task.get(item.taskId) ||
+                task.getValue("joiner") !== joinerId ||
+                !task.canWrite() ||
+                !task.getElement("due_date").canWrite()) {
+
+                throw new Error(
+                    "Deadline write denied: " + item.task
+                );
+            }
+
+            if (task.getValue("due_date")) {
+
+                continue;
+            }
+
+            task.setValue("due_date", item.dueDate);
+
+            if (!task.update()) {
+
+                throw new Error(
+                    "Deadline update failed: " + item.task
+                );
+            }
+
+            result.deadlinesUpdated++;
+        }
+    },
+
+    // =====================================
+    // 6. CREATE MISSING DEPENDENCIES
+    // =====================================
+
+    _applyDependencies: function(joinerId, result) {
+
+        for (var i = 0;
+             i < result.dependenciesPlanned.length;
+             i++) {
+
+            var item =
+                result.dependenciesPlanned[i];
+
+            var upstream = new GlideRecordSecure(
+                this.TASK
+            );
+
+            var downstream = new GlideRecordSecure(
+                this.TASK
+            );
+
+            if (!upstream.get(item.upstream) ||
+                !downstream.get(item.downstream) ||
+                upstream.getValue("joiner") !== joinerId ||
+                downstream.getValue("joiner") !== joinerId) {
+
+                throw new Error(
+                    "Dependency ownership mismatch"
+                );
+            }
+
+            var existing = new GlideRecordSecure(
+                this.DEP
+            );
+
+            existing.addQuery(
+                "upstream_task",
+                item.upstream
+            );
+
+            existing.addQuery(
+                "downstream_task",
+                item.downstream
+            );
+
+            existing.query();
+
+            if (existing.hasNext()) {
+
+                throw new Error(
+                    "Dependency changed after inspection"
+                );
+            }
+
+            var dep = new GlideRecordSecure(
+                this.DEP
+            );
+
+            dep.initialize();
+
+            if (!dep.canCreate()) {
+
+                throw new Error(
+                    "Dependency creation denied"
+                );
+            }
+
+            var fields = [
+
+                "upstream_task",
+
+                "downstream_task",
+
+                "dependency_type",
+
+                "active"
+            ];
+
+            for (var f = 0; f < fields.length; f++) {
+
+                if (!dep.isValidField(fields[f]) ||
+                    !dep.getElement(fields[f]).canWrite()) {
+
+                    throw new Error(
+                        "Field write denied: " + fields[f]
+                    );
+                }
+            }
+
+            dep.setValue(
+                "upstream_task",
+                item.upstream
+            );
+
+            dep.setValue(
+                "downstream_task",
+                item.downstream
+            );
+
+            dep.setValue(
+                "dependency_type",
+                item.type
+            );
+
+            dep.setValue("active", true);
+
+            if (!dep.insert()) {
+
+                throw new Error(
+                    "Dependency creation failed"
+                );
+            }
+
+            result.dependenciesCreated++;
+        }
+    },
+
+    // =====================================
+    // 7. OVERDUE AND BLOCKED TASK MONITORING
+    // =====================================
+
+    monitorTasks: function(joinerId) {
+
+        var result = {
+
+            success: false,
+
+            totalTasks: 0,
+
+            completedTasks: 0,
+
+            overdueTasks: [],
+
+            blockedTasks: [],
+
+            dueTodayTasks: [],
+
+            unassignedTasks: [],
+
+            missingDeadlines: [],
+
+            cancelledTasks: [],
+
+            errors: []
+        };
+
+        try {
+
+            var joiner = new GlideRecordSecure(
+                this.JOINER
+            );
+
+            if (!joiner.get(joinerId)) {
+
+                throw new Error("Joiner not found");
+            }
+
+            var today = new GlideDateTime()
+                .getLocalDate().getValue();
+
+            var task = new GlideRecordSecure(
+                this.TASK
+            );
+
+            task.addQuery("joiner", joinerId);
+
+            task.query();
+
+            while (task.next()) {
+
+                result.totalTasks++;
+
+                var status = this._normalize(
+                    task.getValue("status")
+                );
+
+                var dueDate =
+                    task.getValue("due_date");
+
+                var item = {
+
+                    id: task.getUniqueValue(),
+
+                    task: task.getValue("task"),
+
+                    dueDate: dueDate
+                };
+
+                if (status === "complete" ||
+                    status === "completed") {
+
+                    result.completedTasks++;
+
+                    continue;
+                }
+
+                if (status === "cancelled") {
+
+                    result.cancelledTasks.push(item);
+
+                    continue;
+                }
+
+                if (status === "blocked") {
+
+                    result.blockedTasks.push(item);
+                }
+
+                if (!task.getValue("assigned_to")) {
+
+                    result.unassignedTasks.push(item);
+                }
+
+                if (!dueDate) {
+
+                    result.missingDeadlines.push(item);
+
+                } else if (dueDate < today) {
+
+                    result.overdueTasks.push(item);
+
+                } else if (dueDate === today) {
+
+                    result.dueTodayTasks.push(item);
+                }
+            }
+
+            result.success = true;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    _normalize: function(value) {
+
+        return String(value || "")
+            .replace(/^\s+|\s+$/g, "")
+            .toLowerCase()
+            .replace(/\s+/g, "_");
+    },
+
+    type: "HRSDWorkflowService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 19:56:26</sys_created_on>
+        <sys_id>fea6a2332c7093107f448119a4a484a8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDWorkflowService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_fea6a2332c7093107f448119a4a484a8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 19:56:26</sys_updated_on>
+    </sys_script_include>
+</record_update>

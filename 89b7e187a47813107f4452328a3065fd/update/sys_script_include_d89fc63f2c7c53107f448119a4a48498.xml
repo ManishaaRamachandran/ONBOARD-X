@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.ReadinessCompatibilityUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Normalizes legacy and current onboarding task values while preserving mandatory gate and risk validation.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>ReadinessCompatibilityUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var ReadinessCompatibilityUtil = Class.create();
+
+ReadinessCompatibilityUtil.prototype = {
+
+    initialize: function() {
+    },
+
+    normalizeStatus: function(status) {
+
+        var value = this._clean(status);
+
+        switch (value) {
+
+            case "complete":
+            case "completed":
+
+                return "completed";
+
+            case "pending":
+            case "not_started":
+
+                return "pending";
+
+            case "in_progress":
+
+                return "in_progress";
+
+            case "blocked":
+
+                return "blocked";
+
+            case "cancelled":
+
+                return "cancelled";
+
+            default:
+
+                return null;
+        }
+    },
+
+    normalizeTaskType: function(type) {
+
+        var value = this._clean(type);
+
+        var mapping = {
+
+            document: "document",
+
+            verification: "Verification",
+
+            laptop: "Laptop",
+
+            access: "Access",
+
+            facilities: "Facilities",
+
+            payroll: "Payroll",
+
+            statutory: "Statutory",
+
+            induction: "Induction"
+        };
+
+        return mapping.hasOwnProperty(value)
+            ? mapping[value]
+            : null;
+    },
+
+    getGate: function(type) {
+
+        var normalized =
+            this.normalizeTaskType(type);
+
+        var mapping = {
+
+            document: "verification",
+
+            Verification: "verification",
+
+            Laptop: "laptop",
+
+            Access: "it_access",
+
+            Facilities: "facilities",
+
+            Payroll: "payroll",
+
+            Statutory: "statutory",
+
+            Induction: "induction"
+        };
+
+        return mapping.hasOwnProperty(normalized)
+            ? mapping[normalized]
+            : null;
+    },
+
+    isCompleted: function(status) {
+
+        return this.normalizeStatus(status) ===
+            "completed";
+    },
+
+    isBlocked: function(status) {
+
+        return this.normalizeStatus(status) ===
+            "blocked";
+    },
+
+    isCancelled: function(status) {
+
+        return this.normalizeStatus(status) ===
+            "cancelled";
+    },
+
+    normalizeStage: function(stage) {
+
+        var value = this._clean(stage);
+
+        var mapping = {
+
+            "100": "offer_accepted",
+
+            "200": "pre_joining",
+
+            "300": "day_one",
+
+            "400": "joining_week",
+
+            "500": "completed",
+
+            "offer_accepted": "offer_accepted",
+
+            "pre_joining": "pre_joining",
+
+            "day_one": "day_one",
+
+            "joining_week": "joining_week",
+
+            "completed": "completed",
+
+            "pre-boarding": "pre_boarding",
+
+            "verification": "verification",
+
+            "provisioning": "provisioning",
+
+            "ready": "ready"
+        };
+
+        return mapping.hasOwnProperty(value)
+            ? mapping[value]
+            : null;
+    },
+
+    _clean: function(value) {
+
+        return String(value || "")
+            .replace(/^\s+|\s+$/g, "")
+            .toLowerCase()
+            .replace(/\s+/g, "_");
+    },
+
+    type: 'ReadinessCompatibilityUtil'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 18:15:29</sys_created_on>
+        <sys_id>d89fc63f2c7c53107f448119a4a48498</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ReadinessCompatibilityUtil</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_d89fc63f2c7c53107f448119a4a48498</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 18:15:29</sys_updated_on>
+    </sys_script_include>
+</record_update>

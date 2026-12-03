@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.RecoveryDecisionService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Integrates recovery recommendations with existing onboarding decision records, tracks decision metadata and blocker resolution, and prevents recovery decisions from bypassing mandatory readiness gates.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>RecoveryDecisionService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var RecoveryDecisionService = Class.create();
+
+RecoveryDecisionService.prototype = {
+
+    initialize: function() {
+
+        this.integrationService =
+            new ReadinessIntegrationService();
+
+        this.decisionService =
+            new DecisionDataService();
+
+        this.dependencyService =
+            new DependencyDataService();
+    },
+
+    getRecoveryStatus: function(joinerId, policy) {
+
+        var result = {
+
+            success: false,
+            joinerId: joinerId,
+
+            readinessScore: null,
+            readinessState: "not_evaluated",
+
+            totalRecommendations: 0,
+            totalDecisions: 0,
+            matchedDecisions: 0,
+            unmatchedDecisions: 0,
+
+            approvalMetadataCount: 0,
+            pendingApprovalMetadataCount: 0,
+
+            recoveryDetails: [],
+            decisionHistory: [],
+
+            mandatoryGateBypass: false,
+            databaseUpdated: false,
+            dayOneReady: false,
+
+            errors: []
+        };
+
+        try {
+
+            // 1. Validate Joiner ID
+
+            if (!joinerId) {
+
+                result.errors.push(
+                    "Joiner ID missing"
+                );
+
+                return result;
+            }
+
+            // 2. Evaluate employee readiness
+
+            var evaluation =
+                this.integrationService.evaluateJoiner(
+                    joinerId,
+                    policy
+                );
+
+            if (!evaluation ||
+                evaluation.success !== true) {
+
+                result.errors.push(
+                    "Readiness evaluation failed"
+                );
+
+                if (evaluation && evaluation.errors) {
+
+                    result.errors =
+                        result.errors.concat(
+                            evaluation.errors
+                        );
+                }
+
+                return result;
+            }
+
+            // 3. Retrieve existing decision records
+
+            var decisionData =
+                this.decisionService.getDecisionData(
+                    joinerId
+                );
+
+            if (!decisionData ||
+                decisionData.success !== true) {
+
+                result.errors.push(
+                    "Decision data retrieval failed"
+                );
+
+                return result;
+            }
+
+            // 4. Retrieve onboarding task mapping
+
+            var dependencyData =
+                this.dependencyService.getDependencyData(
+                    joinerId
+                );
+
+            if (!dependencyData ||
+                dependencyData.success !== true) {
+
+                result.errors.push(
+                    "Task data retrieval failed"
+                );
+
+                return result;
+            }
+
+            var tasks = dependencyData.tasks || {};
+
+            var decisions =
+                decisionData.decisions || [];
+
+            var recommendations =
+                evaluation.recoveryRecommendations || [];
+
+            var pendingGates =
+                evaluation.pendingGates || [];
+
+            var recommendationMap = {};
+
+            var matchedIds = {};
+
+            result.readinessScore =
+                evaluation.readinessScore;
+
+            result.readinessState =
+                evaluation.state;
+
+            result.totalRecommendations =
+                recommendations.length;
+
+            result.totalDecisions =
+                decisions.length;
+
+            // 5. Prepare recovery recommendation mapping
+
+            for (
+                var i = 0;
+                i < recommendations.length;
+                i++
+            ) {
+
+                var recommendation =
+                    recommendations[i];
+
+                recommendationMap[
+                    recommendation.blocker
+                ] = recommendation;
+            }
+
+            // 6. Validate and map decision records
+
+            for (
+                var j = 0;
+                j < decisions.length;
+                j++
+            ) {
+
+                var decision = decisions[j];
+
+                var task =
+                    tasks[decision.blockedTask];
+
+                if (!task) {
+
+                    result.errors.push(
+                        "Invalid decision task reference: " +
+                        decision.number
+                    );
+
+                    continue;
+                }
+
+                var option =
+                    decision.optionChosen;
+
+                if (
+                    option !== "expedite" &&
+                    option !== "temporary_alternative" &&
+                    option !== "reschedule"
+                ) {
+
+                    result.errors.push(
+                        "Invalid recovery option: " +
+                        decision.number
+                    );
+
+                    continue;
+                }
+
+                var metadataPresent =
+                    decision.approvalMetadataPresent === true;
+
+                if (metadataPresent) {
+
+                    result.approvalMetadataCount++;
+
+                } else {
+
+                    result.pendingApprovalMetadataCount++;
+                }
+
+                var matched =
+                    !!recommendationMap[task.gate];
+
+                var gatePending =
+                    pendingGates.indexOf(task.gate) !== -1;
+
+                var gateExempt =
+                    (evaluation.exemptGates || [])
+                        .indexOf(task.gate) !== -1;
+
+                var taskCompleted =
+                    task.status === "completed";
+
+                var detail = {
+
+                    decisionId:
+                        decision.decisionId,
+
+                    decisionNumber:
+                        decision.number,
+
+                    taskId:
+                        decision.blockedTask,
+
+                    taskName:
+                        task.name,
+
+                    taskType:
+                        task.taskType,
+
+                    gate:
+                        task.gate,
+
+                    optionChosen:
+                        option,
+
+                    approvalMetadataPresent:
+                        metadataPresent,
+
+                    approvalAuthorized:
+                        false,
+
+                    actualReadyDate:
+                        decision.actualReadyDate || "",
+
+                    taskCompleted:
+                        taskCompleted,
+
+                    gatePending:
+                        gatePending,
+
+                    gateExempt:
+                        gateExempt,
+
+                    matchedRecommendation:
+                        matched,
+
+                    resolutionCandidate:
+                        taskCompleted &&
+                        !gatePending &&
+                        !gateExempt &&
+                        !!decision.actualReadyDate,
+
+                    mandatoryGateBypass:
+                        false
+                };
+
+                if (matched) {
+
+                    matchedIds[
+                        decision.decisionId
+                    ] = true;
+
+                    result.matchedDecisions++;
+
+                } else {
+
+                    result.unmatchedDecisions++;
+                }
+
+                result.decisionHistory.push(detail);
+            }
+
+            // 7. Combine recommendations and decisions
+
+            for (
+                var k = 0;
+                k < recommendations.length;
+                k++
+            ) {
+
+                var rec = recommendations[k];
+
+                var relatedDecisions = [];
+
+                for (
+                    var m = 0;
+                    m < result.decisionHistory.length;
+                    m++
+                ) {
+
+                    var history =
+                        result.decisionHistory[m];
+
+                    if (history.gate === rec.blocker) {
+
+                        relatedDecisions.push(history);
+                    }
+                }
+
+                var recoveryStatus =
+                    "decision_not_recorded";
+
+                if (relatedDecisions.length > 0) {
+
+                    recoveryStatus =
+                        "approval_metadata_pending";
+
+                    for (
+                        var n = 0;
+                        n < relatedDecisions.length;
+                        n++
+                    ) {
+
+                        if (
+                            relatedDecisions[n]
+                                .approvalMetadataPresent
+                        ) {
+
+                            recoveryStatus =
+                                "approval_metadata_present";
+
+                            break;
+                        }
+                    }
+                }
+
+                result.recoveryDetails.push({
+
+                    blocker:
+                        rec.blocker,
+
+                    daysRemaining:
+                        evaluation.daysRemaining,
+
+                    recoveryOptions:
+                        rec.recoveryOptions || [],
+
+                    existingDecisions:
+                        relatedDecisions,
+
+                    decisionCount:
+                        relatedDecisions.length,
+
+                    recoveryStatus:
+                        recoveryStatus,
+
+                    gatePending:
+                        pendingGates.indexOf(
+                            rec.blocker
+                        ) !== -1,
+
+                    mandatoryGateBypass:
+                        false,
+
+                    simulationOnly:
+                        true
+                });
+            }
+
+            // 8. Maintain readiness protections
+
+            result.success =
+                result.errors.length === 0;
+
+            result.mandatoryGateBypass = false;
+
+            result.databaseUpdated = false;
+
+            result.dayOneReady = false;
+
+            return result;
+
+        } catch (e) {
+
+            result.success = false;
+
+            result.errors.push(
+                "Recovery decision integration failed"
+            );
+
+            return result;
+        }
+    },
+
+    type: 'RecoveryDecisionService'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 17:10:55</sys_created_on>
+        <sys_id>28a046ff2cf853107f448119a4a484d8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>RecoveryDecisionService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_28a046ff2cf853107f448119a4a484d8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 17:10:55</sys_updated_on>
+    </sys_script_include>
+</record_update>

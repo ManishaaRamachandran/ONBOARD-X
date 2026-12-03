@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.DependencyEngine</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Identifies root blockers, unresolved dependencies and affected downstream onboarding activities.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DependencyEngine</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DependencyEngine = Class.create();
+
+DependencyEngine.prototype = {
+
+    initialize: function() {
+
+        this.compatibilityUtil =
+            new ReadinessCompatibilityUtil();
+    },
+
+    analyzeDependencies: function(tasks) {
+
+        var roots = [];
+        var blocked = [];
+        var affected = [];
+        var errors = [];
+
+        var explicitBlockedTasks = [];
+        var cancelledTasks = [];
+
+        if (!tasks || typeof tasks !== "object") {
+
+            return {
+
+                rootBlockers: [],
+                blockedTasks: [],
+                affectedTasks: [],
+                explicitBlockedTasks: [],
+                cancelledTasks: [],
+
+                totalAffected: 0,
+
+                dependencyBlocked: true,
+
+                errors: [
+                    "Task information missing"
+                ]
+            };
+        }
+
+        for (var task in tasks) {
+
+            if (!tasks.hasOwnProperty(task)) {
+                continue;
+            }
+
+            var record = tasks[task];
+
+            if (!record ||
+                typeof record !== "object") {
+
+                errors.push(
+                    "Invalid task: " + task
+                );
+
+                continue;
+            }
+
+            var status =
+                this.compatibilityUtil
+                    .normalizeStatus(record.status);
+
+            // Validate task status
+
+            if (!status) {
+
+                this._addUnique(
+                    errors,
+                    "Invalid task status: " + task
+                );
+            }
+
+            // Detect explicitly blocked tasks
+
+            if (status === "blocked") {
+
+                this._addUnique(
+                    explicitBlockedTasks,
+                    task
+                );
+
+                this._addUnique(
+                    affected,
+                    task
+                );
+
+                if (record.mandatory !== false) {
+
+                    this._addUnique(
+                        roots,
+                        task
+                    );
+
+                    this._addUnique(
+                        blocked,
+                        task
+                    );
+                }
+            }
+
+            // Cancelled mandatory tasks remain incomplete
+
+            if (status === "cancelled") {
+
+                this._addUnique(
+                    cancelledTasks,
+                    task
+                );
+
+                if (record.mandatory !== false) {
+
+                    this._addUnique(
+                        roots,
+                        task
+                    );
+
+                    this._addUnique(
+                        blocked,
+                        task
+                    );
+
+                    this._addUnique(
+                        affected,
+                        task
+                    );
+                }
+            }
+
+            // Analyze recursive dependencies
+
+            var result = this._trace(
+                task,
+                tasks,
+                []
+            );
+
+            for (
+                var i = 0;
+                i < result.roots.length;
+                i++
+            ) {
+
+                this._addUnique(
+                    roots,
+                    result.roots[i]
+                );
+
+                this._addUnique(
+                    affected,
+                    task
+                );
+
+                if (record.mandatory !== false) {
+
+                    this._addUnique(
+                        blocked,
+                        task
+                    );
+                }
+            }
+
+            for (
+                var j = 0;
+                j < result.errors.length;
+                j++
+            ) {
+
+                this._addUnique(
+                    errors,
+                    result.errors[j]
+                );
+            }
+        }
+
+        return {
+
+            rootBlockers: roots,
+
+            blockedTasks: blocked,
+
+            affectedTasks: affected,
+
+            explicitBlockedTasks:
+                explicitBlockedTasks,
+
+            cancelledTasks:
+                cancelledTasks,
+
+            totalAffected:
+                affected.length,
+
+            dependencyBlocked:
+
+                blocked.length > 0 ||
+                errors.length > 0,
+
+            errors: errors
+        };
+    },
+
+    _trace: function(task, tasks, path) {
+
+        var roots = [];
+        var errors = [];
+
+        // Detect circular dependencies
+
+        if (path.indexOf(task) !== -1) {
+
+            errors.push(
+                "Circular dependency: " + task
+            );
+
+            return {
+                roots: roots,
+                errors: errors
+            };
+        }
+
+        // Validate task reference
+
+        if (!tasks.hasOwnProperty(task) ||
+            !tasks[task]) {
+
+            errors.push(
+                "Missing dependency: " + task
+            );
+
+            return {
+                roots: roots,
+                errors: errors
+            };
+        }
+
+        var dependencies =
+            tasks[task].dependsOn || [];
+
+        if (!Array.isArray(dependencies)) {
+
+            errors.push(
+                "Invalid dependency list: " + task
+            );
+
+            return {
+                roots: roots,
+                errors: errors
+            };
+        }
+
+        var nextPath =
+            path.concat([task]);
+
+        // Analyze upstream tasks
+
+        for (
+            var i = 0;
+            i < dependencies.length;
+            i++
+        ) {
+
+            var parent =
+                dependencies[i];
+
+            var result = this._trace(
+                parent,
+                tasks,
+                nextPath
+            );
+
+            for (
+                var j = 0;
+                j < result.roots.length;
+                j++
+            ) {
+
+                this._addUnique(
+                    roots,
+                    result.roots[j]
+                );
+            }
+
+            for (
+                var k = 0;
+                k < result.errors.length;
+                k++
+            ) {
+
+                this._addUnique(
+                    errors,
+                    result.errors[k]
+                );
+            }
+
+            if (tasks.hasOwnProperty(parent) &&
+                tasks[parent]) {
+
+                var parentStatus =
+                    this.compatibilityUtil
+                        .normalizeStatus(
+                            tasks[parent].status
+                        );
+
+                if (parentStatus !== "completed" &&
+                    result.roots.length === 0 &&
+                    result.errors.length === 0) {
+
+                    this._addUnique(
+                        roots,
+                        parent
+                    );
+                }
+            }
+        }
+
+        return {
+
+            roots: roots,
+
+            errors: errors
+        };
+    },
+
+    _addUnique: function(array, value) {
+
+        if (array.indexOf(value) === -1) {
+
+            array.push(value);
+        }
+    },
+
+    type: 'DependencyEngine'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 16:30:21</sys_created_on>
+        <sys_id>49dda82f2d3853107f44796e7702be67</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>DependencyEngine</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_49dda82f2d3853107f44796e7702be67</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 18:21:21</sys_updated_on>
+    </sys_script_include>
+</record_update>

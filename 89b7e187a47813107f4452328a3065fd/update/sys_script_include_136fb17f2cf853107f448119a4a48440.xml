@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.ReadinessPersistenceService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Validates and persists calculated employee readiness scores and risk states while maintaining final HR approval protection.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>ReadinessPersistenceService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var ReadinessPersistenceService = Class.create();
+
+ReadinessPersistenceService.prototype = {
+
+    initialize: function() {
+
+        this.TABLE = "x_snc_onboard_x_joiner";
+
+        this.integrationService =
+            new ReadinessIntegrationService();
+    },
+
+    evaluateAndSave: function(joinerId, policy) {
+
+        var result = {
+            success: false,
+            databaseUpdated: false,
+            joinerId: joinerId,
+            errors: []
+        };
+
+        try {
+
+            if (!joinerId) {
+
+                result.errors.push("Joiner ID missing");
+
+                return result;
+            }
+
+            // 1. Retrieve the Joiner record
+
+            var gr = new GlideRecordSecure(this.TABLE);
+
+            if (!gr.get(joinerId)) {
+
+                result.errors.push(
+                    "Joiner record not found or access denied"
+                );
+
+                return result;
+            }
+
+            // 2. Validate required fields
+
+            if (!gr.isValidField("readiness_score") ||
+                !gr.isValidField("readiness_state")) {
+
+                result.errors.push(
+                    "Required readiness fields missing"
+                );
+
+                return result;
+            }
+
+            // 3. Check permissions
+
+            if (!gr.canWrite() ||
+                !gr.getElement("readiness_score").canWrite() ||
+                !gr.getElement("readiness_state").canWrite() ||
+                !gr.getElement("readiness_score").canRead() ||
+                !gr.getElement("readiness_state").canRead()) {
+
+                result.errors.push(
+                    "Readiness field access denied"
+                );
+
+                return result;
+            }
+
+            // 4. Calculate readiness
+
+            var evaluation =
+                this.integrationService.evaluateJoiner(
+                    joinerId,
+                    policy
+                );
+
+            result.evaluation = evaluation;
+
+            if (!evaluation || evaluation.success !== true) {
+
+                result.errors.push(
+                    "Readiness evaluation failed"
+                );
+
+                if (evaluation && evaluation.errors) {
+
+                    result.errors = result.errors.concat(
+                        evaluation.errors
+                    );
+                }
+
+                return result;
+            }
+
+            // 5. Validate readiness score
+
+            var score = evaluation.readinessScore;
+
+            if (typeof score !== "number" ||
+                !isFinite(score) ||
+                score < 0 ||
+                score > 100 ||
+                Math.floor(score) !== score) {
+
+                result.errors.push(
+                    "Invalid readiness score"
+                );
+
+                return result;
+            }
+
+            // 6. Validate readiness state
+
+            var state = evaluation.state;
+
+            var allowedStates = [
+                "not_evaluated",
+                "on_track",
+                "at_risk",
+                "blocked",
+                "delayed",
+                "needs_revalidation",
+                "awaiting_hr_approval",
+                "ready"
+            ];
+
+            if (allowedStates.indexOf(state) === -1) {
+
+                result.errors.push(
+                    "Invalid readiness state"
+                );
+
+                return result;
+            }
+
+            // 7. Prevent premature Ready status
+
+            // Final HR approval is not integrated.
+
+            if (state === "ready") {
+
+                result.errors.push(
+                    "Final HR approval is not integrated"
+                );
+
+                return result;
+            }
+
+            // 8. Capture previous values
+
+            result.previousScore =
+                gr.getValue("readiness_score");
+
+            result.previousState =
+                gr.getValue("readiness_state");
+
+            result.readinessScore = score;
+            result.readinessState = state;
+
+            // 9. Avoid unnecessary updates
+
+            if (result.previousScore !== null &&
+                result.previousScore !== "" &&
+                Number(result.previousScore) === score &&
+                result.previousState === state) {
+
+                result.success = true;
+                result.message =
+                    "Readiness values already up to date";
+
+                return result;
+            }
+
+            // 10. Save calculated values
+
+            gr.setValue("readiness_score", score);
+
+            gr.setValue("readiness_state", state);
+
+            var updatedId = gr.update();
+
+            if (!updatedId) {
+
+                result.errors.push(
+                    "Joiner readiness update failed"
+                );
+
+                return result;
+            }
+
+            result.databaseUpdated = true;
+
+            // 11. Verify saved database values
+
+            var verify =
+                new GlideRecordSecure(this.TABLE);
+
+            if (!verify.get(joinerId)) {
+
+                result.errors.push(
+                    "Unable to verify saved record"
+                );
+
+                return result;
+            }
+
+            var savedScore =
+                verify.getValue("readiness_score");
+
+            var savedState =
+                verify.getValue("readiness_state");
+
+            if (savedScore === null ||
+                savedScore === "" ||
+                Number(savedScore) !== score ||
+                savedState !== state) {
+
+                result.errors.push(
+                    "Saved readiness values do not match"
+                );
+
+                return result;
+            }
+
+            result.success = true;
+
+            result.message =
+                "Readiness score and state saved successfully";
+
+            return result;
+
+        } catch (e) {
+
+            result.errors.push(
+                "Readiness persistence failed"
+            );
+
+            return result;
+        }
+    },
+
+    type: 'ReadinessPersistenceService'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 17:05:16</sys_created_on>
+        <sys_id>136fb17f2cf853107f448119a4a48440</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ReadinessPersistenceService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_136fb17f2cf853107f448119a4a48440</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 17:05:16</sys_updated_on>
+    </sys_script_include>
+</record_update>

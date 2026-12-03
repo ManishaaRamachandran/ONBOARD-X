@@ -1,0 +1,632 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.ReadinessIntegrationService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Integrates onboarding database services with the central readiness and risk engine.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>ReadinessIntegrationService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var ReadinessIntegrationService = Class.create();
+
+ReadinessIntegrationService.prototype = {
+
+    initialize: function() {
+
+        this.joinerService = new JoinerDataService();
+        this.gateService = new GateDataService();
+        this.verificationService = new VerificationDataService();
+        this.assetService = new AssetDataService();
+        this.dependencyService = new DependencyDataService();
+        this.decisionService = new DecisionDataService();
+        this.engine = new ONBOARDXEngine();
+    },
+
+    evaluateJoiner: function(joinerId, policy) {
+
+        var result = {
+            success: false,
+            joinerId: joinerId,
+            state: "not_evaluated",
+            readinessScore: null,
+            dayOneReady: false,
+            eligibleForApproval: false,
+            integrationComplete: false,
+            databaseUpdated: false,
+            errors: []
+        };
+
+        if (!joinerId) {
+            result.errors.push("Joiner ID missing");
+            return result;
+        }
+
+        policy = policy || {};
+
+        try {
+
+            // 1. Retrieve Joiner information
+
+            var joiner =
+                this.joinerService.getJoinerData(joinerId);
+
+            if (!joiner.success) {
+
+                result.errors.push(
+                    joiner.reason ||
+                    "Joiner retrieval failed"
+                );
+
+                return result;
+            }
+
+            // 2. Retrieve onboarding tasks
+
+            var taskData =
+                this.gateService.getTaskData(joinerId);
+
+            // 3. Retrieve verification documents
+
+            var verification =
+                this.verificationService.getVerificationData(
+                    joinerId,
+                    policy.requiredDocumentTypes
+                );
+
+            // 4. Retrieve asset information
+
+            var assets =
+                this.assetService.getAssetData(joinerId);
+
+            // 5. Retrieve task dependencies
+
+            var dependencies =
+                this.dependencyService.getDependencyData(joinerId);
+
+            // 6. Retrieve recovery decisions
+
+            var decisions =
+                this.decisionService.getDecisionData(joinerId);
+
+            // 7. Validate database services
+
+            this._checkService(
+                taskData,
+                "Onboarding Tasks",
+                result.errors
+            );
+
+            this._checkService(
+                verification,
+                "Verification Documents",
+                result.errors
+            );
+
+            this._checkService(
+                assets,
+                "Assets",
+                result.errors
+            );
+
+            this._checkService(
+                dependencies,
+                "Task Dependencies",
+                result.errors
+            );
+
+            this._checkService(
+                decisions,
+                "Decision Records",
+                result.errors
+            );
+
+            if (result.errors.length > 0) {
+                return result;
+            }
+
+            // 8. Validate onboarding policy
+
+            var workMode = String(
+                policy.workMode || ""
+            ).toLowerCase();
+
+            if (workMode !== "office" &&
+                workMode !== "hybrid" &&
+                workMode !== "remote") {
+
+                result.errors.push(
+                    "Work mode not confirmed"
+                );
+            }
+
+            if (typeof policy.statutoryRequired !== "boolean") {
+
+                result.errors.push(
+                    "Statutory applicability not confirmed"
+                );
+            }
+
+            if (typeof policy.offerAccepted !== "boolean") {
+
+                result.errors.push(
+                    "Offer acceptance not confirmed"
+                );
+            }
+
+            if (typeof policy.slaBreached !== "boolean") {
+
+                result.errors.push(
+                    "SLA breach status not confirmed"
+                );
+            }
+
+            if (!verification.policyConfirmed) {
+
+                result.errors.push(
+                    "Mandatory document policy not confirmed"
+                );
+            }
+
+            if (result.errors.length > 0) {
+                return result;
+            }
+
+            // 9. Build seven mandatory gates
+
+            var taskGates = taskData.taskGates;
+
+            var gates = {
+
+                offer:
+                    policy.offerAccepted === true,
+
+                verification:
+                    taskGates.verification === true &&
+                    verification.verificationComplete === true,
+
+                laptop:
+                    taskGates.laptop === true &&
+                    assets.laptopGatePassed === true,
+
+                it_access:
+                    taskGates.it_access === true,
+
+                facilities:
+                    taskGates.facilities === true &&
+                    assets.seatAllocated === true &&
+                    assets.accessCardDelivered === true,
+
+                payroll:
+                    taskGates.payroll === true,
+
+                statutory:
+                    taskGates.statutory === true
+            };
+
+            // 10. Prepare verification evidence
+
+            var evidence = verification.evidence || [];
+
+            // 11. Prepare overdue activity information
+
+            var overdueTasks =
+                taskData.overdueTasks || [];
+
+            var overdueDocuments =
+                verification.overdueDocuments || [];
+
+            if (workMode === "remote") {
+
+                overdueTasks = overdueTasks.filter(
+                    function(type) {
+                        return type !== "Facilities";
+                    }
+                );
+            }
+
+            if (policy.statutoryRequired === false) {
+
+                overdueTasks = overdueTasks.filter(
+                    function(type) {
+                        return type !== "Statutory";
+                    }
+                );
+            }
+
+            var slaBreached =
+                policy.slaBreached === true ||
+                overdueTasks.length > 0 ||
+                overdueDocuments.length > 0;
+
+            // 12. Build central engine input
+
+            var input = {
+
+                gates: gates,
+
+                workMode: workMode,
+
+                statutoryRequired:
+                    policy.statutoryRequired,
+
+                daysRemaining:
+                    joiner.daysRemaining,
+
+                tasks:
+                    dependencies.tasks,
+
+                evidence:
+                    evidence,
+
+                verificationFailed:
+                    verification.verificationFailed === true,
+
+                slaBreached:
+                    slaBreached,
+
+                // Final HR approval is not integrated.
+
+                hrApproved: false
+            };
+
+            // 13. Run central engine
+
+            var evaluation =
+                this.engine.evaluateEmployee(input);
+
+            if (!evaluation.success) {
+
+                result.errors.push(
+                    evaluation.reason ||
+                    "Central engine evaluation failed"
+                );
+
+                return result;
+            }
+
+            // 14. Evaluate risk priority
+
+            var state = evaluation.state;
+            var reason = evaluation.riskReason;
+
+            if (verification.verificationFailed === true) {
+
+                state = "blocked";
+
+                reason =
+                    "Mandatory document verification rejected";
+
+            } else if (assets.laptopUnavailable === true) {
+
+                state = "blocked";
+
+                reason = "Laptop unavailable";
+
+            } else if (
+                dependencies.dependencyBlocked === true ||
+                state === "blocked"
+            ) {
+
+                state = "blocked";
+
+                reason = "Critical dependency is blocked";
+
+            } else if (verification.evidenceStale === true) {
+
+                state = "needs_revalidation";
+
+                reason =
+                    "Verification evidence requires revalidation";
+
+            } else if (
+                state === "on_track" &&
+                slaBreached === true
+            ) {
+
+                state = "at_risk";
+
+                reason =
+                    "Mandatory onboarding activity overdue";
+            }
+
+            // 15. Map dependency root blockers
+
+            var roots = [];
+
+            var rootIds =
+                dependencies.rootBlockers || [];
+
+            var taskMap =
+                dependencies.tasks || {};
+
+            for (var r = 0; r < rootIds.length; r++) {
+
+                var taskId = rootIds[r];
+
+                var rootTask = taskMap[taskId];
+
+                if (rootTask) {
+
+                    roots.push({
+
+                        taskId: taskId,
+
+                        taskName: rootTask.name,
+
+                        taskType: rootTask.taskType,
+
+                        gate: rootTask.gate,
+
+                        status: rootTask.status
+                    });
+
+                } else {
+
+                    roots.push({
+                        taskId: taskId,
+                        taskName: "Unknown task",
+                        taskType: "",
+                        gate: "",
+                        status: "unknown"
+                    });
+                }
+            }
+
+            // 16. Generate mapped recovery options
+
+            var recovery = [];
+
+            var targets =
+                evaluation.pendingGates || [];
+
+            var targetMap = {
+
+                document: "verification",
+
+                Verification: "verification",
+
+                Laptop: "laptop",
+
+                Access: "it_access",
+
+                Facilities: "facilities",
+
+                Payroll: "payroll",
+
+                Statutory: "statutory"
+            };
+
+            var recoveryTargets = [];
+
+            // Prioritize root blockers
+
+            for (var i = 0; i < roots.length; i++) {
+
+                var target =
+                    targetMap[roots[i].taskType] ||
+                    roots[i].gate;
+
+                if (!target) {
+                    target = "unknown_blocker";
+                }
+
+                if (recoveryTargets.indexOf(target) === -1) {
+
+                    recoveryTargets.push(target);
+                }
+            }
+
+            // Include remaining pending gates
+
+            for (var j = 0; j < targets.length; j++) {
+
+                if (
+                    recoveryTargets.indexOf(targets[j]) === -1
+                ) {
+
+                    recoveryTargets.push(targets[j]);
+                }
+            }
+
+            // Include stale evidence recovery
+
+            if (
+                state === "needs_revalidation" ||
+                verification.evidenceStale === true
+            ) {
+
+                if (
+                    recoveryTargets.indexOf("stale_evidence") === -1
+                ) {
+
+                    recoveryTargets.push("stale_evidence");
+                }
+            }
+
+            // Include verification failure recovery
+
+            if (
+                verification.verificationFailed === true &&
+                recoveryTargets.indexOf("verification") === -1
+            ) {
+
+                recoveryTargets.push("verification");
+            }
+
+            // Include unavailable laptop recovery
+
+            if (
+                assets.laptopUnavailable === true &&
+                recoveryTargets.indexOf("laptop") === -1
+            ) {
+
+                recoveryTargets.push("laptop");
+            }
+
+            // Run recovery simulator
+
+            var simulator = new RecoverySimulator();
+
+            for (
+                var k = 0;
+                k < recoveryTargets.length;
+                k++
+            ) {
+
+                recovery.push(
+
+                    simulator.generateOptions(
+                        recoveryTargets[k],
+                        joiner.daysRemaining
+                    )
+                );
+            }
+
+            // 17. Return combined evaluation result
+
+            result.success = true;
+
+            result.joinerNumber =
+                joiner.joinerNumber;
+
+            result.joiningDate =
+                joiner.joiningDate;
+
+            result.daysRemaining =
+                joiner.daysRemaining;
+
+            result.workMode = workMode;
+
+            result.readinessScore =
+                evaluation.readinessScore;
+
+            result.totalGates =
+                evaluation.totalGates;
+
+            result.completedGates =
+                evaluation.completedGates;
+
+            result.pendingGates =
+                evaluation.pendingGates;
+
+            result.exemptGates =
+                evaluation.exemptGates;
+
+            result.state = state;
+
+            result.riskReason = reason;
+
+            result.overdueTasks =
+                overdueTasks;
+
+            result.overdueDocuments =
+                overdueDocuments;
+
+            result.slaBreached =
+                slaBreached;
+
+            result.dependencyBlocked =
+                dependencies.dependencyBlocked === true ||
+                (
+                    evaluation.dependencyDetails &&
+                    evaluation.dependencyDetails.dependencyBlocked === true
+                ) === true;
+
+            result.rootBlockers = roots;
+
+            result.rootBlockerIds = rootIds;
+
+            result.affectedTasks =
+                dependencies.affectedTasks || [];
+
+            result.softWarnings =
+                dependencies.softWarnings || [];
+
+            result.recoveryRecommendations =
+                recovery;
+
+            result.recoveryDecisionCount =
+                decisions.totalDecisions;
+
+            result.preliminaryApprovalCandidate =
+                state === "awaiting_hr_approval";
+
+            // 18. Maintain final approval protection
+
+            result.eligibleForApproval = false;
+
+            result.dayOneReady = false;
+
+            result.integrationComplete = false;
+
+            result.databaseUpdated = false;
+
+            return result;
+
+        } catch (e) {
+
+            result.success = false;
+
+            result.state = "not_evaluated";
+
+            result.readinessScore = null;
+
+            result.errors.push(
+                "Readiness integration failed"
+            );
+
+            return result;
+        }
+    },
+
+    // Validate individual data services
+
+    _checkService: function(data, name, errors) {
+
+        if (!data || data.success !== true) {
+
+            errors.push(
+                name + " validation failed"
+            );
+
+            if (data && data.errors) {
+
+                for (
+                    var i = 0;
+                    i < data.errors.length;
+                    i++
+                ) {
+
+                    errors.push(
+                        name + ": " + data.errors[i]
+                    );
+                }
+            }
+
+            if (data && data.reason) {
+
+                errors.push(
+                    name + ": " + data.reason
+                );
+            }
+        }
+    },
+
+    type: 'ReadinessIntegrationService'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 17:50:54</sys_created_on>
+        <sys_id>dc300de32df853107f44796e7702be64</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>ReadinessIntegrationService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_dc300de32df853107f44796e7702be64</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 16:58:53</sys_updated_on>
+    </sys_script_include>
+</record_update>
