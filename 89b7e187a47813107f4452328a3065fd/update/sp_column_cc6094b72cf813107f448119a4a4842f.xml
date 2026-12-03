@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column">
+    <sp_column action="INSERT_OR_UPDATE">
+        <aria_label/>
+        <class_name/>
+        <order>1</order>
+        <semantic_tag/>
+        <size>12</size>
+        <size_lg/>
+        <size_sm/>
+        <size_xs/>
+        <sp_row display_value="1">4c6094b72cf813107f448119a4a4842b</sp_row>
+        <sys_class_name>sp_column</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 08:59:18</sys_created_on>
+        <sys_id>cc6094b72cf813107f448119a4a4842f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sp_column_cc6094b72cf813107f448119a4a4842f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 08:59:18</sys_updated_on>
+    </sp_column>
+</record_update>

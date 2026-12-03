@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.onboardx-my-tasks {&#13;
+  padding: 16px;&#13;
+}&#13;
+&#13;
+.onboardx-my-tasks .tasks-header h3 {&#13;
+  margin: 0 0 12px 0;&#13;
+  font-size: 18px;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+.onboardx-my-tasks .task-item {&#13;
+  border: 1px solid #dfe3e8;&#13;
+  border-left: 4px solid #2b6cb0;&#13;
+  border-radius: 6px;&#13;
+  padding: 12px 14px;&#13;
+  margin-bottom: 10px;&#13;
+  background-color: #ffffff;&#13;
+}&#13;
+&#13;
+.onboardx-my-tasks .task-item.is-completed {&#13;
+  border-left-color: #2f855a;&#13;
+  opacity: 0.85;&#13;
+}&#13;
+&#13;
+.onboardx-my-tasks .task-item.is-overdue {&#13;
+  border-color: #e53e3e;&#13;
+  border-left: 4px solid #c53030;&#13;
+  background-color: #fff5f5;&#13;
+  color: #9b2c2c;&#13;
+}&#13;
+&#13;
+.onboardx-my-tasks .task-title {&#13;
+  font-weight: 600;&#13;
+  margin-bottom: 4px;&#13;
+}&#13;
+&#13;
+.onboardx-my-tasks .task-meta {&#13;
+  display: flex;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 12px;&#13;
+  font-size: 12px;&#13;
+}&#13;
+&#13;
+.onboardx-my-tasks .overdue-badge {&#13;
+  font-weight: 700;&#13;
+  color: #c53030;&#13;
+}&#13;
+&#13;
+.onboardx-my-tasks .empty-state {&#13;
+  padding: 16px;&#13;
+  color: #5a6577;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>onboardx_my_tasks</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>ONBOARD-X My Tasks</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.tasks = [];
+
+  var portalData = new x_snc_onboard_x.OnboardxPortalData();
+  var taskTable = (portalData.T && portalData.T.task) ? portalData.T.task : 'x_snc_onboard_x_onboarding_task';
+  var fields = portalData.F && portalData.F.task ? portalData.F.task : {};
+  var doneValue = (portalData.V && portalData.V.done) ? portalData.V.done : 'complete';
+
+  var dueField = fields.due || 'due_date';
+  var statusField = fields.status || 'status';
+  var priorityField = fields.priority || 'priority';
+  var ownerField = fields.owner || 'assigned_to';
+  var titleField = fields.task || 'task';
+
+  var gr = new GlideRecord(taskTable);
+  gr.addQuery(ownerField, gs.getUserID());
+  gr.orderBy(dueField);
+  gr.query();
+
+  var today = new GlideDate();
+
+  while (gr.next()) {
+    var rawStatus = gr.getValue(statusField) || '';
+    var statusDisplay = gr.getDisplayValue(statusField) || rawStatus;
+    var dueVal = gr.getValue(dueField) || '';
+    var isDone = rawStatus.toLowerCase() === String(doneValue).toLowerCase() || statusDisplay.toLowerCase() === 'completed';
+
+    var isPastDue = false;
+    if (!isDone && dueVal) {
+      var dueDate = new GlideDate();
+      dueDate.setValue(dueVal);
+      if (dueDate.compareTo(today) < 0) {
+        isPastDue = true;
+      }
+    }
+
+    data.tasks.push({
+      title: gr.getDisplayValue(titleField) || gr.getValue(titleField) || '(Untitled Task)',
+      status: statusDisplay || 'Pending',
+      priority: gr.getDisplayValue(priorityField) || gr.getValue(priorityField) || '',
+      dueDate: dueVal,
+      isCompleted: isDone,
+      isOverdue: isPastDue
+    });
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 08:38:24</sys_created_on>
+        <sys_id>0d4b483f2cb813107f448119a4a48460</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>ONBOARD-X My Tasks</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sp_widget_0d4b483f2cb813107f448119a4a48460</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 08:43:51</sys_updated_on>
+        <template><![CDATA[<div class="onboardx-my-tasks">
+  <div class="tasks-header">
+    <h3>My Onboarding Tasks</h3>
+  </div>
+
+  <div ng-if="c.data.tasks && c.data.tasks.length">
+    <div class="task-item"
+         ng-repeat="task in c.data.tasks track by $index"
+         ng-class="{'is-overdue': task.isOverdue, 'is-completed': task.isCompleted}">
+      <div class="task-title">{{task.title}}</div>
+      <div class="task-meta">
+        <span>Status: {{task.status}}</span>
+        <span ng-if="task.dueDate">Due: {{task.dueDate}}</span>
+        <span class="overdue-badge" ng-if="task.isOverdue">Overdue</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" ng-if="!c.data.tasks || !c.data.tasks.length">
+    No onboarding tasks to display.
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

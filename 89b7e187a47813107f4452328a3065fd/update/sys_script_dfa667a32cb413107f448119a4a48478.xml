@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>true</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>false</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_snc_onboard_x_onboarding_task</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>ONBOARD-X Task Change Trigger</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[
+(function executeRule(current, previous) {
+
+    try {
+
+        var joinerIds = [];
+
+        var joinerId = current.getValue("joiner");
+
+        if (joinerId) {
+            joinerIds.push(joinerId);
+        }
+
+        // Handle reassignment to another Joiner.
+
+        if (current.operation() === "update" &&
+            previous) {
+
+            var oldJoiner =
+                previous.getValue("joiner");
+
+            if (oldJoiner &&
+                joinerIds.indexOf(oldJoiner) === -1) {
+
+                joinerIds.push(oldJoiner);
+            }
+        }
+
+        // Check whether relevant fields changed.
+
+        if (current.operation() === "update") {
+
+            if (!current.status.changes() &&
+                !current.task_type.changes() &&
+                !current.completion.changes() &&
+                !current.due_date.changes() &&
+                !current.joiner.changes()) {
+
+                return;
+            }
+        }
+
+        // Initiate readiness evaluation.
+
+        var service =
+            new ReadinessIntegrationService();
+
+        for (var i = 0; i < joinerIds.length; i++) {
+
+            // Trusted policy mapping pending.
+
+            var policy = {
+                workMode: null,
+                statutoryRequired: null,
+                offerAccepted: null,
+                requiredDocumentTypes: [],
+                slaBreached: null
+            };
+
+            var result = service.evaluateJoiner(
+                joinerIds[i],
+                policy
+            );
+
+            if (!result.success ||
+                result.integrationComplete !== true) {
+
+                gs.warn(
+                    "[ONBOARD-X] Task change evaluation incomplete"
+                );
+
+                continue;
+            }
+
+            // Database updates will be connected
+            // after final integration validation.
+
+        }
+
+    } catch (e) {
+
+        gs.error(
+            "[ONBOARD-X] Task change trigger failed"
+        );
+    }
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:58:37</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>dfa667a32cb413107f448119a4a48478</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ONBOARD-X Task Change Trigger</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_dfa667a32cb413107f448119a4a48478</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 05:58:37</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=dfa667a32cb413107f448119a4a48478"/>
+</record_update>

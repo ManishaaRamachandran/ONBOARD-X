@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.onbx-tile { background:#f5f8fb; padding:12px 16px; border-radius:6px; margin-bottom:10px; }
+.progress-bar { background-color:$brand-primary; }
+.label[class*="onbx-"] { font-size:16px; padding:6px 12px; color:#fff; }
+.onbx-ready, .onbx-risk-low { background:#2e8b57; }
+.onbx-at_risk, .onbx-risk-medium { background:#d9822b; }
+.onbx-not_ready, .onbx-risk-high { background:#c0392b; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>onboard-x_summary</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>ONBOARD-X Summary</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.me = new x_snc_onboard_x.OnboardxPortalData().getMyOnboarding();
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 10:00:09</sys_created_on>
+        <sys_id>174e54b32c7c13107f448119a4a4849e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>ONBOARD-X Summary</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sp_widget_174e54b32c7c13107f448119a4a4849e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 10:06:04</sys_updated_on>
+        <template><![CDATA[<div ng-if="data.me.found" class="panel panel-default">
+  <div class="panel-body">
+    <h2>Welcome, {{data.me.name}}</h2>
+    <p class="text-muted">{{data.me.desig}} &middot; {{data.me.dept}} &middot; Joining {{data.me.joining}}
+      <span ng-if="data.me.daysToJoin !== null">({{data.me.daysToJoin}} days to go)</span></p>
+    <div class="row">
+      <div class="col-sm-4">
+        <div class="onbx-tile"><small>PROGRESS</small><h1>{{data.me.progress}}%</h1>
+          <div class="progress"><div class="progress-bar" ng-style="{width: data.me.progress + '%'}"></div></div></div>
+      </div>
+      <div class="col-sm-4">
+        <div class="onbx-tile"><small>READINESS</small>
+          <h2><span class="label onbx-{{data.me.readinessKey}}">{{data.me.readiness}}</span></h2></div>
+      </div>
+      <div class="col-sm-4">
+        <div class="onbx-tile"><small>RISK</small>
+          <h2><span class="label onbx-risk-{{data.me.riskKey}}">{{data.me.risk}}</span></h2></div>
+      </div>
+    </div>
+    <p>Status: <strong>{{data.me.status}}</strong></p>
+  </div>
+</div>
+<div ng-if="!data.me.found" class="alert alert-info">Your onboarding record has not been created yet.</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>174e54b32c7c13107f448119a4a4849e</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 10:00:09</sys_created_on>
+        <sys_id>9f4e54b32c7c13107f448119a4a484a1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 10:00:09</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -3,18 +3,18 @@
         <category display_value="" name="x_snc_onboard_x_joiner">x_snc_onboard_x_joiner</category>
         <maximum_digits>7</maximum_digits>
         <number>1000</number>
-        <prefix>JNR, BAT, LOC, VER, AST, DEP, DEC</prefix>
+        <prefix>JNR</prefix>
         <sys_class_name>sys_number</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-02 08:25:16</sys_created_on>
         <sys_id>3ffe761b2d3813107f44796e7702be42</sys_id>
-        <sys_mod_count>0</sys_mod_count>
-        <sys_name>JNR, BAT, LOC, VER, AST, DEP, DEC</sys_name>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>JNR</sys_name>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_number_3ffe761b2d3813107f44796e7702be42</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-02 08:25:16</sys_updated_on>
+        <sys_updated_on>2026-12-03 03:01:14</sys_updated_on>
     </sys_number>
 </record_update>

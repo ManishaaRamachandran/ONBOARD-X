@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.OnboardxPortalData</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>for the ONBOARD-X application - This application scope only if your portal widgets live in ONBOARD-X</description>
+        <mobile_callable>false</mobile_callable>
+        <name>OnboardxPortalData</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var OnboardxPortalData = Class.create();
+OnboardxPortalData.prototype = {
+  initialize: function() {
+    // ===== EDIT THIS BLOCK ONLY =====
+    // true = fictional sample data. Set each to false when its real table is ready.
+    this.mock = { onb: true, task: true, risk: true, hr: true };
+    this.T = { onb: 'x_snc_onboard_x_onboarding',
+               task: 'x_snc_onboard_x_onboarding_task',
+               risk: 'x_snc_onboard_x_readiness' };
+    this.F = {
+      onb:  { employee: 'employee', name: 'name', dept: 'department', desig: 'designation',
+              joining: 'joining_date', status: 'status', progress: 'overall_progress',
+              readiness: 'readiness_status', risk: 'risk_level' },
+      task: { link: 'onboarding', linkIsEmployee: false, name: 'task', due: 'due_date',
+              status: 'status', priority: 'priority', owner: 'assigned_to' },
+      risk: { link: 'onboarding', score: 'readiness_score', blocking: 'blocking_item', reason: 'reason' }
+    };
+    this.V = { done: 'complete', atRisk: 'at_risk', ready: 'ready', notReady: 'not_ready' };
+    this.hrRole = 'x_snc_onboard_x.hr';
+    // =================================
+  },
+
+  _myOnb: function() {
+    var o = new GlideRecordSecure(this.T.onb);
+    o.addQuery(this.F.onb.employee, gs.getUserID());
+    o.orderByDesc('sys_created_on');
+    o.setLimit(1);
+    o.query();
+    return o.next() ? o : null;
+  },
+  _daysTo: function(v) {
+    if (!v) return null;
+    var d = new GlideDateTime(v.substring(0, 10) + ' 00:00:00');
+    return Math.ceil((d.getNumericValue() - new GlideDateTime().getNumericValue()) / 86400000);
+  },
+  _row: function(t) {
+    var tf = this.F.task, raw = t.getValue(tf.due) || '';
+    var done = t.getValue(tf.status) == this.V.done, overdue = false;
+    if (raw && !done) {
+      var s = raw.length == 10 ? raw + ' 23:59:59' : raw;
+      overdue = new GlideDateTime(s).getNumericValue() < new GlideDateTime().getNumericValue();
+    }
+    return { id: t.getUniqueValue(), table: this.T.task, name: t.getDisplayValue(tf.name),
+             due: t.getDisplayValue(tf.due), priority: t.getDisplayValue(tf.priority),
+             status: t.getDisplayValue(tf.status), owner: t.getDisplayValue(tf.owner),
+             done: done, overdue: overdue };
+  },
+
+  _mock: function(name) {
+    var over = [
+      { id: 't1', table: 'demo', name: 'Background verification', due: '2026-12-07', priority: 'High', status: 'Pending', owner: 'HR', done: false, overdue: true },
+      { id: 't2', table: 'demo', name: 'Laptop allocation', due: '2026-12-08', priority: 'Medium', status: 'Pending', owner: 'IT', done: false, overdue: true }
+    ];
+    var m = {
+      getMyOnboarding: { found: true, id: 'demo', table: 'demo', name: 'Priya Sharma', dept: 'IT',
+        desig: 'Software Engineer', joining: '2026-12-15', daysToJoin: 14, status: 'In Progress', progress: 60,
+        readiness: 'At Risk', readinessKey: 'at_risk', risk: 'Medium', riskKey: 'medium' },
+      getMyTasks: { pending: over.concat([{ id: 't3', table: 'demo', name: 'HR induction', due: '2026-12-12', priority: 'Medium', status: 'Pending', owner: 'HR', done: false, overdue: false }]),
+        completed: [{ id: 't4', table: 'demo', name: 'Submit documents', due: '2026-12-02', priority: 'High', status: 'Complete', owner: 'Employee', done: true, overdue: false }],
+        overdueCount: 2 },
+      getMyReadiness: { found: true, readiness: 'At Risk', readinessKey: 'at_risk', risk: 'Medium', riskKey: 'medium',
+        progress: 60, score: '60', blocking: 'Background verification', reason: 'Background verification is pending and overdue.' },
+      getHrKpis: { denied: false, total: 25, ready: 15, atRisk: 6, notReady: 4, overdue: 8 },
+      getHrEmployees: [
+        { id: 'e1', table: 'demo', name: 'Aarav Kumar', dept: 'IT', joining: '2026-12-15', progress: 90, readiness: 'Ready', readinessKey: 'ready', risk: 'Low', riskKey: 'low' },
+        { id: 'e2', table: 'demo', name: 'Diya Raj', dept: 'HR', joining: '2026-12-18', progress: 60, readiness: 'At Risk', readinessKey: 'at_risk', risk: 'Medium', riskKey: 'medium' },
+        { id: 'e3', table: 'demo', name: 'Karthik Iyer', dept: 'Finance', joining: '2026-12-20', progress: 35, readiness: 'Not Ready', readinessKey: 'not_ready', risk: 'High', riskKey: 'high' }
+      ],
+      getHrOverdueTasks: over
+    };
+    return m[name];
+  },
+
+  getMyOnboarding: function() {
+    if (this.mock.onb) return this._mock('getMyOnboarding');
+    var o = this._myOnb();
+    if (!o) return { found: false };
+    var f = this.F.onb;
+    return { found: true, id: o.getUniqueValue(), table: this.T.onb,
+      name: o.getDisplayValue(f.name) || gs.getUserDisplayName(),
+      dept: o.getDisplayValue(f.dept), desig: o.getDisplayValue(f.desig),
+      joining: o.getDisplayValue(f.joining), daysToJoin: this._daysTo(o.getValue(f.joining)),
+      status: o.getDisplayValue(f.status),
+      progress: parseInt(o.getValue(f.progress) || '0', 10),
+      readiness: o.getDisplayValue(f.readiness), readinessKey: o.getValue(f.readiness),
+      risk: o.getDisplayValue(f.risk), riskKey: o.getValue(f.risk) };
+  },
+
+  getMyTasks: function() {
+    if (this.mock.task) return this._mock('getMyTasks');
+    var out = { pending: [], completed: [], overdueCount: 0 };
+    var o = this._myOnb();
+    if (!o) return out;
+    var tf = this.F.task;
+    var t = new GlideRecordSecure(this.T.task);
+    t.addQuery(tf.link, tf.linkIsEmployee ? gs.getUserID() : o.getUniqueValue());
+    t.orderBy(tf.due);
+    t.query();
+    while (t.next()) {
+      var r = this._row(t);
+      if (r.done) out.completed.push(r);
+      else { out.pending.push(r); if (r.overdue) out.overdueCount++; }
+    }
+    return out;
+  },
+
+  getMyReadiness: function() {
+    if (this.mock.risk) return this._mock('getMyReadiness');
+    var o = this._myOnb();
+    if (!o) return { found: false };
+    var f = this.F.onb, rf = this.F.risk;
+    var out = { found: true, readiness: o.getDisplayValue(f.readiness), readinessKey: o.getValue(f.readiness),
+                risk: o.getDisplayValue(f.risk), riskKey: o.getValue(f.risk),
+                progress: parseInt(o.getValue(f.progress) || '0', 10), score: '', blocking: '', reason: '' };
+    var r = new GlideRecordSecure(this.T.risk);
+    r.addQuery(rf.link, o.getUniqueValue());
+    r.orderByDesc('sys_updated_on');
+    r.setLimit(1);
+    r.query();
+    if (r.next()) {
+      out.score = r.getValue(rf.score);
+      out.blocking = r.getDisplayValue(rf.blocking);
+      out.reason = r.getDisplayValue(rf.reason);
+    }
+    return out;
+  },
+
+  _isHr: function() { return gs.hasRole(this.hrRole) || gs.hasRole('admin'); },
+
+  getHrKpis: function() {
+    if (this.mock.hr) return this._mock('getHrKpis');
+    if (!this._isHr()) return { denied: true };
+    var f = this.F.onb, tf = this.F.task;
+    var cnt = function(table, conds) {
+      var a = new GlideAggregate(table);
+      for (var i = 0; i < conds.length; i++) a.addQuery(conds[i][0], conds[i][1], conds[i][2]);
+      a.addAggregate('COUNT');
+      a.query();
+      return a.next() ? parseInt(a.getAggregate('COUNT'), 10) : 0;
+    };
+    return { denied: false,
+      total: cnt(this.T.onb, []),
+      ready: cnt(this.T.onb, [[f.readiness, '=', this.V.ready]]),
+      atRisk: cnt(this.T.onb, [[f.readiness, '=', this.V.atRisk]]),
+      notReady: cnt(this.T.onb, [[f.readiness, '=', this.V.notReady]]),
+      overdue: cnt(this.T.task, [[tf.status, '!=', this.V.done], [tf.due, '<', gs.beginningOfToday()]]) };
+  },
+
+  getHrEmployees: function(onlyAtRisk) {
+    if (this.mock.hr) {
+      var all = this._mock('getHrEmployees');
+      return onlyAtRisk ? all.filter(function(r) { return r.readinessKey == 'at_risk'; }) : all;
+    }
+    var rows = [];
+    if (!this._isHr()) return rows;
+    var f = this.F.onb;
+    var o = new GlideRecordSecure(this.T.onb);
+    if (onlyAtRisk) o.addQuery(f.readiness, this.V.atRisk);
+    o.orderBy(f.joining);
+    o.setLimit(50);
+    o.query();
+    while (o.next()) rows.push({ id: o.getUniqueValue(), table: this.T.onb, name: o.getDisplayValue(f.name),
+      dept: o.getDisplayValue(f.dept), joining: o.getDisplayValue(f.joining),
+      progress: parseInt(o.getValue(f.progress) || '0', 10),
+      readiness: o.getDisplayValue(f.readiness), readinessKey: o.getValue(f.readiness),
+      risk: o.getDisplayValue(f.risk), riskKey: o.getValue(f.risk) });
+    return rows;
+  },
+
+  getHrOverdueTasks: function() {
+    if (this.mock.hr) return this._mock('getHrOverdueTasks');
+    var rows = [];
+    if (!this._isHr()) return rows;
+    var tf = this.F.task;
+    var t = new GlideRecordSecure(this.T.task);
+    t.addQuery(tf.status, '!=', this.V.done);
+    t.addQuery(tf.due, '<', gs.beginningOfToday());
+    t.orderBy(tf.due);
+    t.setLimit(50);
+    t.query();
+    while (t.next()) rows.push(this._row(t));
+    return rows;
+  },
+  type: 'OnboardxPortalData'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:21:22</sys_created_on>
+        <sys_id>764e17632c7413107f448119a4a484ad</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>OnboardxPortalData</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_764e17632c7413107f448119a4a484ad</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 10:03:44</sys_updated_on>
+    </sys_script_include>
+</record_update>
