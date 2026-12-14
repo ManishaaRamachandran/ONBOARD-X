@@ -2,7 +2,7 @@
     <ais_search_profile_ais_genius_result_configuration_m2m action="INSERT_OR_UPDATE">
         <genius_result_configuration display_value="Now Assist Actions">a17c66ef77b9f110be280d892c5a9986</genius_result_configuration>
         <order>100</order>
-        <profile display_value="Now Assist in Virtual Agent - 1ca564b11494953107f4459e743ab40b9">f2568791494953107f4459e743ab402a</profile>
+        <profile display_value="Now Assist in Virtual Agent - 1">f2568791494953107f4459e743ab402a</profile>
         <sys_class_name>ais_search_profile_ais_genius_result_configuration_m2m</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-08 14:05:21</sys_created_on>

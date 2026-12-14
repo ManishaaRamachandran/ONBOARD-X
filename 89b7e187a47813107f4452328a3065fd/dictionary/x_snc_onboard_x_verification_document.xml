@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="9355b6132df413107f44796e7702be54" label="Verification Document" max_length="40" name="x_snc_onboard_x_verification_document" type="collection">
+        <element default="true" label="Mandatory" max_length="40" name="mandatory" type="boolean"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" display="true" label="Verification Number" mandatory="true" max_length="40" name="number" type="string"/>
+        <element label="Rejection Reason" max_length="1000" name="rejection_reason" type="string"/>
+        <element label="Verified By" max_length="32" name="verified_by" reference="sys_user" reference_qual="active=true^EQ" reference_qual_condition="active=true^EQ" type="reference"/>
+        <element label="Submitted On" max_length="40" name="submitted_on" type="glide_date_time"/>
+        <element label="Joiner" mandatory="true" max_length="32" name="joiner" reference="x_snc_onboard_x_joiner" type="reference"/>
+        <element choice="1" label="Document Type" mandatory="true" max_length="40" name="document_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Identity Proof" sequence="100" value="identity_proof"/>
+                <element inactive_on_update="false" label="PF Declaration" sequence="800" value="pf_declaration"/>
+                <element inactive_on_update="false" label="Bank Details" sequence="700" value="bank_details"/>
+                <element inactive_on_update="false" label="Education Certificate" sequence="400" value="education_certificate"/>
+                <element inactive_on_update="false" label="Address Proof" sequence="200" value="address_proof"/>
+                <element inactive_on_update="false" label="ESI Declaration" sequence="900" value="esi_declaration"/>
+                <element inactive_on_update="false" label="Experience Letter" sequence="500" value="experience_letter"/>
+                <element inactive_on_update="false" label="Other" sequence="1000" value="other"/>
+                <element inactive_on_update="false" label="Relieving Letter" sequence="600" value="relieving_letter"/>
+                <element inactive_on_update="false" label="PAN Card" sequence="300" value="pan_card"/>
+            </choice>
+        </element>
+        <element label="Remarks" max_length="4000" name="remarks" type="string"/>
+        <element label="Last Reminder Sent" max_length="40" name="last_reminder_sent" type="glide_date_time"/>
+        <element label="Due Date" mandatory="true" max_length="40" name="due_date" type="glide_date"/>
+        <element choice="3" default="pending" label="Verification Status" mandatory="true" max_length="40" name="verification_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Verified" sequence="500" value="verified"/>
+                <element inactive_on_update="false" label="Under Review" sequence="400" value="under_review"/>
+                <element inactive_on_update="false" label="Submitted" sequence="300" value="submitted"/>
+                <element inactive_on_update="false" label="Pending" sequence="100" value="pending"/>
+                <element inactive_on_update="false" label="Rejected" sequence="600" value="rejected"/>
+                <element inactive_on_update="false" label="Missing" sequence="200" value="missing"/>
+            </choice>
+        </element>
+        <element default="true" label="Active" max_length="40" name="active" type="boolean"/>
+        <element label="Verified On" max_length="40" name="verified_on" type="glide_date_time"/>
+        <element default="0" label="Reminder Count" max_length="40" name="reminder_count" type="integer"/>
+        <index name="index">
+            <element name="joiner"/>
+        </index>
+        <index name="index2">
+            <element name="verified_by"/>
+        </index>
+    </element>
+</database>

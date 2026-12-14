@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_widget">
+    <par_dashboard_widget action="DELETE">
+        <canvas display_value="">c9475a22c18513107f44ee8aaa89b0a5</canvas>
+        <component display_value="Single score">d24d53f60350de7a652caf3188a46ed2</component>
+        <component_props>{"configVersion":"23.0.0-ci-SNAPSHOT","scoreSize":"auto","scoreAlignment":"center","headingPosition":"top","sparklineStyle":"area","scoreIcon":"","iconStyle":"background","showScoreDate":false,"useRelativeScoreTime":false,"showScoreUpdateTime":false,"showZero":true,"wrapElements":false,"colorConfig":{"type":"singleColor","values":[{"color":"65b3038aa9fe3dba010dc89ef61f51dc","metric":"ZEdGaWJHVjRYM051WTE5dmJtSnZZWEprWDNoZmFtOXBibVZ5TVRjNU56QTJNams0TXpRek53PT0xNzk3MDYyOTg1ODYx"}]},"newReporting":false,"enableAddZerosAtApi":true,"additionalGroupByConfig":[],"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"label":"Joiner","sourceType":"table","tableOrViewName":"x_snc_onboard_x_joiner","filterQuery":"joining_date&gt;=javascript:gs.beginningOfToday()^joining_dateRELATIVELT@dayofweek@ahead@7","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGV4X3NuY19vbmJvYXJkX3hfam9pbmVyMTc5NzA2Mjk4MzQzNw==","dataCategories":["trend","group","simple"]}],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"lineClamp":1,"headerTitleAlignment":"center","wrapTitle":true,"showLoadingIndicator":false,"showHeaderSeparator":true,"contextMenuActions":[],"headerTitle":"Upcoming Joiners","headingLevel":2,"description":"Number of joiners scheduled to join within the next 7 days.","showBorder":true,"bareBorder":false,"telemetry":null,"showDataPassthrough":false,"showAdditionalGroupBySelector":false,"allowAdditionalGroupByPerMetric":false,"metrics":[{"dataSource":"dGFibGV4X3NuY19vbmJvYXJkX3hfam9pbmVyMTc5NzA2Mjk4MzQzNw==","id":"ZEdGaWJHVjRYM051WTE5dmJtSnZZWEprWDNoZmFtOXBibVZ5TVRjNU56QTJNams0TXpRek53PT0xNzk3MDYyOTg1ODYx","aggregateFunction":"COUNT","numberFormat":{"customFormat":false},"axisId":"primary"}],"groupBy":null,"filterPerMetric":[],"sortBy":"value","sortByOrder":"desc","trendBy":null,"showChange":false,"showChangePercentage":false,"showTarget":false,"showForecast":false,"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showGapPercentage":false,"showSparkline":false,"showMetricLabel":false,"showThreshold":false,"showComment":false,"followFilters":true,"showFilterIcon":true,"enableRealTimeUpdate":false,"enableDrilldown":true,"enableClickAndStay":false,"showDataTable":false,"enableCustomEmptyState":false,"componentId":"aghxxf8w","emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateHeadingLevel":3,"emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","refreshFrequency":null,"hideDevSettings":false,"configPropModifiers":{},"filterConfigurations":"@state.parFilters","showMaximumRange":false,"allowChangeDateRange":false,"showDateRangeByDefault":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"autoAggregatePeriods":false,"scoreType":null,"showChangeFrom":false,"useCurrentDateForEnd":false,"period":"M","useDataCache":false,"cacheExpirationTime":0,"showCacheTime":true,"dateFormat":"default","showRefresh":true,"showExportOptions":true,"showFilterAsSeparateSeries":false,"userInfo":"@context.session.user","colors":{}}</component_props>
+        <h>12</h>
+        <name/>
+        <required_translations>[{"comment":"","message":"Joiner","code":"PAR_DASHBOARD.c9475a22c18513107f44ee8aaa89b0a5.39fcd26ec18513107f44ee8aaa89b0e1"},{"comment":"","message":"Upcoming Joiners","code":"PAR_DASHBOARD.c9475a22c18513107f44ee8aaa89b0a5.39fcd26ec18513107f44ee8aaa89b0e1"},{"comment":"","message":"Number of joiners scheduled to join within the next 7 days.","code":"PAR_DASHBOARD.c9475a22c18513107f44ee8aaa89b0a5.39fcd26ec18513107f44ee8aaa89b0e1"},{"comment":"","message":"No data available.","code":"PAR_DASHBOARD.c9475a22c18513107f44ee8aaa89b0a5.39fcd26ec18513107f44ee8aaa89b0e1"},{"comment":"","message":"There are no scores available for the selected criteria. Contact your admin for more info.","code":"PAR_DASHBOARD.c9475a22c18513107f44ee8aaa89b0a5.39fcd26ec18513107f44ee8aaa89b0e1"}]</required_translations>
+        <stored_component/>
+        <sys_class_name>par_dashboard_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 08:16:50</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>39fcd26ec18513107f44ee8aaa89b0e1</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>par_dashboard_widget_39fcd26ec18513107f44ee8aaa89b0e1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 08:20:35</sys_updated_on>
+        <visualization/>
+        <w>12</w>
+        <widget_props/>
+        <x>12</x>
+        <y>0</y>
+    </par_dashboard_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</application>
+        <file_path/>
+        <instance_id>3d05706197b0175007d2fd81c153afcf</instance_id>
+        <instance_name>sya-nov-3729-0039</instance_name>
+        <name>par_dashboard_widget_39fcd26ec18513107f44ee8aaa89b0e1</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_widget"><par_dashboard_widget action="INSERT_OR_UPDATE"><canvas display_value="">c9475a22c18513107f44ee8aaa89b0a5</canvas><component display_value="Single score">d24d53f60350de7a652caf3188a46ed2</component><component_props>{"configVersion":"23.0.0-ci-SNAPSHOT","scoreSize":"auto","scoreAlignment":"center","headingPosition":"top","sparklineStyle":"area","scoreIcon":"","iconStyle":"background","showScoreDate":false,"useRelativeScoreTime":false,"showScoreUpdateTime":false,"showZero":true,"wrapElements":false,"colorConfig":{"type":"singleColor","values":[{"color":"65b3038aa9fe3dba010dc89ef61f51dc","metric":"ZEdGaWJHVjRYM051WTE5dmJtSnZZWEprWDNoZmFtOXBibVZ5TVRjNU56QTJNams0TXpRek53PT0xNzk3MDYyOTg1ODYx"}]},"newReporting":false,"enableAddZerosAtApi":true,"additionalGroupByConfig":[],"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"label":"Joiner","sourceType":"table","tableOrViewName":"x_snc_onboard_x_joiner","filterQuery":"joining_date&gt;=javascript:gs.beginningOfToday()^joining_dateRELATIVELT@dayofweek@ahead@7","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGV4X3NuY19vbmJvYXJkX3hfam9pbmVyMTc5NzA2Mjk4MzQzNw==","dataCategories":["trend","group","simple"]}],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"lineClamp":1,"headerTitleAlignment":"center","wrapTitle":true,"showLoadingIndicator":false,"showHeaderSeparator":true,"contextMenuActions":[],"headerTitle":"Upcoming Joiners","headingLevel":2,"description":"Number of joiners scheduled to join within the next 7 days.","showBorder":true,"bareBorder":false,"telemetry":null,"showDataPassthrough":false,"showAdditionalGroupBySelector":false,"allowAdditionalGroupByPerMetric":false,"metrics":[{"dataSource":"dGFibGV4X3NuY19vbmJvYXJkX3hfam9pbmVyMTc5NzA2Mjk4MzQzNw==","id":"ZEdGaWJHVjRYM051WTE5dmJtSnZZWEprWDNoZmFtOXBibVZ5TVRjNU56QTJNams0TXpRek53PT0xNzk3MDYyOTg1ODYx","aggregateFunction":"COUNT","numberFormat":{"customFormat":false},"axisId":"primary"}],"groupBy":null,"filterPerMetric":[],"sortBy":"value","sortByOrder":"desc","trendBy":null,"showChange":false,"showChangePercentage":false,"showTarget":false,"showForecast":false,"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showGapPercentage":false,"showSparkline":false,"showMetricLabel":false,"showThreshold":false,"showComment":false,"followFilters":true,"showFilterIcon":true,"enableRealTimeUpdate":false,"enableDrilldown":true,"enableClickAndStay":false,"showDataTable":false,"enableCustomEmptyState":false,"componentId":"aghxxf8w","emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateHeadingLevel":3,"emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","refreshFrequency":null,"hideDevSettings":false,"configPropModifiers":{},"filterConfigurations":"@state.parFilters","showMaximumRange":false,"allowChangeDateRange":false,"showDateRangeByDefault":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"autoAggregatePeriods":false,"scoreType":null,"showChangeFrom":false,"useCurrentDateForEnd":false,"period":"M","useDataCache":false,"cacheExpirationTime":0,"showCacheTime":true,"dateFormat":"default","showRefresh":true,"showExportOptions":true,"showFilterAsSeparateSeries":false,"userInfo":"@context.session.user","colors":{}}</component_props><h>12</h><name/><required_translations>[{"comment":"","message":"Joiner","code":"PAR_DASHBOARD.c9475a22c18513107f44ee8aaa89b0a5.39fcd26ec18513107f44ee8aaa89b0e1"},{"comment":"","message":"Upcoming Joiners","code":"PAR_DASHBOARD.c9475a22c18513107f44ee8aaa89b0a5.39fcd26ec18513107f44ee8aaa89b0e1"},{"comment":"","message":"Number of joiners scheduled to join within the next 7 days.","code":"PAR_DASHBOARD.c9475a22c18513107f44ee8aaa89b0a5.39fcd26ec18513107f44ee8aaa89b0e1"},{"comment":"","message":"No data available.","code":"PAR_DASHBOARD.c9475a22c18513107f44ee8aaa89b0a5.39fcd26ec18513107f44ee8aaa89b0e1"},{"comment":"","message":"There are no scores available for the selected criteria. Contact your admin for more info.","code":"PAR_DASHBOARD.c9475a22c18513107f44ee8aaa89b0a5.39fcd26ec18513107f44ee8aaa89b0e1"}]</required_translations><stored_component/><sys_class_name>par_dashboard_widget</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-12 08:16:50</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>39fcd26ec18513107f44ee8aaa89b0e1</sys_id><sys_mod_count>1</sys_mod_count><sys_name/><sys_overrides/><sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package><sys_policy/><sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope><sys_update_name>par_dashboard_widget_39fcd26ec18513107f44ee8aaa89b0e1</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-12 08:20:35</sys_updated_on><visualization/><w>12</w><widget_props/><x>12</x><y>0</y></par_dashboard_widget></record_update>]]></payload>
+        <payload_hash>-1668670161</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>a2e1c5f32c3453107f448119a4a484df</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 08:20:36</sys_created_on>
+        <sys_id>fcdd9eaec18513107f44ee8aaa89b088</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a26956f4bd0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 08:20:36</sys_updated_on>
+        <type>PAR Dashboard Widget</type>
+        <update_guid>30dd9eae3f851310a65fc08f72e2da88</update_guid>
+        <update_guid_history>30dd9eae3f851310a65fc08f72e2da88:-1668670161,b9fcd26eb28513108ec9853bef348fe3:1282601670</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">24e06ee2c1c513107f44ee8aaa89b09f</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 08:33:58</sys_created_on>
+        <sys_db_object display_value="" name="par_dashboard_widget">par_dashboard_widget</sys_db_object>
+        <sys_id>0372a62e08f347a9803aba85c8d843a9</sys_id>
+        <sys_metadata>39fcd26ec18513107f44ee8aaa89b0e1</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_scope_delete display_value="">112ffbce95bc4eabb599242f27613419</sys_scope_delete>
+        <sys_update_name>par_dashboard_widget_39fcd26ec18513107f44ee8aaa89b0e1</sys_update_name>
+        <sys_update_version display_value="par_dashboard_widget_39fcd26ec18513107f44ee8aaa89b0e1">fcdd9eaec18513107f44ee8aaa89b088</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 08:33:58</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

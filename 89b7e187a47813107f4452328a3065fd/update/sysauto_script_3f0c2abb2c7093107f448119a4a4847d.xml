@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 09:00:00</entered_time>
+        <max_drift/>
+        <name>ONBOARD-X Daily HRSD Task Monitoring</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month>1</run_month>
+        <run_period/>
+        <run_start/>
+        <run_time>1970-01-01 09:00:00</run_time>
+        <run_type>daily</run_type>
+        <run_weekinmonth>1</run_weekinmonth>
+        <script><![CDATA[(function executeHRSDMonitoring() {
+
+    var PREFIX = "[ONBOARD-X HRSD SLA] ";
+
+    var ID = "f420b871d88113107f443c123ae5b065";
+
+    try {
+
+        gs.info(PREFIX + "Monitoring started");
+
+        // 1. Protect existing employees
+
+        var joiner = new GlideRecordSecure(
+            "x_snc_onboard_x_joiner"
+        );
+
+        if (!joiner.get(ID) ||
+            joiner.getValue("employee_name") !==
+                "HRSD_WF_TEST_001" ||
+            joiner.getValue("personal_email") !==
+                "hrsd.wf.test001@example.invalid") {
+
+            throw new Error(
+                "Invalid synthetic test Joiner"
+            );
+        }
+
+        // 2. Evaluate current deadlines
+
+        var today = new GlideDateTime()
+            .getLocalDate().getValue();
+
+        var service = new HRSDSLAService();
+
+        var result = service.evaluateJoiner(
+            ID, today
+        );
+
+        if (!result.success) {
+
+            throw new Error(
+                JSON.stringify(result.errors)
+            );
+        }
+
+        gs.info(
+            PREFIX + "Evaluation Date: " + today
+        );
+
+        // 3. Reminder candidates
+
+        for (var i = 0;
+             i < result.reminders.length; i++) {
+
+            var reminder = result.reminders[i];
+
+            gs.info(
+
+                PREFIX +
+
+                "REMINDER CANDIDATE: " +
+
+                reminder.task +
+
+                " | Remaining Days: " +
+
+                reminder.remainingDays +
+
+                " | Assignment Missing: " +
+
+                reminder.assignmentMissing
+            );
+        }
+
+        // 4. Escalation candidates
+
+        for (var j = 0;
+             j < result.escalations.length; j++) {
+
+            var escalation =
+                result.escalations[j];
+
+            gs.warn(
+
+                PREFIX +
+
+                "ESCALATION CANDIDATE: " +
+
+                escalation.task +
+
+                " | State: " +
+
+                escalation.state +
+
+                " | Reasons: " +
+
+                escalation.reasons.join(", ")
+            );
+        }
+
+        // 5. Assignment exceptions
+
+        for (var k = 0;
+             k < result.assignmentExceptions.length;
+             k++) {
+
+            gs.warn(
+
+                PREFIX +
+
+                "ASSIGNMENT EXCEPTION: " +
+
+                result.assignmentExceptions[k].task
+            );
+        }
+
+        // 6. Deadline exceptions
+
+        for (var m = 0;
+             m < result.deadlineExceptions.length;
+             m++) {
+
+            gs.warn(
+
+                PREFIX +
+
+                "DEADLINE EXCEPTION: " +
+
+                result.deadlineExceptions[m].task
+            );
+        }
+
+        // 7. Consolidated monitoring summary
+
+        var summary = {
+
+            evaluationDate: today,
+
+            totalTasks: result.totalTasks,
+
+            completedTasks: result.completed,
+
+            cancelledTasks: result.cancelled,
+
+            breachedTasks: result.breached,
+
+            reminderCandidates:
+                result.reminders.length,
+
+            escalationCandidates:
+                result.escalations.length,
+
+            assignmentExceptions:
+                result.assignmentExceptions.length,
+
+            deadlineExceptions:
+                result.deadlineExceptions.length,
+
+            notificationsSent: 0,
+
+            dryRun: true
+        };
+
+        gs.info(
+
+            PREFIX +
+
+            "SUMMARY: " +
+
+            JSON.stringify(summary)
+        );
+
+        gs.info(
+            PREFIX + "FINAL RESULT: PASS"
+        );
+
+    } catch (e) {
+
+        gs.error(
+
+            PREFIX +
+
+            "FINAL RESULT: FAIL | " +
+
+            e.message
+        );
+    }
+
+})();
+(function () {
+
+    try {
+
+        var today = new GlideDateTime()
+            .getLocalDate()
+            .getValue();
+
+        var service =
+            new HRSDNotificationOrchestrator();
+
+        var result = service.run(today);
+
+        gs.info(
+            "[ONBOARD-X NOTIFICATION ORCHESTRATOR] " +
+            JSON.stringify(result)
+        );
+
+        if (!result.success) {
+
+            gs.error(
+                "[ONBOARD-X NOTIFICATION ERROR] " +
+                JSON.stringify(result.errors)
+            );
+        }
+
+    } catch (e) {
+
+        gs.error(
+            "[ONBOARD-X NOTIFICATION ERROR] " +
+            e.message
+        );
+    }
+
+})();
+(function () {
+
+    try {
+
+        var service =
+            new HRSDNotificationRecoveryService();
+
+        var result = service.inspectTestLogs();
+
+        gs.info(
+            "[ONBOARD-X NOTIFICATION RECOVERY] " +
+            JSON.stringify({
+
+                success: result.success,
+
+                totalLogs: result.totalLogs,
+
+                pending: result.pending,
+
+                failed: result.failed,
+
+                queued: result.queued,
+
+                sent: result.sent,
+
+                skipped: result.skipped,
+
+                reviewRequired: result.reviewRequired,
+
+                invalid: result.invalid,
+
+                retriesRequested:
+                    result.retriesRequested,
+
+                errors: result.errors
+            })
+        );
+
+        if (!result.success) {
+
+            gs.error(
+                "[ONBOARD-X RECOVERY ERROR] " +
+                JSON.stringify(result.errors)
+            );
+        }
+
+        if (result.reviewRequired > 0) {
+
+            gs.warn(
+                "[ONBOARD-X RECOVERY REVIEW] " +
+                result.reviewRequired +
+                " notifications require manual review"
+            );
+        }
+
+        if (result.queued > 0) {
+
+            gs.info(
+                "[ONBOARD-X RECOVERY] " +
+                result.queued +
+                " queued records require processing verification"
+            );
+        }
+
+    } catch (e) {
+
+        gs.error(
+            "[ONBOARD-X RECOVERY ERROR] " +
+            e.message
+        );
+    }
+
+})();]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 20:20:01</sys_created_on>
+        <sys_id>3f0c2abb2c7093107f448119a4a4847d</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>ONBOARD-X Daily HRSD Task Monitoring</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sysauto_script_3f0c2abb2c7093107f448119a4a4847d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:29:16</sys_updated_on>
+        <time_zone>floating</time_zone>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

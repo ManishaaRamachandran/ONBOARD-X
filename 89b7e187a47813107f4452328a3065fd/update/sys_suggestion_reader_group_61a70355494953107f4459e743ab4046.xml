@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_suggestion_reader_group">
     <sys_suggestion_reader_group action="INSERT_OR_UPDATE">
         <click_in_mode>false</click_in_mode>
-        <context_config_id display_value="Now Assist in Virtual Agent - 2">dda70355494953107f4459e743ab401e</context_config_id>
+        <context_config_id display_value="ONBOARD-X Employee AI Assistant">dda70355494953107f4459e743ab401e</context_config_id>
         <limit>5</limit>
         <order>600</order>
         <section_header>Suggested</section_header>

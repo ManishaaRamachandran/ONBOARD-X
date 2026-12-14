@@ -3,7 +3,7 @@
         <active>true</active>
         <icon>aab90f4b532f7210387c24d3a0f7b442</icon>
         <label>Call Support (Daily 5AM - 11 PM)</label>
-        <now_assist_deployment display_value="Now Assist in Virtual Agent - 2">aca78f15494953107f4459e743ab400e</now_assist_deployment>
+        <now_assist_deployment display_value="ONBOARD-X Employee AI Assistant">aca78f15494953107f4459e743ab400e</now_assist_deployment>
         <order>1</order>
         <sys_class_name>sys_now_assist_deployment_menu_item</sys_class_name>
         <sys_created_by>admin</sys_created_by>

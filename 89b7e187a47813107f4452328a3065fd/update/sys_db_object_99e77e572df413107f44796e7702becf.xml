@@ -16,7 +16,7 @@
         <label>Batch</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_snc_onboard_x_batch</name>
-        <number_ref display_value="JNR, BAT, LOC, VER, AST, DEP, DEC">3488f2d72df413107f44796e7702bed9</number_ref>
+        <number_ref display_value="BAT">3488f2d72df413107f44796e7702bed9</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>

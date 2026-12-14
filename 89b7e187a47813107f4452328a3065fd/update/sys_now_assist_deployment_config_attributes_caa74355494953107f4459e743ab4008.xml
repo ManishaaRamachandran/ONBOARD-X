@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_now_assist_deployment_config_attributes">
     <sys_now_assist_deployment_config_attributes action="INSERT_OR_UPDATE">
-        <deployment_config display_value="Now Assist in Virtual Agent - 2">68a78f15494953107f4459e743ab4014</deployment_config>
+        <deployment_config display_value="ONBOARD-X Employee AI Assistant">68a78f15494953107f4459e743ab4014</deployment_config>
         <name>ai_chat_logo</name>
         <sys_class_name>sys_now_assist_deployment_config_attributes</sys_class_name>
         <sys_created_by>admin</sys_created_by>

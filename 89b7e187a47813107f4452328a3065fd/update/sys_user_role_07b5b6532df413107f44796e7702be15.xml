@@ -4,7 +4,7 @@
         <can_delegate>true</can_delegate>
         <description/>
         <elevated_privilege>false</elevated_privilege>
-        <federated_id/>
+        <federated_id>1iwokJpHDlB7zKjnS9XiFG90kE2cRpAtXOeDF5BjLRo=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>
         <name>x_snc_onboard_x.verification_document_user</name>

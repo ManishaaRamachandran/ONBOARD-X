@@ -4,7 +4,7 @@
         <can_delegate>true</can_delegate>
         <description/>
         <elevated_privilege>false</elevated_privilege>
-        <federated_id/>
+        <federated_id>SOhBa7DAiQYZaImogfTi4O+Q4/A7eqCa2w2ckEyTjmg=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>
         <name>x_snc_onboard_x.hrsd_notification_log_user</name>

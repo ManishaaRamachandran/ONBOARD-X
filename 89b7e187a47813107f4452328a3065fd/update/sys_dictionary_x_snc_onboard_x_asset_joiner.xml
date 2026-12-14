@@ -53,7 +53,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-02 08:24:39</sys_created_on>
-        <sys_id>897e7e572d3813107f44796e7702be3c</sys_id>
         <sys_name>Joiner</sys_name>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
         <sys_policy/>

@@ -4,7 +4,7 @@
         <can_delegate>true</can_delegate>
         <description>HR admin, full access</description>
         <elevated_privilege>false</elevated_privilege>
-        <federated_id/>
+        <federated_id>pobUTlcebmbzleQTODaY2mw6BQsU5bvPcMg5Ex40SKw=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>
         <name>x_snc_onboard_x.hr_admin</name>

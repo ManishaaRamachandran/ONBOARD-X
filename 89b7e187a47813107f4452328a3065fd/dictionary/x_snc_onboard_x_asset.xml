@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="e47eb2d72d3813107f44796e7702be50" label="Asset" max_length="40" name="x_snc_onboard_x_asset" type="collection">
+        <element label="Asset tag" max_length="40" name="asset_tag" type="string"/>
+        <element choice="1" label="Asset type" max_length="40" name="asset_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="seat" sequence="3" value="seat"/>
+                <element inactive_on_update="false" label="access_card" sequence="2" value="access_card"/>
+                <element inactive_on_update="false" label="vpn_token" sequence="4" value="vpn_token"/>
+                <element inactive_on_update="false" label="laptop" sequence="1" value="laptop"/>
+            </choice>
+        </element>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="requested" value="requested"/>
+                <element inactive_on_update="false" label="assigned" value="assigned"/>
+                <element inactive_on_update="false" label="unavailable" value="unavailable"/>
+                <element inactive_on_update="false" label="delivered" value="delivered"/>
+                <element inactive_on_update="false" label="in_stock" value="in_stock"/>
+            </choice>
+        </element>
+        <element label="Joiner" max_length="32" name="joiner" reference="x_snc_onboard_x_joiner" type="reference"/>
+        <element label="Assigned date" max_length="40" name="assigned_date" type="glide_date"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Last updated on" max_length="40" name="last_updated_on" type="glide_date_time"/>
+        <index name="index">
+            <element name="joiner"/>
+        </index>
+    </element>
+</database>

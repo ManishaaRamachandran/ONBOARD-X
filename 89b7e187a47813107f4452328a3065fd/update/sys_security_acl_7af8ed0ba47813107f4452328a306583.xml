@@ -7,7 +7,7 @@
         <condition/>
         <controlled_by_refs/>
         <decision_type>allow</decision_type>
-        <description>Default access control on x_snc_onboard_x_joiner</description>
+        <description>Allow write for records in x_snc_onboard_x_joiner, for users with role x_snc_onboard_x.joiner_user.</description>
         <local_or_existing>Existing</local_or_existing>
         <name>x_snc_onboard_x_joiner</name>
         <operation display_value="write">write</operation>
@@ -17,7 +17,7 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-01 07:30:58</sys_created_on>
         <sys_id>7af8ed0ba47813107f4452328a306583</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>x_snc_onboard_x_joiner</sys_name>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
         <sys_policy/>

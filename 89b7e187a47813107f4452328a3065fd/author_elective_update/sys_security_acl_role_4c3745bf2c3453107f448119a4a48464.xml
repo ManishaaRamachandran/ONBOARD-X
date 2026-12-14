@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="DELETE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 12:59:34</sys_created_on>
+        <sys_id>4c3745bf2c3453107f448119a4a48464</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>.x_snc_onboard_x.hr_agent</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_security_acl display_value="">71e60d7f2c3453107f448119a4a484e4</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_4c3745bf2c3453107f448119a4a48464</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 12:59:34</sys_updated_on>
+        <sys_user_role display_value="x_snc_onboard_x.hr_agent" name="x_snc_onboard_x.hr_agent">4ca3c1f72c3453107f448119a4a48458</sys_user_role>
+    </sys_security_acl_role>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</application>
+        <file_path/>
+        <instance_id>3d05706197b0175007d2fd81c153afcf</instance_id>
+        <instance_name>sya-nov-3729-0039</instance_name>
+        <name>sys_security_acl_role_4c3745bf2c3453107f448119a4a48464</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-03 12:59:34</sys_created_on><sys_id>4c3745bf2c3453107f448119a4a48464</sys_id><sys_mod_count>0</sys_mod_count><sys_name>.x_snc_onboard_x.hr_agent</sys_name><sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package><sys_policy/><sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope><sys_security_acl display_value="">71e60d7f2c3453107f448119a4a484e4</sys_security_acl><sys_update_name>sys_security_acl_role_4c3745bf2c3453107f448119a4a48464</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-03 12:59:34</sys_updated_on><sys_user_role display_value="x_snc_onboard_x.hr_agent" name="x_snc_onboard_x.hr_agent">4ca3c1f72c3453107f448119a4a48458</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+        <payload_hash>1383249901</payload_hash>
+        <record_name>.x_snc_onboard_x.hr_agent</record_name>
+        <reverted_from/>
+        <source>a2e1c5f32c3453107f448119a4a484df</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 12:59:35</sys_created_on>
+        <sys_id>e75789bf2c3453107f448119a4a484ea</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a23bfd22db0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 12:59:35</sys_updated_on>
+        <type>Access Roles</type>
+        <update_guid>e75789bf85345310a1382262b2afb6e9</update_guid>
+        <update_guid_history>e75789bf85345310a1382262b2afb6e9:1383249901</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value=".x_snc_onboard_x.hr_agent">12ea45772c7453107f448119a4a4844f</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 13:15:03</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl_role">sys_security_acl_role</sys_db_object>
+        <sys_id>300003a1793c4debaf2dc1a8987c7eb9</sys_id>
+        <sys_metadata>4c3745bf2c3453107f448119a4a48464</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>.x_snc_onboard_x.hr_agent</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_parent display_value="x_snc_onboard_x_joiner">71e60d7f2c3453107f448119a4a484e4</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_scope_delete display_value="">112ffbce95bc4eabb599242f27613419</sys_scope_delete>
+        <sys_update_name>sys_security_acl_role_4c3745bf2c3453107f448119a4a48464</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_role_4c3745bf2c3453107f448119a4a48464">e75789bf2c3453107f448119a4a484ea</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 13:15:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

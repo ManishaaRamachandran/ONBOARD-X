@@ -7,7 +7,7 @@
         <condition/>
         <controlled_by_refs/>
         <decision_type>allow</decision_type>
-        <description>Allows deletion of ONBOARD-X Verification Document records by authorized ONBOARD-X application administrators. Prevents ordinary verification users from deleting verification records through this ACL.</description>
+        <description>Allow delete for records in x_snc_onboard_x_verification_document, for users with role x_snc_onboard_x.admin.</description>
         <local_or_existing>Existing</local_or_existing>
         <name>x_snc_onboard_x_verification_document</name>
         <operation display_value="delete">delete</operation>
@@ -17,14 +17,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-02 07:44:51</sys_created_on>
         <sys_id>e3b5b6532df413107f44796e7702bed5</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>4</sys_mod_count>
         <sys_name>x_snc_onboard_x_verification_document</sys_name>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_security_acl_e3b5b6532df413107f44796e7702bed5</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-02 14:45:28</sys_updated_on>
+        <sys_updated_on>2026-12-02 14:47:16</sys_updated_on>
         <type display_value="record">record</type>
     </sys_security_acl>
 </record_update>

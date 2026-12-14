@@ -6,7 +6,7 @@
         <name>Knowledge Base</name>
         <option_limit>10</option_limit>
         <order>20</order>
-        <search_context_config display_value="Now Assist in Virtual Agent - 2">dda70355494953107f4459e743ab401e</search_context_config>
+        <search_context_config display_value="ONBOARD-X Employee AI Assistant">dda70355494953107f4459e743ab401e</search_context_config>
         <sort_by>count</sort_by>
         <sys_class_name>sys_search_facet</sys_class_name>
         <sys_created_by>admin</sys_created_by>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="99e77e572df413107f44796e7702becf" label="Batch" max_length="40" name="x_snc_onboard_x_batch" type="collection">
+        <element label="Joining date" mandatory="true" max_length="40" name="joining_date" type="glide_date"/>
+        <element label="Location" max_length="32" name="location" reference="x_snc_onboard_x_location" type="reference"/>
+        <element label="Batch owner" max_length="32" name="batch_owner" reference="sys_user" reference_qual="department=93b25282c0a8000b0b55c8ab34e2f1e6^active=true^EQ" reference_qual_condition="department=93b25282c0a8000b0b55c8ab34e2f1e6^active=true^EQ" type="reference"/>
+        <element choice="1" default="Planned" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Completed" sequence="3"/>
+                <element inactive_on_update="false" label="Active" sequence="2"/>
+                <element inactive_on_update="false" label="Planned" sequence="1"/>
+            </choice>
+        </element>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element display="true" label="Batch name" mandatory="true" max_length="40" name="batch_name" type="string"/>
+        <element label="Batch size(planned)" max_length="40" name="batch_size_planned" type="integer"/>
+        <element label="Joining instruction" max_length="1000" name="joining_instruction" type="string"/>
+        <index name="index">
+            <element name="batch_owner"/>
+        </index>
+        <index name="index2">
+            <element name="location"/>
+        </index>
+    </element>
+</database>

@@ -49,13 +49,13 @@
         <type>flow</type>
         <updation_source/>
         <version>2</version>
-        <version_record>146a3912e88913107f44a6d14960b7a1</version_record>
+        <version_record>ebaa7152e88913107f44a6d14960b74c</version_record>
     </sys_hub_flow>
     <sys_translated_text action="delete_multiple" query="documentkey=964ae99ee80513107f44a6d14960b75e"/>
     <sys_variable_value action="delete_multiple" query="document_key=964ae99ee80513107f44a6d14960b75e"/>
     <sys_flow_record_trigger action="INSERT_OR_UPDATE">
         <active>true</active>
-        <condition table="x_snc_onboard_x_joiner">stage=100^number=JNR0001224^personal_email=hrsd.gen.test001@example.invalid<item display_value="offer_accepted" endquery="false" field="stage" goto="false" newquery="false" operator="=" or="false" value="100"/>
+        <condition table="x_snc_onboard_x_joiner">stage=100^number=JNR0001224^personal_email=hrsd.gen.test001@example.invalid<item display_value="Offer Accepted" endquery="false" field="stage" goto="false" newquery="false" operator="=" or="false" value="100"/>
             <item endquery="false" field="number" goto="false" newquery="false" operator="=" or="false" value="JNR0001224"/>
             <item endquery="false" field="personal_email" goto="false" newquery="false" operator="=" or="false" value="hrsd.gen.test001@example.invalid"/>
         </condition>
@@ -84,7 +84,7 @@
         <trigger_definition/>
     </sys_flow_record_trigger>
     <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
-        <active>true</active>
+        <active>false</active>
         <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
         <identifier>964ae99ee80513107f44a6d14960b75e</identifier>
         <identifier_type>flow</identifier_type>
@@ -92,9 +92,9 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-11 11:07:14</sys_created_on>
         <sys_id>c46a3912e88913107f44a6d14960b76b</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-11 11:07:14</sys_updated_on>
+        <sys_updated_on>2026-12-11 11:08:33</sys_updated_on>
         <trigger display_value="">c86a3912e88913107f44a6d14960b76a</trigger>
     </sys_trigger_runner_mapping>
     <sys_trigger_runner_mapping action="delete_multiple" query="identifier=964ae99ee80513107f44a6d14960b75e^sys_idNOT INc46a3912e88913107f44a6d14960b76b"/>

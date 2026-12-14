@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="f0e6fad32df413107f44796e7702be79" label="Location" max_length="40" name="x_snc_onboard_x_location" type="collection">
+        <element default="India" label="Country" max_length="40" name="country" type="string"/>
+        <element label="City" max_length="40" name="city" type="string"/>
+        <element label="State" max_length="40" name="state" type="string"/>
+        <element label="Name" mandatory="true" max_length="100" name="name" type="string_full_utf8" unique="true"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element default="True" label="Active" max_length="40" name="active" type="boolean"/>
+        <index name="index" unique="true">
+            <element name="name"/>
+        </index>
+    </element>
+</database>

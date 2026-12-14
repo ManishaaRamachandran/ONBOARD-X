@@ -2,7 +2,7 @@
     <ais_search_profile_ais_genius_result_configuration_m2m action="INSERT_OR_UPDATE">
         <genius_result_configuration display_value="Now Assist Actions">a17c66ef77b9f110be280d892c5a9986</genius_result_configuration>
         <order>100</order>
-        <profile display_value="Now Assist in Virtual Agent - 2aca78f15494953107f4459e743ab400e">11a70355494953107f4459e743ab4011</profile>
+        <profile display_value="ONBOARD-X Employee AI Assistant">11a70355494953107f4459e743ab4011</profile>
         <sys_class_name>ais_search_profile_ais_genius_result_configuration_m2m</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-08 14:10:58</sys_created_on>

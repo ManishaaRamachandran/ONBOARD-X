@@ -16,7 +16,7 @@
         <label>Decision record</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_snc_onboard_x_decision_record</name>
-        <number_ref display_value="JNR, BAT, LOC, VER, AST, DEP, DEC">a5514f9f2d3813107f44796e7702beaf</number_ref>
+        <number_ref display_value="DEC">a5514f9f2d3813107f44796e7702beaf</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>

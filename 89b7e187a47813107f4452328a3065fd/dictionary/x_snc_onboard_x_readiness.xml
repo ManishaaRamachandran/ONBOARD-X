@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="d0bcd387a4f853107f4452328a30651e" label="Readiness" max_length="40" name="x_snc_onboard_x_readiness" type="collection">
+        <element label="Employee" max_length="40" name="employee" reference="sys_user" type="reference"/>
+        <element choice="1" label="Risk Level" max_length="40" name="risk_level" type="choice">
+            <choice/>
+        </element>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Reason" max_length="255" name="reason" type="string_full_utf8"/>
+        <element label="Last Calculated" max_length="40" name="last_calculated" type="glide_date_time"/>
+        <element label="Readiness Score" max_length="40" name="readiness_score" type="integer"/>
+        <element label="Blocking Item" max_length="255" name="blocking_item" reference="x_snc_onboard_x_onboarding_task" type="reference"/>
+        <element label="Joiner" max_length="32" name="joiner" reference="x_snc_onboard_x_joiner" type="reference"/>
+        <element label="Onboarding" max_length="40" name="onboarding" reference="x_snc_onboard_x_onboarding_task" type="reference"/>
+        <index name="index">
+            <element name="joiner"/>
+        </index>
+    </element>
+</database>

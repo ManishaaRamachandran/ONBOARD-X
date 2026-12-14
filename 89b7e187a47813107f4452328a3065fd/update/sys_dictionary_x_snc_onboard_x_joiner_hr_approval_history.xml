@@ -53,7 +53,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-12 19:34:14</sys_created_on>
-        <sys_id>62e7f8b6398513107f44b2079a890e86</sys_id>
         <sys_name>HR Approval History</sys_name>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
         <sys_policy/>

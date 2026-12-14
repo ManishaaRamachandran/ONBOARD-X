@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="2543ab7a784b43107f444c47dad88213" extends="sys_import_set_row" label="Automation Import" max_length="40" name="sn_ac_rpa_import" type="collection">
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=Joiner Name" label="Joiner Name" max_length="40" name="u_joiner_name" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=Personal Email" label="Personal Email" max_length="40" name="u_personal_email" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=Location" label="Location" max_length="40" name="u_location" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=Role/Designation" label="Role/Designation" max_length="40" name="u_role_designation" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=Batch" label="Batch" max_length="40" name="u_batch" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=Joining date" label="Joining date" max_length="40" name="u_joining_date" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=Stage" label="Stage" max_length="40" name="u_stage" type="string"/>
+    </element>
+</database>

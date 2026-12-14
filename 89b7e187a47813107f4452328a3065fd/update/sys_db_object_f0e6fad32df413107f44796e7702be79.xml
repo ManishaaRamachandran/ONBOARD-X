@@ -16,7 +16,7 @@
         <label>Location</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_snc_onboard_x_location</name>
-        <number_ref display_value="JNR, BAT, LOC, VER, AST, DEP, DEC">27d73e572df413107f44796e7702beaa</number_ref>
+        <number_ref display_value="LOC">27d73e572df413107f44796e7702beaa</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>

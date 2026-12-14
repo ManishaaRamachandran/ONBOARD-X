@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="b5c8290ba47813107f4452328a3065ef" label="Joiner" max_length="40" name="x_snc_onboard_x_joiner" type="collection">
+        <element label="Phone" max_length="40" name="phone" type="string"/>
+        <element display="true" label="Joiner Name" mandatory="true" max_length="100" name="employee_name" type="string"/>
+        <element label="Employee" max_length="32" name="employee" reference="sys_user" type="reference"/>
+        <element choice="1" label="Work Mode" max_length="40" name="work_mode" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Office" sequence="10" value="office"/>
+                <element inactive_on_update="false" label="Remote" sequence="30" value="remote"/>
+                <element inactive_on_update="false" label="Hybrid" sequence="20" value="hybrid"/>
+            </choice>
+        </element>
+        <element choice="1" default="not requested" label="HR Approval State" max_length="40" name="hr_approval_state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Requested" sequence="2" value="requested"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="5" value="cancelled"/>
+                <element inactive_on_update="false" label="Approved" sequence="3" value="approved"/>
+                <element inactive_on_update="false" label="Not Yet Requested" sequence="1" value="not requested"/>
+                <element inactive_on_update="false" label="No Longer Required" sequence="6" value="not_required"/>
+                <element inactive_on_update="false" label="Skipped" sequence="7" value="skipped"/>
+                <element inactive_on_update="false" label="Rejected" sequence="4" value="rejected"/>
+            </choice>
+        </element>
+        <element label="Readiness Score" max_length="40" name="readiness_score" type="integer"/>
+        <element choice="1" default="unknown" label="ESI Required" max_length="40" name="esi_required" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Yes" sequence="20" value="yes"/>
+                <element inactive_on_update="false" label="Unknown" sequence="10" value="unknown"/>
+                <element inactive_on_update="false" label="No" sequence="30" value="no"/>
+            </choice>
+        </element>
+        <element label="Personal Email" mandatory="true" max_length="40" name="personal_email" type="string"/>
+        <element choice="1" default="unknown" label="PF Required" max_length="40" name="pf_required" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Unknown" sequence="10" value="unknown"/>
+                <element inactive_on_update="false" label="No" sequence="30" value="no"/>
+                <element inactive_on_update="false" label="Yes" sequence="20" value="yes"/>
+            </choice>
+        </element>
+        <element label="Required Document Types" max_length="1000" name="required_document_types" type="string"/>
+        <element label="Role/Designation" max_length="40" name="role_designation" type="string"/>
+        <element label="Batch" mandatory="true" max_length="32" name="batch" reference="x_snc_onboard_x_batch" type="reference"/>
+        <element label="HR Approval History" max_length="4000" name="hr_approval_history" type="journal"/>
+        <element label="Location" mandatory="true" max_length="32" name="location" reference="x_snc_onboard_x_location" type="reference"/>
+        <element label="Joining date" mandatory="true" max_length="40" name="joining_date" type="glide_date"/>
+        <element label="Reporting time" max_length="40" name="reporting_time" type="glide_time"/>
+        <element choice="1" default="unknown" label="SLA Breached" max_length="40" name="sla_breached" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Yes" sequence="20" value="yes"/>
+                <element inactive_on_update="false" label="No" sequence="30" value="no"/>
+                <element inactive_on_update="false" label="Unknown" sequence="10" value="unknown"/>
+            </choice>
+        </element>
+        <element label="Manager" max_length="32" name="manager" reference="sys_user" type="reference"/>
+        <element choice="1" default="not_evaluated" label="Readiness State" max_length="40" name="readiness_state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Blocked" sequence="40" value="blocked"/>
+                <element inactive_on_update="false" label="Delayed" sequence="50" value="delayed"/>
+                <element inactive_on_update="false" label="at_risk" sequence="30" value="at_risk"/>
+                <element inactive_on_update="false" label="ready" sequence="80" value="ready"/>
+                <element inactive_on_update="false" label="Awaiting HR Approval" sequence="70" value="awaiting_hr_approval"/>
+                <element inactive_on_update="false" label="On Track" sequence="20" value="on_track"/>
+                <element inactive_on_update="false" label="needs_revalidation" sequence="60" value="needs_revalidation"/>
+                <element inactive_on_update="false" label="not_evaluated" sequence="10" value="not_evaluated"/>
+            </choice>
+        </element>
+        <element choice="1" default="pending" label="Offer Acceptance" max_length="40" name="offer_acceptance" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Pending" sequence="10" value="pending"/>
+                <element inactive_on_update="false" label="Rejected" sequence="30" value="rejected"/>
+                <element inactive_on_update="false" label="Accepted" sequence="20" value="accepted"/>
+            </choice>
+        </element>
+        <element choice="1" default="offer_pending&#13;&#10;" label="Stage" max_length="40" name="stage" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Day One" sequence="3" value="300"/>
+                <element inactive_on_update="false" label="Pre-Joining" sequence="2" value="200"/>
+                <element inactive_on_update="false" label="Pre-Boarding" sequence="0" value="Pre-Boarding"/>
+                <element inactive_on_update="false" label="Verification" sequence="0" value="Verification"/>
+                <element inactive_on_update="false" label="completed" sequence="5" value="500"/>
+                <element inactive_on_update="false" label="Offer Pending" value="offer_pending"/>
+                <element inactive_on_update="false" label="Ready" sequence="0" value="Ready"/>
+                <element inactive_on_update="false" label="Provisioning" sequence="0" value="Provisioning"/>
+                <element inactive_on_update="false" label="Offer Accepted" sequence="1" value="100"/>
+                <element inactive_on_update="false" label="Joining Week" sequence="4" value="400"/>
+            </choice>
+        </element>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Department" max_length="40" name="department" type="string"/>
+        <index name="index">
+            <element name="personal_email"/>
+        </index>
+        <index name="index2">
+            <element name="manager"/>
+        </index>
+        <index name="index3">
+            <element name="employee"/>
+        </index>
+        <index name="index4">
+            <element name="batch"/>
+        </index>
+        <index name="index5">
+            <element name="location"/>
+        </index>
+    </element>
+</database>

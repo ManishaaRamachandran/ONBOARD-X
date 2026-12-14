@@ -7,9 +7,9 @@
         <genius_result_assembly/>
         <label>ONBOARD-X Employee AI Assistant</label>
         <name>x_snc_onboard_x_now_assist_in_virtual_agent_2aca78f15494953107f4459e743ab400e</name>
-        <publish_id>3aa1589d-6894-468c-b7b1-5310ac36762c</publish_id>
+        <publish_id>c661ed7c-d24d-4f67-8ed2-2ff47ac31186</publish_id>
         <qna_model_id>bert-qa-model-1.1.6</qna_model_id>
-        <state>DRAFT</state>
+        <state>PUBLISHED</state>
         <sys_class_name>ais_search_profile</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-08 14:10:53</sys_created_on>

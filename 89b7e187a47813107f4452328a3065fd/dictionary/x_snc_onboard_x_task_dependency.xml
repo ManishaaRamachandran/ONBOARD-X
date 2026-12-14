@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="fd7fba5b2d3813107f44796e7702be0b" label="Task Dependency" max_length="40" name="x_snc_onboard_x_task_dependency" type="collection">
+        <element label="Downstream task" mandatory="true" max_length="32" name="downstream_task" reference="x_snc_onboard_x_onboarding_task" type="reference"/>
+        <element label="Upstream task" mandatory="true" max_length="32" name="upstream_task" reference="x_snc_onboard_x_onboarding_task" type="reference"/>
+        <element choice="1" label="Dependency type" max_length="40" name="dependency_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="soft_block" sequence="2" value="soft_block"/>
+                <element inactive_on_update="false" label="hard_block" sequence="1" value="hard_block"/>
+            </choice>
+        </element>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element default="True" label="Active" max_length="40" name="active" type="boolean"/>
+        <index name="index">
+            <element name="upstream_task"/>
+        </index>
+        <index name="index2">
+            <element name="downstream_task"/>
+        </index>
+    </element>
+</database>

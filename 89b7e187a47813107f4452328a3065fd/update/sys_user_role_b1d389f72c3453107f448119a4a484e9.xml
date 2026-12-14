@@ -4,7 +4,7 @@
         <can_delegate>true</can_delegate>
         <description>Finance team, limited fields</description>
         <elevated_privilege>false</elevated_privilege>
-        <federated_id/>
+        <federated_id>BmEtpwKjPxo0+2CrLv0e68EQUellmi/3NzcFMepavLM=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>
         <name>x_snc_onboard_x.finance_user</name>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>false</active>
+        <advanced>false</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 00:00:00</entered_time>
+        <max_drift/>
+        <name>ONBOARD-X Daily Risk Evaluation</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month>1</run_month>
+        <run_period/>
+        <run_start>2026-12-02 17:59:12</run_start>
+        <run_time>1970-01-01 08:00:00</run_time>
+        <run_type>daily</run_type>
+        <run_weekinmonth>1</run_weekinmonth>
+        <script><![CDATA[
+(function() {
+
+    var TABLE = "x_snc_onboard_x_joiner";
+
+    var evaluated = 0;
+    var atRisk = 0;
+    var blocked = 0;
+    var delayed = 0;
+    var revalidation = 0;
+    var skipped = 0;
+
+    try {
+
+        var gr = new GlideRecordSecure(TABLE);
+
+        if (!gr.isValid() ||
+            !gr.isValidField("joining_date")) {
+
+            gs.error(
+                "[ONBOARD-X] Invalid Joiner table"
+            );
+
+            return;
+        }
+
+        gr.orderBy("sys_id");
+
+        // Limit initial development evaluation.
+        gr.setLimit(100);
+
+        gr.query();
+
+        var service =
+            new ReadinessIntegrationService();
+
+        while (gr.next()) {
+
+            try {
+
+                var joinerId =
+                    gr.getUniqueValue();
+
+                // Trusted policy mapping pending.
+                var policy = {
+
+                    workMode: null,
+
+                    statutoryRequired: null,
+
+                    offerAccepted: null,
+
+                    requiredDocumentTypes: [],
+
+                    slaBreached: null
+                };
+
+                var result =
+                    service.evaluateJoiner(
+                        joinerId,
+                        policy
+                    );
+
+                if (!result.success) {
+
+                    skipped++;
+                    continue;
+                }
+
+                evaluated++;
+
+                switch (result.state) {
+
+                    case "at_risk":
+                        atRisk++;
+                        break;
+
+                    case "blocked":
+                        blocked++;
+                        break;
+
+                    case "delayed":
+                        delayed++;
+                        break;
+
+                    case "needs_revalidation":
+                        revalidation++;
+                        break;
+                }
+
+                // Read-only evaluation for now.
+                // Database updates will be enabled
+                // after final integration testing.
+
+            } catch (e) {
+
+                skipped++;
+            }
+        }
+
+        gs.info(
+            "[ONBOARD-X] Daily Risk Evaluation Summary"
+        );
+
+        gs.info("Evaluated: " + evaluated);
+
+        gs.info("At Risk: " + atRisk);
+
+        gs.info("Blocked: " + blocked);
+
+        gs.info("Delayed: " + delayed);
+
+        gs.info(
+            "Needs Revalidation: " + revalidation
+        );
+
+        gs.info("Skipped: " + skipped);
+
+    } catch (e) {
+
+        gs.error(
+            "[ONBOARD-X] Scheduled evaluation failed"
+        );
+    }
+
+})();
+]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 18:01:30</sys_created_on>
+        <sys_id>3252052b2df853107f44796e7702beb1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ONBOARD-X Daily Risk Evaluation</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sysauto_script_3252052b2df853107f44796e7702beb1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 18:01:30</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

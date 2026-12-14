@@ -48,7 +48,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-02 14:50:03</sys_created_on>
-        <sys_id>981710af2d7453107f44796e7702be4f</sys_id>
         <sys_name>x_snc_onboard_x_joiner_import</sys_name>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
         <sys_policy/>

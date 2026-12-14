@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_search_filter">
+    <sys_search_filter action="DELETE">
+        <active>true</active>
+        <ais_search_source display_value="Now Assist Multi-Turn Catalog Ordering">65a70355494953107f4459e743ab4061</ais_search_source>
+        <label>Catalog Item</label>
+        <name>Now Assist Multi-Turn Catalog Ordering</name>
+        <order>200</order>
+        <search_context_config display_value="Now Assist in Virtual Agent - 2">dda70355494953107f4459e743ab401e</search_context_config>
+        <sys_class_name>sys_search_filter</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:10:55</sys_created_on>
+        <sys_id>61a70355494953107f4459e743ab4087</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Now Assist Multi-Turn Catalog Ordering</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_search_filter_61a70355494953107f4459e743ab4087</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:10:55</sys_updated_on>
+    </sys_search_filter>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</application>
+        <file_path/>
+        <instance_id>3d05706197b0175007d2fd81c153afcf</instance_id>
+        <instance_name>sya-nov-3729-0039</instance_name>
+        <name>sys_search_filter_61a70355494953107f4459e743ab4087</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_search_filter"><sys_search_filter action="INSERT_OR_UPDATE"><active>true</active><ais_search_source display_value="Now Assist Multi-Turn Catalog Ordering">65a70355494953107f4459e743ab4061</ais_search_source><label>Catalog Item</label><name>Now Assist Multi-Turn Catalog Ordering</name><order>200</order><search_context_config display_value="Now Assist in Virtual Agent - 2">dda70355494953107f4459e743ab401e</search_context_config><sys_class_name>sys_search_filter</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 14:10:55</sys_created_on><sys_id>61a70355494953107f4459e743ab4087</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Now Assist Multi-Turn Catalog Ordering</sys_name><sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package><sys_policy/><sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope><sys_update_name>sys_search_filter_61a70355494953107f4459e743ab4087</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 14:10:55</sys_updated_on></sys_search_filter></record_update>]]></payload>
+        <payload_hash>-386605803</payload_hash>
+        <record_name>Now Assist Multi-Turn Catalog Ordering</record_name>
+        <reverted_from/>
+        <source>a2e1c5f32c3453107f448119a4a484df</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:10:55</sys_created_on>
+        <sys_id>a1a70355494953107f4459e743ab4089</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a255fe3ff20000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:10:55</sys_updated_on>
+        <type>Source Facet Bucket</type>
+        <update_guid>a5a70355e8495310ff6fe656f2607e88</update_guid>
+        <update_guid_history>a5a70355e8495310ff6fe656f2607e88:-386605803</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:43:38</sys_created_on>
+        <sys_db_object display_value="" name="sys_search_filter">sys_search_filter</sys_db_object>
+        <sys_id>74890a398ad14fb2b5c4b2ad9df7fc04</sys_id>
+        <sys_metadata>61a70355494953107f4459e743ab4087</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Now Assist Multi-Turn Catalog Ordering</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_scope_delete display_value="">112ffbce95bc4eabb599242f27613419</sys_scope_delete>
+        <sys_update_name>sys_search_filter_61a70355494953107f4459e743ab4087</sys_update_name>
+        <sys_update_version display_value="sys_search_filter_61a70355494953107f4459e743ab4087">a1a70355494953107f4459e743ab4089</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:43:38</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

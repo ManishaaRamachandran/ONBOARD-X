@@ -8,12 +8,12 @@
         <derived>true</derived>
         <field/>
         <label>Now Assist in Virtual Agent - 2aca78f15494953107f4459e743ab400e Default Spell Check Dictionary</label>
-        <last_derived>2026-12-08 14:10:58</last_derived>
+        <last_derived>2026-12-14 07:59:02</last_derived>
         <locale>en</locale>
         <name>x_snc_onboard_x_now_assist_in_virtual_agent_2aca78f15494953107f4459e743ab400e_default_spell_check_dictionary</name>
-        <publish_id>2a5e4a0b-06a7-4ee2-81c2-7e1e721e3272</publish_id>
+        <publish_id>3a4acacd-4736-438b-af0e-eab36ff926f0</publish_id>
         <punctuation_sensitive>false</punctuation_sensitive>
-        <state>DRAFT</state>
+        <state>PUBLISHED</state>
         <sys_class_name>ais_dictionary</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-08 14:10:55</sys_created_on>

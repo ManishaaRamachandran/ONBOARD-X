@@ -7,7 +7,7 @@
         <condition/>
         <controlled_by_refs/>
         <decision_type>allow</decision_type>
-        <description>Default access control on x_snc_onboard_x_location</description>
+        <description>Allow read for records in x_snc_onboard_x_location, for users with role x_snc_onboard_x.location_user.</description>
         <local_or_existing>Existing</local_or_existing>
         <name>x_snc_onboard_x_location</name>
         <operation display_value="read">read</operation>
@@ -17,7 +17,7 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-02 07:54:06</sys_created_on>
         <sys_id>cfd7fa572df413107f44796e7702bef0</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>x_snc_onboard_x_location</sys_name>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
         <sys_policy/>

@@ -4,7 +4,7 @@
         <can_delegate>true</can_delegate>
         <description>New joiner, sees own onboarding only</description>
         <elevated_privilege>false</elevated_privilege>
-        <federated_id/>
+        <federated_id>JJqwUklHDsz/xQwVJvULuJFkVDd9BBVVIsbun2ja4Ws=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>
         <name>x_snc_onboard_x.joiner</name>

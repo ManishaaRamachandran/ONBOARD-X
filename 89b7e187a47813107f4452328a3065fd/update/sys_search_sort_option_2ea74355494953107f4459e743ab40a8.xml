@@ -4,7 +4,7 @@
         <ais_field_name>sort_by_date</ais_field_name>
         <ascending>false</ascending>
         <gui_label>Most recent</gui_label>
-        <search_context_config display_value="Now Assist in Virtual Agent - 2">dda70355494953107f4459e743ab401e</search_context_config>
+        <search_context_config display_value="ONBOARD-X Employee AI Assistant">dda70355494953107f4459e743ab401e</search_context_config>
         <sys_class_name>sys_search_sort_option</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-08 14:10:59</sys_created_on>

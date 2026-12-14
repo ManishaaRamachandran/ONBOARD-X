@@ -9,7 +9,7 @@
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
-        <sys_security_acl display_value="">305379772cb853107f448119a4a4842e</sys_security_acl>
+        <sys_security_acl display_value="x_snc_onboard_x_onboarding_task.*">305379772cb853107f448119a4a4842e</sys_security_acl>
         <sys_update_name>sys_security_acl_role_9e53f1f32cb853107f448119a4a484e1</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
         <sys_updated_on>2026-12-03 16:12:36</sys_updated_on>

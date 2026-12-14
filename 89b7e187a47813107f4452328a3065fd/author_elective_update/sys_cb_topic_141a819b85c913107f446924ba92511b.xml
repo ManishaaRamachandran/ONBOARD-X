@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_cb_topic">
+    <sys_cb_topic action="DELETE">
+        <applicability/>
+        <applicability_mode>query</applicability_mode>
+        <autopilot_topic>false</autopilot_topic>
+        <category/>
+        <channels/>
+        <connect_queue/>
+        <context_profiles/>
+        <description>Provides fallback assistance when the ONBOARD-X Employee AI Assistant cannot resolve an onboarding request. Guides employees on onboarding document requirements, verification status, pending and rejected documents, overdue requirements, Day-One Readiness blockers, and contacting authorized HR personnel. This topic provides advisory assistance only and does not create or modify records, send notifications, or bypass HR approval.</description>
+        <dialog_acts_enabled>false</dialog_acts_enabled>
+        <expose_on_palette>false</expose_on_palette>
+        <flexible_conversation_switching>false</flexible_conversation_switching>
+        <foundational>false</foundational>
+        <graph>{
+  "graph_api_version": "1.0.82",
+  "goals": {
+    "primary": {
+      "id": "primary",
+      "trigger": {
+        "type": "primary"
+      },
+      "name": "primary",
+      "applicability": "",
+      "description": "",
+      "nodes": {
+        "24d9515033b24efe887bfb5621864599": {
+          "id": "24d9515033b24efe887bfb5621864599",
+          "stepType": "Start",
+          "name": "Start",
+          "greetingResponse": {
+            "mode": "simple",
+            "value": ""
+          }
+        },
+        "6c336533467e473f94c9c4f199fd4d8e": {
+          "id": "6c336533467e473f94c9c4f199fd4d8e",
+          "stepType": "TerminateGoal",
+          "name": "End",
+          "confirmationMessage": {
+            "mode": "simple",
+            "value": ""
+          }
+        },
+        "6097746630a749be9ed85ead4b5aee75": {
+          "id": "6097746630a749be9ed85ead4b5aee75",
+          "stepType": "TextOutput",
+          "name": "ONBOARD-X Support Guidance",
+          "secure": false,
+          "value": [
+            {
+              "value": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Welcome to ONBOARD-X Onboarding Support!"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "I can assist you with:"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Employee onboarding document requirements."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Verification status and outstanding documents."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Pending, rejected and overdue verification requirements."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Day-One Readiness guidance."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Recommended onboarding follow-up actions."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "For employee-specific verification analysis, you may request assistance using your Joiner Number, subject to access permissions."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "For document approval, corrections or readiness confirmation, please contact your authorized HR onboarding team."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "I provide advisory assistance only and cannot modify onboarding records or bypass HR approval."
+                    }
+                  ]
+                }
+              ],
+              "mode": "simple",
+              "_key": "d206e3a9b03244bc8e6da81b95682717"
+            }
+          ],
+          "isCollapsible": true,
+          "requestFeedback": true,
+          "applicability": {
+            "value": "",
+            "mode": "query"
+          }
+        }
+      },
+      "edges": [
+        {
+          "id": "4f741c1be2a94d4f94d33fad0420d63b",
+          "edgeType": "Edge",
+          "source": "24d9515033b24efe887bfb5621864599",
+          "target": "6097746630a749be9ed85ead4b5aee75",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "588f870ef3eb4e55b5e76b19fb2ee06f",
+          "edgeType": "Edge",
+          "source": "6097746630a749be9ed85ead4b5aee75",
+          "target": "6c336533467e473f94c9c4f199fd4d8e",
+          "sourcePort": "",
+          "targetPort": ""
+        }
+      ]
+    }
+  },
+  "variables": {
+    "current-user": {
+      "category": "vaInputs",
+      "id": "current-user",
+      "label": "User",
+      "name": "user",
+      "table": "sys_user",
+      "varType": "reference"
+    }
+  }
+}</graph>
+        <key_phrases>ONBOARD-X HR Support Fallback</key_phrases>
+        <library>false</library>
+        <live_agent>false</live_agent>
+        <model_type>nlu_keyword</model_type>
+        <modify_confirmation_enabled>false</modify_confirmation_enabled>
+        <name>ONBOARD-X HR Support Fallback</name>
+        <nlu_intent/>
+        <nlu_intent_label/>
+        <nlu_model/>
+        <nlu_model_label/>
+        <nlu_provider/>
+        <palette_label/>
+        <roles/>
+        <root_topic_id/>
+        <secure_custom_input_control>false</secure_custom_input_control>
+        <source_topic_id/>
+        <sys_class_name>sys_cb_topic</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 10:10:06</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>141a819b85c913107f446924ba92511b</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>ONBOARD-X HR Support Fallback</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_cb_topic_141a819b85c913107f446924ba92511b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 10:12:24</sys_updated_on>
+        <title>ONBOARD-X HR Support Fallback</title>
+        <triggerable_by_notification>false</triggerable_by_notification>
+        <type>SETUP_TOPIC</type>
+    </sys_cb_topic>
+    <sys_translated_text action="DELETE" query="documentkey=141a819b85c913107f446924ba92511b"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</application>
+        <file_path/>
+        <instance_id>3d05706197b0175007d2fd81c153afcf</instance_id>
+        <instance_name>sya-nov-3729-0039</instance_name>
+        <name>sys_cb_topic_141a819b85c913107f446924ba92511b</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_cb_topic"><sys_cb_topic action="INSERT_OR_UPDATE"><applicability/><applicability_mode>query</applicability_mode><autopilot_topic>false</autopilot_topic><category/><channels/><connect_queue/><context_profiles/><description>Provides fallback assistance when the ONBOARD-X Employee AI Assistant cannot resolve an onboarding request. Guides employees on onboarding document requirements, verification status, pending and rejected documents, overdue requirements, Day-One Readiness blockers, and contacting authorized HR personnel. This topic provides advisory assistance only and does not create or modify records, send notifications, or bypass HR approval.</description><dialog_acts_enabled>false</dialog_acts_enabled><expose_on_palette>false</expose_on_palette><flexible_conversation_switching>false</flexible_conversation_switching><foundational>false</foundational><graph>{
+  "graph_api_version": "1.0.82",
+  "goals": {
+    "primary": {
+      "id": "primary",
+      "trigger": {
+        "type": "primary"
+      },
+      "name": "primary",
+      "applicability": "",
+      "description": "",
+      "nodes": {
+        "24d9515033b24efe887bfb5621864599": {
+          "id": "24d9515033b24efe887bfb5621864599",
+          "stepType": "Start",
+          "name": "Start",
+          "greetingResponse": {
+            "mode": "simple",
+            "value": ""
+          }
+        },
+        "6c336533467e473f94c9c4f199fd4d8e": {
+          "id": "6c336533467e473f94c9c4f199fd4d8e",
+          "stepType": "TerminateGoal",
+          "name": "End",
+          "confirmationMessage": {
+            "mode": "simple",
+            "value": ""
+          }
+        },
+        "6097746630a749be9ed85ead4b5aee75": {
+          "id": "6097746630a749be9ed85ead4b5aee75",
+          "stepType": "TextOutput",
+          "name": "ONBOARD-X Support Guidance",
+          "secure": false,
+          "value": [
+            {
+              "value": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Welcome to ONBOARD-X Onboarding Support!"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "I can assist you with:"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Employee onboarding document requirements."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Verification status and outstanding documents."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Pending, rejected and overdue verification requirements."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Day-One Readiness guidance."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Recommended onboarding follow-up actions."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "For employee-specific verification analysis, you may request assistance using your Joiner Number, subject to access permissions."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "For document approval, corrections or readiness confirmation, please contact your authorized HR onboarding team."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "I provide advisory assistance only and cannot modify onboarding records or bypass HR approval."
+                    }
+                  ]
+                }
+              ],
+              "mode": "simple",
+              "_key": "d206e3a9b03244bc8e6da81b95682717"
+            }
+          ],
+          "isCollapsible": true,
+          "requestFeedback": true,
+          "applicability": {
+            "value": "",
+            "mode": "query"
+          }
+        }
+      },
+      "edges": [
+        {
+          "id": "4f741c1be2a94d4f94d33fad0420d63b",
+          "edgeType": "Edge",
+          "source": "24d9515033b24efe887bfb5621864599",
+          "target": "6097746630a749be9ed85ead4b5aee75",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "588f870ef3eb4e55b5e76b19fb2ee06f",
+          "edgeType": "Edge",
+          "source": "6097746630a749be9ed85ead4b5aee75",
+          "target": "6c336533467e473f94c9c4f199fd4d8e",
+          "sourcePort": "",
+          "targetPort": ""
+        }
+      ]
+    }
+  },
+  "variables": {
+    "current-user": {
+      "category": "vaInputs",
+      "id": "current-user",
+      "label": "User",
+      "name": "user",
+      "table": "sys_user",
+      "varType": "reference"
+    }
+  }
+}</graph><key_phrases>ONBOARD-X HR Support Fallback</key_phrases><library>false</library><live_agent>false</live_agent><model_type>nlu_keyword</model_type><modify_confirmation_enabled>false</modify_confirmation_enabled><name>ONBOARD-X HR Support Fallback</name><nlu_intent/><nlu_intent_label/><nlu_model/><nlu_model_label/><nlu_provider/><palette_label/><roles/><root_topic_id/><secure_custom_input_control>false</secure_custom_input_control><source_topic_id/><sys_class_name>sys_cb_topic</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-14 10:10:06</sys_created_on><sys_domain>global</sys_domain><sys_id>141a819b85c913107f446924ba92511b</sys_id><sys_mod_count>1</sys_mod_count><sys_name>ONBOARD-X HR Support Fallback</sys_name><sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package><sys_policy/><sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope><sys_update_name>sys_cb_topic_141a819b85c913107f446924ba92511b</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-14 10:12:24</sys_updated_on><title>ONBOARD-X HR Support Fallback</title><triggerable_by_notification>false</triggerable_by_notification><type>SETUP_TOPIC</type></sys_cb_topic><sys_translated_text action="delete_multiple" query="documentkey=141a819b85c913107f446924ba92511b"/></record_update>]]></payload>
+        <payload_hash>-344509579</payload_hash>
+        <record_name>ONBOARD-X HR Support Fallback</record_name>
+        <reverted_from/>
+        <source>a2e1c5f32c3453107f448119a4a484df</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 10:12:24</sys_created_on>
+        <sys_id>069a855f85c913107f446924ba9251fb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2740a07a90000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 10:12:24</sys_updated_on>
+        <type>Topic</type>
+        <update_guid>469a855f90c913109a3c281d95351efa</update_guid>
+        <update_guid_history>469a855f90c913109a3c281d95351efa:-344509579,101a819bb3c91310bb4fd106cb8fd71f:1235626974</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 10:24:37</sys_created_on>
+        <sys_db_object display_value="" name="sys_cb_topic">sys_cb_topic</sys_db_object>
+        <sys_id>5e336de3e1a74706b9010bbf01e906a4</sys_id>
+        <sys_metadata>141a819b85c913107f446924ba92511b</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ONBOARD-X HR Support Fallback</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_scope_delete display_value="">112ffbce95bc4eabb599242f27613419</sys_scope_delete>
+        <sys_update_name>sys_cb_topic_141a819b85c913107f446924ba92511b</sys_update_name>
+        <sys_update_version display_value="sys_cb_topic_141a819b85c913107f446924ba92511b">069a855f85c913107f446924ba9251fb</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 10:24:37</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -6,7 +6,7 @@
         <sys_class_name>sys_data_policy_rule</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-02 13:06:30</sys_created_on>
-        <sys_data_policy display_value="">27cef75f2db053107f44796e7702befe</sys_data_policy>
+        <sys_data_policy display_value="Data validation for joiner table">27cef75f2db053107f44796e7702befe</sys_data_policy>
         <sys_id>c54fb79f2db053107f44796e7702be56</sys_id>
         <sys_mod_count>0</sys_mod_count>
         <sys_name>batch</sys_name>

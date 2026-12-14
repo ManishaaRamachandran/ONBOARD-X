@@ -4,7 +4,7 @@
         <exclude_in_now_assist_genius_results>false</exclude_in_now_assist_genius_results>
         <exclude_in_regular_search>false</exclude_in_regular_search>
         <profile display_value="ONBOARD-X Employee AI Assistant">11a70355494953107f4459e743ab4011</profile>
-        <search_source display_value="">4b8b0b5d494953107f4459e743ab4034</search_source>
+        <search_source display_value="ONBOARD-X HR Knowledge Search">4b8b0b5d494953107f4459e743ab4034</search_source>
         <sys_class_name>ais_search_profile_ais_search_source_m2m</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-08 14:35:38</sys_created_on>

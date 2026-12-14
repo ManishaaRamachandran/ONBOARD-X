@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="071f7a9ed10113107f44034367960d0f" label="HRSD Notification Log" max_length="40" name="x_snc_onboard_x_hrsd_notification_log" type="collection">
+        <element label="Recipient" max_length="32" name="recipient" reference="sys_user" type="reference"/>
+        <element label="Notification Date" max_length="40" name="notification_date" type="glide_date"/>
+        <element label="Reason" max_length="500" name="reason" type="string"/>
+        <element label="Event Name" max_length="150" name="event_name" type="string"/>
+        <element label="Notification Key" mandatory="true" max_length="255" name="notification_key" type="string" unique="true"/>
+        <element choice="3" default="pending" label="Delivery Status" max_length="255" name="delivery_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Pending" sequence="0" value="pending"/>
+                <element inactive_on_update="false" label="Skipped" sequence="4" value="skipped"/>
+                <element inactive_on_update="false" label="Queued" sequence="1" value="queued"/>
+                <element inactive_on_update="false" label="Sent" sequence="2" value="sent"/>
+                <element inactive_on_update="false" label="Failed" sequence="3" value="failed"/>
+            </choice>
+        </element>
+        <element label="Onboarding Task" max_length="32" name="onboarding_task" reference="x_snc_onboard_x_onboarding_task" type="reference"/>
+        <element label="Joiner" max_length="32" name="joiner" reference="x_snc_onboard_x_joiner" type="reference"/>
+        <index name="index">
+            <element name="recipient"/>
+        </index>
+        <index name="index2">
+            <element name="joiner"/>
+        </index>
+        <index name="index3">
+            <element name="onboarding_task"/>
+        </index>
+        <index name="index4" unique="true">
+            <element name="notification_key"/>
+        </index>
+    </element>
+</database>
