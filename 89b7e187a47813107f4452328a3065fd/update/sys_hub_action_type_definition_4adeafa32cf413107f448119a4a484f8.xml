@@ -10,29 +10,28 @@
         <authored_on_release_version>29000</authored_on_release_version>
         <callable_by_client_api>false</callable_by_client_api>
         <category/>
-        <compiler_build/>
         <copied_from/>
         <copied_from_name/>
         <description>	Validates employee readiness before final HR approval.</description>
         <flow_priority/>
         <ih_action>false</ih_action>
         <internal_name>onboardx_validate_readiness</internal_name>
-        <label_cache>[{"name":"{{action.joiner_id}}","label":"action➛Joiner ID","type":"action","ref":"","reference_display":"","base_type":"string","parent_table_name":"","column_name":"","choices":null,"attributes":{}}]</label_cache>
-        <latest_snapshot/>
-        <master_snapshot/>
+        <label_cache>[{"name":"{{action.joiner_id}}","label":"action➛Joiner ID","type":"action","ref":"","reference_display":"","base_type":"string","parent_table_name":"","column_name":"","choices":null,"attributes":{}},{"name":"{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].success}}","label":"step➛Script step➛Success","type":"step","ref":"","reference_display":"","base_type":"boolean","parent_table_name":"","column_name":"","choices":null,"attributes":{"uiTypeLabel":"True/False","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"boolean","uiUniqueId":"11196ef0-1063-4ac2-b760-905befa0f80b"}},{"name":"{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].eligible_for_approval}}","label":"step➛Script step➛Eligible for Approval","type":"step","ref":"","reference_display":"","base_type":"boolean","parent_table_name":"","column_name":"","choices":null,"attributes":{"uiTypeLabel":"True/False","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"boolean","uiUniqueId":"ebfdbcf5-202b-461b-a084-c6455e9e56f8"}},{"name":"{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].readiness_state}}","label":"step➛Script step➛Readiness State","type":"step","ref":"","reference_display":"","base_type":"string","parent_table_name":"","column_name":"","choices":null,"attributes":{"sourceId":"","uiTypeLabel":"True/False","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","sourceUiUniqueId":"","sourceType":"","uiType":"boolean","uiUniqueId":"7c0572e4-096c-485c-a235-b18c34bed1cd"}},{"name":"{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].message}}","label":"step➛Script step➛Message","type":"step","ref":"","reference_display":"","base_type":"string","parent_table_name":"","column_name":"","choices":null,"attributes":{"sourceId":"","uiTypeLabel":"True/False","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","sourceUiUniqueId":"","sourceType":"","uiType":"boolean","uiUniqueId":"d487b401-5de1-4338-b555-f85caf89bdd2"}},{"name":"{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].readiness_score}}","label":"step➛Script step➛Readiness Score","type":"step","ref":"","reference_display":"","base_type":"integer","parent_table_name":"","column_name":"","choices":null,"attributes":{"uiTypeLabel":"Integer","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"integer","uiUniqueId":"683bd036-c50f-4008-9f36-ce3ff5ddf8fb"}}]</label_cache>
+        <master_snapshot>48c0783a394513107f44b2079a890ea0</master_snapshot>
         <master_snapshot_digest/>
         <name>ONBOARD-X Validate Readiness</name>
         <natlang/>
         <outputs/>
+        <outputs/>
         <pre_compiled>false</pre_compiled>
-        <state>draft</state>
+        <state>published</state>
         <sys_class_name>sys_hub_action_type_definition</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 06:32:48</sys_created_on>
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>4adeafa32cf413107f448119a4a484f8</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>25</sys_mod_count>
         <sys_name>ONBOARD-X Validate Readiness</sys_name>
         <sys_overrides/>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
@@ -40,7 +39,7 @@
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_hub_action_type_definition_4adeafa32cf413107f448119a4a484f8</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:44:10</sys_updated_on>
+        <sys_updated_on>2026-12-13 15:21:06</sys_updated_on>
         <system_level>false</system_level>
         <type/>
     </sys_hub_action_type_definition>
@@ -63,18 +62,144 @@
     <sys_variable_value action="INSERT_OR_UPDATE">
         <document>sys_hub_action_type_definition</document>
         <document_key>4adeafa32cf413107f448119a4a484f8</document_key>
+        <order>5</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:58</sys_created_on>
+        <sys_id>653a8e65f54113107f44e0c58f31af9f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:20:58</sys_updated_on>
+        <value/>
+        <variable display_value="Readiness Score">553a8e65f54113107f44e0c58f31af79</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_hub_action_type_definition</document>
+        <document_key>4adeafa32cf413107f448119a4a484f8</document_key>
         <order>1</order>
         <sys_class_name>sys_variable_value</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 06:34:30</sys_created_on>
         <sys_id>723f2fe32cf413107f448119a4a48497</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:20:58</sys_updated_on>
+        <value>{"version":"1.0","complexObjectSchema":{"FlowDesigner:FDACTIONSTATUS":{"code":"Integer","code.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"Integer\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"integer\",\"default_value\":\"\",\"label\":\"Code\",\"action_error_output\":\"true\",\"mandatory\":\"false\",\"order\":\"1\",\"max_length\":\"40\"}"},"message":"String","message.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"default_value\":\"\",\"label\":\"Message\",\"action_error_output\":\"true\",\"mandatory\":\"false\",\"order\":\"2\",\"max_length\":\"4000\"}"}},"FlowDesigner:FDACTIONSTATUS.$type_facets":{"SimpleMapFacet":"{\"default_value\":\"\",\"label\":\"Action Status\",\"action_error_output\":\"true\",\"mandatory\":\"false\",\"uiUniqueId\":\"794bc342-9c9d-444b-a3f2-dd4b6a5a0173\",\"uiTypeLabel\":\"Object\",\"co_type_name\":\"FDACTIONSTATUS\",\"element_mapping_provider\":\"com.glide.flow_design.action.data.FlowDesignVariableMapper\",\"read_only\":\"false\",\"hint\":null,\"uiType\":\"object\",\"order\":\"1\",\"max_length\":\"65000\"}"}},"serializationFormat":"JSON","complexObject":{"code":{"$cv":{"$c":"java.lang.String","$v":""}},"message":{"$cv":{"$c":"java.lang.String","$v":""}}}}</value>
+        <variable display_value="Action Status">be3f2fe32cf413107f448119a4a4847c</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_hub_action_type_definition</document>
+        <document_key>4adeafa32cf413107f448119a4a484f8</document_key>
+        <order>4</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:39:04</sys_created_on>
+        <sys_id>ae5ecaadf54113107f44e0c58f31af23</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:39:04</sys_updated_on>
+        <value>0</value>
+        <variable display_value="Eligible for Approval">d93a8e65f54113107f44e0c58f31af6f</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_hub_action_type_definition</document>
+        <document_key>4adeafa32cf413107f448119a4a484f8</document_key>
+        <order>1</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:39:04</sys_created_on>
+        <sys_id>aa5ecaadf54113107f44e0c58f31af24</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:39:04</sys_updated_on>
+        <value>0</value>
+        <variable display_value="success">493a8e65f54113107f44e0c58f31af47</variable>
+    </sys_variable_value>
+    <sys_element_mapping action="delete_multiple" query="id=4adeafa32cf413107f448119a4a484f8"/>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>eligible_for_approval</field>
+        <id>4adeafa32cf413107f448119a4a484f8</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:39:04</sys_created_on>
+        <sys_id>2a5ecaadf54113107f44e0c58f31af22</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:39:04</sys_updated_on>
+        <table>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</table>
+        <value>{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].eligible_for_approval}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>message</field>
+        <id>4adeafa32cf413107f448119a4a484f8</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:39:04</sys_created_on>
+        <sys_id>ea5ecaadf54113107f44e0c58f31af23</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 04:15:47</sys_updated_on>
+        <table>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</table>
+        <value>{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].message}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>readiness_score</field>
+        <id>4adeafa32cf413107f448119a4a484f8</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:58</sys_created_on>
+        <sys_id>693a8e65f54113107f44e0c58f31af9e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 04:15:47</sys_updated_on>
+        <table>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</table>
+        <value>{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].readiness_score}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>readiness_state</field>
+        <id>4adeafa32cf413107f448119a4a484f8</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:39:04</sys_created_on>
+        <sys_id>a65ecaadf54113107f44e0c58f31af23</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 04:15:47</sys_updated_on>
+        <table>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</table>
+        <value>{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].readiness_state}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>sucess</field>
+        <id>4adeafa32cf413107f448119a4a484f8</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:39:04</sys_created_on>
+        <sys_id>625ecaadf54113107f44e0c58f31af23</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:39:04</sys_updated_on>
+        <table>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</table>
+        <value>{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].success}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>__action_status__</field>
+        <id>4adeafa32cf413107f448119a4a484f8</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 06:34:30</sys_created_on>
+        <sys_id>323f2fe32cf413107f448119a4a48496</sys_id>
         <sys_mod_count>0</sys_mod_count>
         <sys_updated_by>admin</sys_updated_by>
         <sys_updated_on>2026-12-03 06:34:30</sys_updated_on>
-        <value>{"version":"1.0","complexObject":{"code":{"$cv":{"$c":"java.lang.String","$v":""}},"message":{"$cv":{"$c":"java.lang.String","$v":""}}},"serializationFormat":"JSON","complexObjectSchema":{"FlowDesigner:FDACTIONSTATUS":{"code":"Integer","code.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"Integer\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"integer\",\"default_value\":\"\",\"label\":\"Code\",\"action_error_output\":\"true\",\"mandatory\":\"false\",\"order\":\"1\",\"max_length\":\"40\"}"},"message":"String","message.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"default_value\":\"\",\"label\":\"Message\",\"action_error_output\":\"true\",\"mandatory\":\"false\",\"order\":\"2\",\"max_length\":\"4000\"}"}},"FlowDesigner:FDACTIONSTATUS.$type_facets":{"SimpleMapFacet":"{\"default_value\":\"\",\"label\":\"Action Status\",\"action_error_output\":\"true\",\"mandatory\":\"false\",\"uiUniqueId\":\"794bc342-9c9d-444b-a3f2-dd4b6a5a0173\",\"uiTypeLabel\":\"Object\",\"co_type_name\":\"FDACTIONSTATUS\",\"element_mapping_provider\":\"com.glide.flow_design.action.data.FlowDesignVariableMapper\",\"read_only\":\"false\",\"hint\":null,\"uiType\":\"object\",\"order\":\"1\",\"max_length\":\"65000\"}"}}}</value>
-        <variable display_value="Action Status">be3f2fe32cf413107f448119a4a4847c</variable>
-    </sys_variable_value>
-    <sys_element_mapping action="delete_multiple" query="table=var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8^id=4adeafa32cf413107f448119a4a484f8"/>
+        <table>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</table>
+        <value/>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>__dont_treat_as_error__</field>
+        <id>4adeafa32cf413107f448119a4a484f8</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 06:34:30</sys_created_on>
+        <sys_id>723f2fe32cf413107f448119a4a48495</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 06:34:30</sys_updated_on>
+        <table>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</table>
+        <value/>
+    </sys_element_mapping>
     <sys_hub_step_instance action="delete_multiple" query="action=4adeafa32cf413107f448119a4a484f8^sys_idNOT IN69b03ba72cf413107f448119a4a4848b"/>
     <sys_hub_step_instance action="INSERT_OR_UPDATE">
         <action display_value="ONBOARD-X Validate Readiness">4adeafa32cf413107f448119a4a484f8</action>
@@ -93,10 +218,10 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 06:40:58</sys_created_on>
         <sys_id>69b03ba72cf413107f448119a4a4848b</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:44:09</sys_updated_on>
+        <sys_updated_on>2026-12-13 15:20:54</sys_updated_on>
     </sys_hub_step_instance>
     <sys_variable_value action="delete_multiple" query="document_key=69b03ba72cf413107f448119a4a4848b"/>
     <sys_variable_value action="INSERT_OR_UPDATE">
@@ -121,13 +246,10 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 06:40:58</sys_created_on>
         <sys_id>3db03ba72cf413107f448119a4a484ab</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:44:09</sys_updated_on>
-        <value>&#13;
-(function execute(inputs, outputs) {&#13;
-&#13;
-    // Initialize safe default outputs.&#13;
+        <sys_updated_on>2026-12-13 15:20:54</sys_updated_on>
+        <value>(function execute(inputs, outputs) {&#13;
 &#13;
     outputs.success = false;&#13;
     outputs.eligible_for_approval = false;&#13;
@@ -137,91 +259,83 @@
 &#13;
     try {&#13;
 &#13;
-        // 1. Retrieve Joiner ID.&#13;
-&#13;
         var joinerId = String(&#13;
             inputs.joiner_id || ""&#13;
-        );&#13;
+        ).trim();&#13;
 &#13;
         if (!/^[0-9a-f]{32}$/i.test(joinerId)) {&#13;
 &#13;
-            outputs.message = "Invalid Joiner ID";&#13;
+            outputs.message = "Invalid Joiner Sys ID";&#13;
             return;&#13;
         }&#13;
 &#13;
-        // 2. Initialize Readiness Integration Service.&#13;
-&#13;
         var service =&#13;
-            new ReadinessIntegrationService();&#13;
+            new x_snc_onboard_x.ReadinessIntegrationService();&#13;
 &#13;
-        // 3. Trusted policy mapping is pending.&#13;
-&#13;
-        var policy = {&#13;
-            workMode: null,&#13;
-            statutoryRequired: null,&#13;
-            offerAccepted: null,&#13;
-            requiredDocumentTypes: [],&#13;
-            slaBreached: null&#13;
-        };&#13;
-&#13;
-        // 4. Evaluate employee readiness.&#13;
-&#13;
-        var result = service.evaluateJoiner(&#13;
-            joinerId,&#13;
-            policy&#13;
-        );&#13;
+        var result = service.evaluateJoiner(joinerId);&#13;
 &#13;
         if (!result || result.success !== true) {&#13;
 &#13;
             outputs.message =&#13;
+                result &amp;&amp; result.errors ?&#13;
+                result.errors.join(" | ") :&#13;
                 "Readiness evaluation failed";&#13;
 &#13;
             return;&#13;
         }&#13;
 &#13;
-        // 5. Verify integration completeness.&#13;
+        var score = result.readinessScore;&#13;
 &#13;
-        if (result.integrationComplete !== true) {&#13;
-&#13;
-            outputs.message =&#13;
-                "Trusted policy integration pending";&#13;
-&#13;
-            return;&#13;
-        }&#13;
-&#13;
-        // 6. Retrieve readiness results.&#13;
-&#13;
-        var score = Number(result.readinessScore);&#13;
-&#13;
-        if (!isFinite(score) ||&#13;
-            score &lt; 0 || score &gt; 100 ||&#13;
+        if (typeof score !== "number" ||&#13;
+            !isFinite(score) ||&#13;
+            score &lt; 0 ||&#13;
+            score &gt; 100 ||&#13;
             Math.floor(score) !== score) {&#13;
 &#13;
             outputs.message =&#13;
-                "Invalid readiness score";&#13;
+                "Invalid calculated readiness score";&#13;
 &#13;
             return;&#13;
         }&#13;
 &#13;
         outputs.readiness_score = score;&#13;
 &#13;
-        outputs.readiness_state =&#13;
-            String(result.state || "not_evaluated");&#13;
-&#13;
-        // 7. Check eligibility for HR approval.&#13;
-&#13;
-        outputs.eligible_for_approval =&#13;
-            result.eligibleForApproval === true &amp;&amp;&#13;
-            outputs.readiness_score === 100 &amp;&amp;&#13;
-            outputs.readiness_state ===&#13;
-                "awaiting_hr_approval";&#13;
+        outputs.readiness_state = String(&#13;
+            result.state || "not_evaluated"&#13;
+        );&#13;
 &#13;
         outputs.success = true;&#13;
 &#13;
+        // Confirm mandatory readiness eligibility.&#13;
+&#13;
+        outputs.eligible_for_approval =&#13;
+&#13;
+            result.preliminaryApprovalCandidate === true &amp;&amp;&#13;
+&#13;
+            result.offerAccepted === true &amp;&amp;&#13;
+&#13;
+            score === 100 &amp;&amp;&#13;
+&#13;
+            result.state === "awaiting_hr_approval" &amp;&amp;&#13;
+&#13;
+            result.totalGates &gt; 0 &amp;&amp;&#13;
+&#13;
+            result.completedGates === result.totalGates &amp;&amp;&#13;
+&#13;
+            Array.isArray(result.pendingGates) &amp;&amp;&#13;
+&#13;
+            result.pendingGates.length === 0 &amp;&amp;&#13;
+&#13;
+            result.dependencyBlocked === false &amp;&amp;&#13;
+&#13;
+            result.slaBreached === false &amp;&amp;&#13;
+&#13;
+            result.overdueActivity === false;&#13;
+&#13;
         outputs.message =&#13;
-            outputs.eligible_for_approval&#13;
-            ? "Employee eligible for HR approval"&#13;
-            : "Employee not eligible for HR approval";&#13;
+            outputs.eligible_for_approval ?&#13;
+            "Mandatory readiness checks passed" :&#13;
+            "Joiner is not eligible for HR approval";&#13;
 &#13;
     } catch (e) {&#13;
 &#13;
@@ -229,15 +343,15 @@
         outputs.eligible_for_approval = false;&#13;
 &#13;
         outputs.message =&#13;
-            "Readiness validation failed";&#13;
+            "Readiness validation failed: " +&#13;
+            String(e.message || e);&#13;
 &#13;
         gs.error(&#13;
-            "[ONBOARD-X] Readiness action failed"&#13;
+            "[ONBOARD-X] " + outputs.message&#13;
         );&#13;
     }&#13;
 &#13;
-})(inputs, outputs);&#13;
-</value>
+})(inputs, outputs);</value>
         <variable display_value="Script">71aa7f6647032200b4fad7527c9a719b</variable>
     </sys_variable_value>
     <sys_element_mapping action="delete_multiple" query="id=69b03ba72cf413107f448119a4a4848b"/>
@@ -365,7 +479,7 @@
         <write_roles/>
         <xml_view>false</xml_view>
     </sys_hub_step_ext_input>
-    <sys_hub_step_ext_output action="delete_multiple" query="model=69b03ba72cf413107f448119a4a4848b^sys_idNOT IN2db03ba72cf413107f448119a4a48498,6c2177e72cf413107f448119a4a4848b,e82177e72cf413107f448119a4a48493,ec2177e72cf413107f448119a4a4847b,ec2177e72cf413107f448119a4a48483"/>
+    <sys_hub_step_ext_output action="delete_multiple" query="model=69b03ba72cf413107f448119a4a4848b^sys_idNOT IN2db03ba72cf413107f448119a4a48498,727293fd890113107f4470295420d42e,ae7253fd890113107f4470295420d4f2,ec2177e72cf413107f448119a4a4847b,f27293fd890113107f4470295420d44c"/>
     <sys_hub_step_ext_output action="INSERT_OR_UPDATE">
         <active>true</active>
         <array>false</array>
@@ -430,14 +544,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 06:40:58</sys_created_on>
         <sys_id>2db03ba72cf413107f448119a4a48498</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>27</sys_mod_count>
         <sys_name/>
         <sys_package/>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name/>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:44:09</sys_updated_on>
+        <sys_updated_on>2026-12-13 15:21:03</sys_updated_on>
         <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>
@@ -454,7 +568,7 @@
         <active>true</active>
         <array>false</array>
         <array_denormalized>false</array_denormalized>
-        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=7c0572e4-096c-485c-a235-b18c34bed1cd</attributes>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=7c0572e4-096c-485c-a235-b18c34bed1cd</attributes>
         <audit>false</audit>
         <calculation><![CDATA[(function calculatedFieldValue(current) {
 
@@ -468,7 +582,7 @@
         <column_label/>
         <comments/>
         <create_roles/>
-        <default_value>false</default_value>
+        <default_value/>
         <defaultsort/>
         <delete_roles/>
         <dependent/>
@@ -486,10 +600,10 @@
         <function_field>false</function_field>
         <help/>
         <hint/>
-        <internal_type display_value="">boolean</internal_type>
+        <internal_type display_value="String">string</internal_type>
         <label>Readiness State</label>
         <mandatory>false</mandatory>
-        <max_length>40</max_length>
+        <max_length>8000</max_length>
         <model display_value="Script step">69b03ba72cf413107f448119a4a4848b</model>
         <model_id>69b03ba72cf413107f448119a4a4848b</model_id>
         <model_table>sys_hub_step_instance</model_table>
@@ -512,16 +626,16 @@
         <staged>false</staged>
         <sys_class_name>sys_hub_step_ext_output</sys_class_name>
         <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-12-03 06:42:49</sys_created_on>
-        <sys_id>6c2177e72cf413107f448119a4a4848b</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_created_on>2026-12-10 04:15:12</sys_created_on>
+        <sys_id>727293fd890113107f4470295420d42e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
         <sys_name/>
         <sys_package/>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name/>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:44:09</sys_updated_on>
+        <sys_updated_on>2026-12-10 04:15:12</sys_updated_on>
         <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>
@@ -538,7 +652,7 @@
         <active>true</active>
         <array>false</array>
         <array_denormalized>false</array_denormalized>
-        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=d487b401-5de1-4338-b555-f85caf89bdd2</attributes>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=integer,uiTypeLabel=Integer,uiUniqueId=683bd036-c50f-4008-9f36-ce3ff5ddf8fb</attributes>
         <audit>false</audit>
         <calculation><![CDATA[(function calculatedFieldValue(current) {
 
@@ -552,7 +666,7 @@
         <column_label/>
         <comments/>
         <create_roles/>
-        <default_value>false</default_value>
+        <default_value/>
         <defaultsort/>
         <delete_roles/>
         <dependent/>
@@ -562,7 +676,7 @@
         <dynamic_creation_script/>
         <dynamic_default_value/>
         <dynamic_ref_qual/>
-        <element>message</element>
+        <element>readiness_score</element>
         <element_reference>false</element_reference>
         <foreign_database/>
         <formula/>
@@ -570,8 +684,8 @@
         <function_field>false</function_field>
         <help/>
         <hint/>
-        <internal_type display_value="">boolean</internal_type>
-        <label>Message</label>
+        <internal_type display_value="Integer">integer</internal_type>
+        <label>Readiness Score</label>
         <mandatory>false</mandatory>
         <max_length>40</max_length>
         <model display_value="Script step">69b03ba72cf413107f448119a4a4848b</model>
@@ -579,7 +693,7 @@
         <model_table>sys_hub_step_instance</model_table>
         <name>var__m_sys_hub_step_ext_output_69b03ba72cf413107f448119a4a4848b</name>
         <next_element/>
-        <order>5</order>
+        <order>3</order>
         <primary>false</primary>
         <read_only>false</read_only>
         <read_only_option/>
@@ -596,16 +710,16 @@
         <staged>false</staged>
         <sys_class_name>sys_hub_step_ext_output</sys_class_name>
         <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-12-03 06:42:49</sys_created_on>
-        <sys_id>e82177e72cf413107f448119a4a48493</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_created_on>2026-12-10 04:15:11</sys_created_on>
+        <sys_id>ae7253fd890113107f4470295420d4f2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
         <sys_name/>
         <sys_package/>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name/>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:44:09</sys_updated_on>
+        <sys_updated_on>2026-12-10 04:15:11</sys_updated_on>
         <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>
@@ -682,14 +796,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 06:42:49</sys_created_on>
         <sys_id>ec2177e72cf413107f448119a4a4847b</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>25</sys_mod_count>
         <sys_name/>
         <sys_package/>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name/>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:44:09</sys_updated_on>
+        <sys_updated_on>2026-12-13 15:21:03</sys_updated_on>
         <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>
@@ -706,7 +820,7 @@
         <active>true</active>
         <array>false</array>
         <array_denormalized>false</array_denormalized>
-        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=683bd036-c50f-4008-9f36-ce3ff5ddf8fb</attributes>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=d487b401-5de1-4338-b555-f85caf89bdd2</attributes>
         <audit>false</audit>
         <calculation><![CDATA[(function calculatedFieldValue(current) {
 
@@ -720,7 +834,7 @@
         <column_label/>
         <comments/>
         <create_roles/>
-        <default_value>false</default_value>
+        <default_value/>
         <defaultsort/>
         <delete_roles/>
         <dependent/>
@@ -730,7 +844,7 @@
         <dynamic_creation_script/>
         <dynamic_default_value/>
         <dynamic_ref_qual/>
-        <element>readiness_score</element>
+        <element>message</element>
         <element_reference>false</element_reference>
         <foreign_database/>
         <formula/>
@@ -738,16 +852,16 @@
         <function_field>false</function_field>
         <help/>
         <hint/>
-        <internal_type display_value="">boolean</internal_type>
-        <label>Readiness Score</label>
+        <internal_type display_value="String">string</internal_type>
+        <label>Message</label>
         <mandatory>false</mandatory>
-        <max_length>40</max_length>
+        <max_length>8000</max_length>
         <model display_value="Script step">69b03ba72cf413107f448119a4a4848b</model>
         <model_id>69b03ba72cf413107f448119a4a4848b</model_id>
         <model_table>sys_hub_step_instance</model_table>
         <name>var__m_sys_hub_step_ext_output_69b03ba72cf413107f448119a4a4848b</name>
         <next_element/>
-        <order>3</order>
+        <order>5</order>
         <primary>false</primary>
         <read_only>false</read_only>
         <read_only_option/>
@@ -764,16 +878,16 @@
         <staged>false</staged>
         <sys_class_name>sys_hub_step_ext_output</sys_class_name>
         <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-12-03 06:42:49</sys_created_on>
-        <sys_id>ec2177e72cf413107f448119a4a48483</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_created_on>2026-12-10 04:15:13</sys_created_on>
+        <sys_id>f27293fd890113107f4470295420d44c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
         <sys_name/>
         <sys_package/>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name/>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:44:09</sys_updated_on>
+        <sys_updated_on>2026-12-10 04:15:13</sys_updated_on>
         <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>
@@ -811,6 +925,29 @@
         <url_target/>
     </sys_documentation>
     <sys_documentation action="INSERT_OR_UPDATE">
+        <element>readiness_score</element>
+        <help/>
+        <hint/>
+        <label>Readiness Score</label>
+        <language>en</language>
+        <name>var__m_sys_hub_step_ext_output_69b03ba72cf413107f448119a4a4848b</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 04:15:12</sys_created_on>
+        <sys_id>6e7253fd890113107f4470295420d4fa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 04:15:12</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
         <element>readiness_state</element>
         <help/>
         <hint/>
@@ -820,8 +957,8 @@
         <plural/>
         <sys_class_name>sys_documentation</sys_class_name>
         <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-12-03 06:42:49</sys_created_on>
-        <sys_id>2c2177e72cf413107f448119a4a48491</sys_id>
+        <sys_created_on>2026-12-10 04:15:12</sys_created_on>
+        <sys_id>767293fd890113107f4470295420d432</sys_id>
         <sys_mod_count>0</sys_mod_count>
         <sys_name/>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
@@ -829,30 +966,7 @@
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name/>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:42:49</sys_updated_on>
-        <url/>
-        <url_target/>
-    </sys_documentation>
-    <sys_documentation action="INSERT_OR_UPDATE">
-        <element>message</element>
-        <help/>
-        <hint/>
-        <label>Message</label>
-        <language>en</language>
-        <name>var__m_sys_hub_step_ext_output_69b03ba72cf413107f448119a4a4848b</name>
-        <plural/>
-        <sys_class_name>sys_documentation</sys_class_name>
-        <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-12-03 06:42:49</sys_created_on>
-        <sys_id>a82177e72cf413107f448119a4a48499</sys_id>
-        <sys_mod_count>0</sys_mod_count>
-        <sys_name/>
-        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
-        <sys_policy/>
-        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
-        <sys_update_name/>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:42:49</sys_updated_on>
+        <sys_updated_on>2026-12-10 04:15:12</sys_updated_on>
         <url/>
         <url_target/>
     </sys_documentation>
@@ -880,17 +994,17 @@
         <url_target/>
     </sys_documentation>
     <sys_documentation action="INSERT_OR_UPDATE">
-        <element>readiness_score</element>
+        <element>message</element>
         <help/>
         <hint/>
-        <label>Readiness Score</label>
+        <label>Message</label>
         <language>en</language>
         <name>var__m_sys_hub_step_ext_output_69b03ba72cf413107f448119a4a4848b</name>
         <plural/>
         <sys_class_name>sys_documentation</sys_class_name>
         <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-12-03 06:42:49</sys_created_on>
-        <sys_id>ac2177e72cf413107f448119a4a48489</sys_id>
+        <sys_created_on>2026-12-10 04:15:13</sys_created_on>
+        <sys_id>fe7293fd890113107f4470295420d44f</sys_id>
         <sys_mod_count>0</sys_mod_count>
         <sys_name/>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
@@ -898,7 +1012,7 @@
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name/>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:42:49</sys_updated_on>
+        <sys_updated_on>2026-12-10 04:15:13</sys_updated_on>
         <url/>
         <url_target/>
     </sys_documentation>
@@ -988,7 +1102,359 @@
         <xml_view>false</xml_view>
     </sys_hub_action_input>
     <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=ea3f2fe32cf413107f448119a4a48439"/>
-    <sys_hub_action_output action="delete_multiple" query="model=4adeafa32cf413107f448119a4a484f8^sys_idNOT INbe3f2fe32cf413107f448119a4a4847c,f63f2fe32cf413107f448119a4a48485"/>
+    <sys_hub_action_output action="delete_multiple" query="model=4adeafa32cf413107f448119a4a484f8^sys_idNOT IN493a8e65f54113107f44e0c58f31af47,553a8e65f54113107f44e0c58f31af79,553a8e65f54113107f44e0c58f31af86,5d3a8e65f54113107f44e0c58f31af7f,be3f2fe32cf413107f448119a4a4847c,d93a8e65f54113107f44e0c58f31af6f,f63f2fe32cf413107f448119a4a48485"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=161a07e5-af65-438d-804f-d65bfffe2d58</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>false</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>sucess</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>success</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">4adeafa32cf413107f448119a4a484f8</model>
+        <model_id>4adeafa32cf413107f448119a4a484f8</model_id>
+        <model_table>sys_hub_action_type_definition</model_table>
+        <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:57</sys_created_on>
+        <sys_id>493a8e65f54113107f44e0c58f31af47</sys_id>
+        <sys_mod_count>21</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:21:04</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=493a8e65f54113107f44e0c58f31af47"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=493a8e65f54113107f44e0c58f31af47"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=integer,uiTypeLabel=Integer,uiUniqueId=fec529ca-88aa-4790-b0e0-7d7197133618</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>readiness_score</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="Integer">integer</internal_type>
+        <label>Readiness Score</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">4adeafa32cf413107f448119a4a484f8</model>
+        <model_id>4adeafa32cf413107f448119a4a484f8</model_id>
+        <model_table>sys_hub_action_type_definition</model_table>
+        <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
+        <next_element/>
+        <order>5</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:58</sys_created_on>
+        <sys_id>553a8e65f54113107f44e0c58f31af79</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:20:58</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=553a8e65f54113107f44e0c58f31af79"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=553a8e65f54113107f44e0c58f31af79"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=string,uiTypeLabel=String,uiUniqueId=49f1b9b7-fb75-4969-849d-2f89db68f535</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>message</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Message</label>
+        <mandatory>false</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">4adeafa32cf413107f448119a4a484f8</model>
+        <model_id>4adeafa32cf413107f448119a4a484f8</model_id>
+        <model_table>sys_hub_action_type_definition</model_table>
+        <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
+        <next_element/>
+        <order>7</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:58</sys_created_on>
+        <sys_id>553a8e65f54113107f44e0c58f31af86</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:39:04</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=553a8e65f54113107f44e0c58f31af86"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=553a8e65f54113107f44e0c58f31af86"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=string,uiTypeLabel=String,uiUniqueId=f27634f6-9c48-4526-a18e-2761cb188b4f</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>readiness_state</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Readiness State</label>
+        <mandatory>false</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">4adeafa32cf413107f448119a4a484f8</model>
+        <model_id>4adeafa32cf413107f448119a4a484f8</model_id>
+        <model_table>sys_hub_action_type_definition</model_table>
+        <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
+        <next_element/>
+        <order>6</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:58</sys_created_on>
+        <sys_id>5d3a8e65f54113107f44e0c58f31af7f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:39:04</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=5d3a8e65f54113107f44e0c58f31af7f"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=5d3a8e65f54113107f44e0c58f31af7f"/>
     <sys_hub_action_output action="INSERT_OR_UPDATE">
         <active>true</active>
         <array>false</array>
@@ -1036,7 +1502,7 @@
         <model_table>sys_hub_action_type_definition</model_table>
         <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
         <next_element/>
-        <order>1</order>
+        <order>2</order>
         <primary>false</primary>
         <read_only>false</read_only>
         <read_only_option/>
@@ -1055,14 +1521,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 06:34:30</sys_created_on>
         <sys_id>be3f2fe32cf413107f448119a4a4847c</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name/>
         <sys_package/>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name/>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:34:30</sys_updated_on>
+        <sys_updated_on>2026-12-09 04:20:58</sys_updated_on>
         <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>
@@ -1077,6 +1543,94 @@
     </sys_hub_action_output>
     <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=be3f2fe32cf413107f448119a4a4847c"/>
     <sys_hub_input_scripts action="delete_multiple" query="instance=be3f2fe32cf413107f448119a4a4847c"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=8b614f60-7a85-4b38-baa9-687eb258d65b</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>false</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>eligible_for_approval</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>Eligible for Approval</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">4adeafa32cf413107f448119a4a484f8</model>
+        <model_id>4adeafa32cf413107f448119a4a484f8</model_id>
+        <model_table>sys_hub_action_type_definition</model_table>
+        <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
+        <next_element/>
+        <order>4</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:58</sys_created_on>
+        <sys_id>d93a8e65f54113107f44e0c58f31af6f</sys_id>
+        <sys_mod_count>21</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:21:04</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=d93a8e65f54113107f44e0c58f31af6f"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=d93a8e65f54113107f44e0c58f31af6f"/>
     <sys_hub_action_output action="INSERT_OR_UPDATE">
         <active>true</active>
         <array>false</array>
@@ -1124,7 +1678,7 @@
         <model_table>sys_hub_action_type_definition</model_table>
         <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
         <next_element/>
-        <order>2</order>
+        <order>3</order>
         <primary>false</primary>
         <read_only>false</read_only>
         <read_only_option/>
@@ -1143,14 +1697,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 06:34:30</sys_created_on>
         <sys_id>f63f2fe32cf413107f448119a4a48485</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>29</sys_mod_count>
         <sys_name/>
         <sys_package/>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name/>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:44:10</sys_updated_on>
+        <sys_updated_on>2026-12-13 15:21:04</sys_updated_on>
         <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>
@@ -1202,6 +1756,75 @@
     </sys_documentation>
     <sys_choice action="delete_multiple" query="name=var__m_sys_hub_action_input_4adeafa32cf413107f448119a4a484f8"/>
     <sys_documentation action="INSERT_OR_UPDATE">
+        <element>readiness_score</element>
+        <help/>
+        <hint/>
+        <label>Readiness Score</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:58</sys_created_on>
+        <sys_id>113a8e65f54113107f44e0c58f31af7e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:20:58</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>eligible_for_approval</element>
+        <help/>
+        <hint/>
+        <label>Eligible for Approval</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:58</sys_created_on>
+        <sys_id>193a8e65f54113107f44e0c58f31af77</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:20:58</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>readiness_state</element>
+        <help/>
+        <hint/>
+        <label>Readiness State</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:58</sys_created_on>
+        <sys_id>193a8e65f54113107f44e0c58f31af84</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:20:58</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
         <element>__dont_treat_as_error__</element>
         <help/>
         <hint/>
@@ -1221,6 +1844,29 @@
         <sys_update_name/>
         <sys_updated_by>admin</sys_updated_by>
         <sys_updated_on>2026-12-03 06:34:30</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>sucess</element>
+        <help/>
+        <hint/>
+        <label>success</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:57</sys_created_on>
+        <sys_id>913a8e65f54113107f44e0c58f31af55</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:30:54</sys_updated_on>
         <url/>
         <url_target/>
     </sys_documentation>
@@ -1247,6 +1893,1963 @@
         <url/>
         <url_target/>
     </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>message</element>
+        <help/>
+        <hint/>
+        <label>Message</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:20:58</sys_created_on>
+        <sys_id>d13a8e65f54113107f44e0c58f31af97</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:20:58</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
     <sys_choice action="delete_multiple" query="name=var__m_sys_hub_action_output_4adeafa32cf413107f448119a4a484f8"/>
-    <sys_hub_action_plan action="delete_multiple" query="action_id=4adeafa32cf413107f448119a4a484f8"/>
+    <sys_hub_action_plan action="delete_multiple" query="action_id=4adeafa32cf413107f448119a4a484f8^sys_idNOT INe0c0b83a394513107f44b2079a890e4f"/>
+    <sys_hub_action_plan action="INSERT_OR_UPDATE">
+        <action_id display_value="ONBOARD-X Validate Readiness">4adeafa32cf413107f448119a4a484f8</action_id>
+        <plan>{"@class":"com.snc.process_flow.engine.serialization.plan_data.ChunkingPlanData","chunk_data":{"table":"sys_hub_action_plan","id":"e0c0b83a394513107f44b2079a890e4f","name":"plan","plan_signature":null},"plan_data":"CHUNKING_PLAN"}</plan>
+        <snapshot>12a7c9c7304513107f4403172495f4c9</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:34</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e0c0b83a394513107f44b2079a890e4f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:21:06</sys_updated_on>
+    </sys_hub_action_plan>
+    <sys_hub_action_type_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <action_status/>
+        <action_template/>
+        <annotation/>
+        <attributes>{labelCacheCleanUpExecuted=true}</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>	Validates employee readiness before final HR approval.</description>
+        <flow_priority/>
+        <internal_name>onboardx_validate_readiness</internal_name>
+        <label_cache>[{"name":"{{action.joiner_id}}","label":"action➛Joiner ID","type":"action","ref":"","reference_display":"","base_type":"string","parent_table_name":"","column_name":"","choices":null,"attributes":{}},{"name":"{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].success}}","label":"step➛Script step➛Success","type":"step","ref":"","reference_display":"","base_type":"boolean","parent_table_name":"","column_name":"","choices":null,"attributes":{"uiTypeLabel":"True/False","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"boolean","uiUniqueId":"11196ef0-1063-4ac2-b760-905befa0f80b"}},{"name":"{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].eligible_for_approval}}","label":"step➛Script step➛Eligible for Approval","type":"step","ref":"","reference_display":"","base_type":"boolean","parent_table_name":"","column_name":"","choices":null,"attributes":{"uiTypeLabel":"True/False","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"boolean","uiUniqueId":"ebfdbcf5-202b-461b-a084-c6455e9e56f8"}},{"name":"{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].readiness_state}}","label":"step➛Script step➛Readiness State","type":"step","ref":"","reference_display":"","base_type":"string","parent_table_name":"","column_name":"","choices":null,"attributes":{"sourceId":"","uiTypeLabel":"True/False","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","sourceUiUniqueId":"","sourceType":"","uiType":"boolean","uiUniqueId":"7c0572e4-096c-485c-a235-b18c34bed1cd"}},{"name":"{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].message}}","label":"step➛Script step➛Message","type":"step","ref":"","reference_display":"","base_type":"string","parent_table_name":"","column_name":"","choices":null,"attributes":{"sourceId":"","uiTypeLabel":"True/False","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","sourceUiUniqueId":"","sourceType":"","uiType":"boolean","uiUniqueId":"d487b401-5de1-4338-b555-f85caf89bdd2"}},{"name":"{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].readiness_score}}","label":"step➛Script step➛Readiness Score","type":"step","ref":"","reference_display":"","base_type":"integer","parent_table_name":"","column_name":"","choices":null,"attributes":{"uiTypeLabel":"Integer","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"integer","uiUniqueId":"683bd036-c50f-4008-9f36-ce3ff5ddf8fb"}}]</label_cache>
+        <master>true</master>
+        <name>ONBOARD-X Validate Readiness</name>
+        <natlang/>
+        <outputs/>
+        <outputs/>
+        <parent_action display_value="ONBOARD-X Validate Readiness">4adeafa32cf413107f448119a4a484f8</parent_action>
+        <sys_class_name>sys_hub_action_type_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:32</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>48c0783a394513107f44b2079a890ea0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:32</sys_updated_on>
+        <system_level>false</system_level>
+        <type/>
+    </sys_hub_action_type_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=48c0783a394513107f44b2079a890ea0"/>
+    <sys_variable_value action="delete_multiple" query="document_key=48c0783a394513107f44b2079a890ea0"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_hub_action_type_snapshot</document>
+        <document_key>48c0783a394513107f44b2079a890ea0</document_key>
+        <order>5</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>a0c0b83a394513107f44b2079a890e47</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <value/>
+        <variable display_value="Readiness Score">64c0b83a394513107f44b2079a890e2d</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_hub_action_type_snapshot</document>
+        <document_key>48c0783a394513107f44b2079a890ea0</document_key>
+        <order>4</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:34</sys_created_on>
+        <sys_id>e4c0b83a394513107f44b2079a890e47</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:34</sys_updated_on>
+        <value>0</value>
+        <variable display_value="Eligible for Approval">18c0b83a394513107f44b2079a890e24</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_hub_action_type_snapshot</document>
+        <document_key>48c0783a394513107f44b2079a890ea0</document_key>
+        <order>3</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:34</sys_created_on>
+        <sys_id>2cc0b83a394513107f44b2079a890e47</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:34</sys_updated_on>
+        <value>0</value>
+        <variable display_value="Don't Treat as Error">58c0b83a394513107f44b2079a890e1b</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_hub_action_type_snapshot</document>
+        <document_key>48c0783a394513107f44b2079a890ea0</document_key>
+        <order>1</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:34</sys_created_on>
+        <sys_id>60c0b83a394513107f44b2079a890e48</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:34</sys_updated_on>
+        <value>0</value>
+        <variable display_value="success">1cc0b83a394513107f44b2079a890e0b</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_hub_action_type_snapshot</document>
+        <document_key>48c0783a394513107f44b2079a890ea0</document_key>
+        <order>2</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:34</sys_created_on>
+        <sys_id>a4c0b83a394513107f44b2079a890e48</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:34</sys_updated_on>
+        <value>{"version":"1.0","complexObjectSchema":{"FlowDesigner:FDACTIONSTATUS":{"code":"Integer","code.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"Integer\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"integer\",\"default_value\":\"\",\"label\":\"Code\",\"action_error_output\":\"true\",\"mandatory\":\"false\",\"order\":\"1\",\"max_length\":\"40\"}"},"message":"String","message.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"default_value\":\"\",\"label\":\"Message\",\"action_error_output\":\"true\",\"mandatory\":\"false\",\"order\":\"2\",\"max_length\":\"4000\"}"}},"FlowDesigner:FDACTIONSTATUS.$type_facets":{"SimpleMapFacet":"{\"default_value\":\"\",\"label\":\"Action Status\",\"action_error_output\":\"true\",\"mandatory\":\"false\",\"uiUniqueId\":\"794bc342-9c9d-444b-a3f2-dd4b6a5a0173\",\"uiTypeLabel\":\"Object\",\"co_type_name\":\"FDACTIONSTATUS\",\"element_mapping_provider\":\"com.glide.flow_design.action.data.FlowDesignVariableMapper\",\"read_only\":\"false\",\"hint\":null,\"uiType\":\"object\",\"order\":\"1\",\"max_length\":\"65000\"}"}},"serializationFormat":"JSON","complexObject":{"code":{"$cv":{"$c":"java.lang.String","$v":""}},"message":{"$cv":{"$c":"java.lang.String","$v":""}}}}</value>
+        <variable display_value="Action Status">98c0b83a394513107f44b2079a890e15</variable>
+    </sys_variable_value>
+    <sys_element_mapping action="delete_multiple" query="id=48c0783a394513107f44b2079a890ea0"/>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>eligible_for_approval</field>
+        <id>48c0783a394513107f44b2079a890ea0</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>60c0b83a394513107f44b2079a890e45</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</table>
+        <value>{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].eligible_for_approval}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>message</field>
+        <id>48c0783a394513107f44b2079a890ea0</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>68c0b83a394513107f44b2079a890e46</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</table>
+        <value>{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].message}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>readiness_score</field>
+        <id>48c0783a394513107f44b2079a890ea0</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>e8c0b83a394513107f44b2079a890e44</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</table>
+        <value>{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].readiness_score}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>readiness_state</field>
+        <id>48c0783a394513107f44b2079a890ea0</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>e0c0b83a394513107f44b2079a890e46</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</table>
+        <value>{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].readiness_state}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>sucess</field>
+        <id>48c0783a394513107f44b2079a890ea0</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>6cc0b83a394513107f44b2079a890e45</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</table>
+        <value>{{step[08a6f1ae-cef1-4877-b686-3a02b5f4d972].success}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>__action_status__</field>
+        <id>48c0783a394513107f44b2079a890ea0</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>ecc0b83a394513107f44b2079a890e46</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</table>
+        <value/>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>__dont_treat_as_error__</field>
+        <id>48c0783a394513107f44b2079a890ea0</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>e4c0b83a394513107f44b2079a890e45</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</table>
+        <value/>
+    </sys_element_mapping>
+    <sys_hub_step_instance action="delete_multiple" query="action=48c0783a394513107f44b2079a890ea0^sys_idNOT IN44c0783a394513107f44b2079a890ebd"/>
+    <sys_hub_step_instance action="INSERT_OR_UPDATE">
+        <action display_value="ONBOARD-X Validate Readiness">48c0783a394513107f44b2079a890ea0</action>
+        <cid>08a6f1ae-cef1-4877-b686-3a02b5f4d972</cid>
+        <error_handling_type>1</error_handling_type>
+        <extended_inputs/>
+        <extended_inputs/>
+        <extended_outputs/>
+        <icon/>
+        <inputs/>
+        <label>Script step</label>
+        <order>1</order>
+        <outputs/>
+        <section/>
+        <step_type display_value="Script">106afb6647032200b4fad7527c9a71e7</step_type>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:32</sys_created_on>
+        <sys_id>44c0783a394513107f44b2079a890ebd</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:21:06</sys_updated_on>
+    </sys_hub_step_instance>
+    <sys_variable_value action="delete_multiple" query="document_key=44c0783a394513107f44b2079a890ebd"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_hub_step_instance</document>
+        <document_key>44c0783a394513107f44b2079a890ebd</document_key>
+        <order>400</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>90c0b83a394513107f44b2079a890e07</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <value>35aa573fd7802200bdbaee5b5e610375</value>
+        <variable display_value="MID Application">f5e56d79b3101300176b051a16a8dce4</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_hub_step_instance</document>
+        <document_key>44c0783a394513107f44b2079a890ebd</document_key>
+        <order>600</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>d8c0b83a394513107f44b2079a890e07</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:21:06</sys_updated_on>
+        <value>(function execute(inputs, outputs) {&#13;
+&#13;
+    outputs.success = false;&#13;
+    outputs.eligible_for_approval = false;&#13;
+    outputs.readiness_score = 0;&#13;
+    outputs.readiness_state = "not_evaluated";&#13;
+    outputs.message = "";&#13;
+&#13;
+    try {&#13;
+&#13;
+        var joinerId = String(&#13;
+            inputs.joiner_id || ""&#13;
+        ).trim();&#13;
+&#13;
+        if (!/^[0-9a-f]{32}$/i.test(joinerId)) {&#13;
+&#13;
+            outputs.message = "Invalid Joiner Sys ID";&#13;
+            return;&#13;
+        }&#13;
+&#13;
+        var service =&#13;
+            new x_snc_onboard_x.ReadinessIntegrationService();&#13;
+&#13;
+        var result = service.evaluateJoiner(joinerId);&#13;
+&#13;
+        if (!result || result.success !== true) {&#13;
+&#13;
+            outputs.message =&#13;
+                result &amp;&amp; result.errors ?&#13;
+                result.errors.join(" | ") :&#13;
+                "Readiness evaluation failed";&#13;
+&#13;
+            return;&#13;
+        }&#13;
+&#13;
+        var score = result.readinessScore;&#13;
+&#13;
+        if (typeof score !== "number" ||&#13;
+            !isFinite(score) ||&#13;
+            score &lt; 0 ||&#13;
+            score &gt; 100 ||&#13;
+            Math.floor(score) !== score) {&#13;
+&#13;
+            outputs.message =&#13;
+                "Invalid calculated readiness score";&#13;
+&#13;
+            return;&#13;
+        }&#13;
+&#13;
+        outputs.readiness_score = score;&#13;
+&#13;
+        outputs.readiness_state = String(&#13;
+            result.state || "not_evaluated"&#13;
+        );&#13;
+&#13;
+        outputs.success = true;&#13;
+&#13;
+        // Confirm mandatory readiness eligibility.&#13;
+&#13;
+        outputs.eligible_for_approval =&#13;
+&#13;
+            result.preliminaryApprovalCandidate === true &amp;&amp;&#13;
+&#13;
+            result.offerAccepted === true &amp;&amp;&#13;
+&#13;
+            score === 100 &amp;&amp;&#13;
+&#13;
+            result.state === "awaiting_hr_approval" &amp;&amp;&#13;
+&#13;
+            result.totalGates &gt; 0 &amp;&amp;&#13;
+&#13;
+            result.completedGates === result.totalGates &amp;&amp;&#13;
+&#13;
+            Array.isArray(result.pendingGates) &amp;&amp;&#13;
+&#13;
+            result.pendingGates.length === 0 &amp;&amp;&#13;
+&#13;
+            result.dependencyBlocked === false &amp;&amp;&#13;
+&#13;
+            result.slaBreached === false &amp;&amp;&#13;
+&#13;
+            result.overdueActivity === false;&#13;
+&#13;
+        outputs.message =&#13;
+            outputs.eligible_for_approval ?&#13;
+            "Mandatory readiness checks passed" :&#13;
+            "Joiner is not eligible for HR approval";&#13;
+&#13;
+    } catch (e) {&#13;
+&#13;
+        outputs.success = false;&#13;
+        outputs.eligible_for_approval = false;&#13;
+&#13;
+        outputs.message =&#13;
+            "Readiness validation failed: " +&#13;
+            String(e.message || e);&#13;
+&#13;
+        gs.error(&#13;
+            "[ONBOARD-X] " + outputs.message&#13;
+        );&#13;
+    }&#13;
+&#13;
+})(inputs, outputs);</value>
+        <variable display_value="Script">71aa7f6647032200b4fad7527c9a719b</variable>
+    </sys_variable_value>
+    <sys_element_mapping action="delete_multiple" query="id=44c0783a394513107f44b2079a890ebd"/>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>application</field>
+        <id>44c0783a394513107f44b2079a890ebd</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>d4c0b83a394513107f44b2079a890e06</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table>var__m_sys_flow_step_definition_input_106afb6647032200b4fad7527c9a71e7</table>
+        <value/>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>joiner_id</field>
+        <id>44c0783a394513107f44b2079a890ebd</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>d8c0b83a394513107f44b2079a890e08</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table>var__m_sys_hub_step_ext_input_44c0783a394513107f44b2079a890ebd</table>
+        <value>{{action.joiner_id}}</value>
+    </sys_element_mapping>
+    <sys_element_mapping action="INSERT_OR_UPDATE">
+        <field>script</field>
+        <id>44c0783a394513107f44b2079a890ebd</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>dcc0b83a394513107f44b2079a890e06</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table>var__m_sys_flow_step_definition_input_106afb6647032200b4fad7527c9a71e7</table>
+        <value/>
+    </sys_element_mapping>
+    <sys_element_mapping action="delete_multiple" query="table=var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd^id=44c0783a394513107f44b2079a890ebd"/>
+    <sys_element_mapping action="delete_multiple" query="table=var__m_sys_flow_step_definition_input_106afb6647032200b4fad7527c9a71e7^id=44c0783a394513107f44b2079a890ebd"/>
+    <sys_translated_text action="delete_multiple" query="documentkey=44c0783a394513107f44b2079a890ebd"/>
+    <sys_hub_step_ext_input action="delete_multiple" query="model=44c0783a394513107f44b2079a890ebd^sys_idNOT IN94c0783a394513107f44b2079a890ec1"/>
+    <sys_hub_step_ext_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>joiner_id</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>joiner_id</label>
+        <mandatory>true</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="Script step">44c0783a394513107f44b2079a890ebd</model>
+        <model_id>44c0783a394513107f44b2079a890ebd</model_id>
+        <model_table>sys_hub_step_instance</model_table>
+        <name>var__m_sys_hub_step_ext_input_44c0783a394513107f44b2079a890ebd</name>
+        <next_element/>
+        <order>0</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_step_ext_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:32</sys_created_on>
+        <sys_id>94c0783a394513107f44b2079a890ec1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:32</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_step_ext_input>
+    <sys_hub_step_ext_output action="delete_multiple" query="model=44c0783a394513107f44b2079a890ebd^sys_idNOT IN50c0783a394513107f44b2079a890ee9,98c0783a394513107f44b2079a890ed4,98c0783a394513107f44b2079a890edc,9cc0783a394513107f44b2079a890ee3,d8c0783a394513107f44b2079a890efa"/>
+    <sys_hub_step_ext_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=7c0572e4-096c-485c-a235-b18c34bed1cd</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>readiness_state</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Readiness State</label>
+        <mandatory>false</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="Script step">44c0783a394513107f44b2079a890ebd</model>
+        <model_id>44c0783a394513107f44b2079a890ebd</model_id>
+        <model_table>sys_hub_step_instance</model_table>
+        <name>var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd</name>
+        <next_element/>
+        <order>4</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_step_ext_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>50c0783a394513107f44b2079a890ee9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_step_ext_output>
+    <sys_hub_step_ext_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=11196ef0-1063-4ac2-b760-905befa0f80b</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>false</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>success</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>Success</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Script step">44c0783a394513107f44b2079a890ebd</model>
+        <model_id>44c0783a394513107f44b2079a890ebd</model_id>
+        <model_table>sys_hub_step_instance</model_table>
+        <name>var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_step_ext_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:32</sys_created_on>
+        <sys_id>98c0783a394513107f44b2079a890ed4</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:21:05</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_step_ext_output>
+    <sys_hub_step_ext_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=ebfdbcf5-202b-461b-a084-c6455e9e56f8</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>false</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>eligible_for_approval</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>Eligible for Approval</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Script step">44c0783a394513107f44b2079a890ebd</model>
+        <model_id>44c0783a394513107f44b2079a890ebd</model_id>
+        <model_table>sys_hub_step_instance</model_table>
+        <name>var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd</name>
+        <next_element/>
+        <order>2</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_step_ext_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:32</sys_created_on>
+        <sys_id>98c0783a394513107f44b2079a890edc</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:21:05</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_step_ext_output>
+    <sys_hub_step_ext_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=integer,uiTypeLabel=Integer,uiUniqueId=683bd036-c50f-4008-9f36-ce3ff5ddf8fb</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>readiness_score</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Integer">integer</internal_type>
+        <label>Readiness Score</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Script step">44c0783a394513107f44b2079a890ebd</model>
+        <model_id>44c0783a394513107f44b2079a890ebd</model_id>
+        <model_table>sys_hub_step_instance</model_table>
+        <name>var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd</name>
+        <next_element/>
+        <order>3</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_step_ext_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>9cc0783a394513107f44b2079a890ee3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_step_ext_output>
+    <sys_hub_step_ext_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=d487b401-5de1-4338-b555-f85caf89bdd2</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>message</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Message</label>
+        <mandatory>false</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="Script step">44c0783a394513107f44b2079a890ebd</model>
+        <model_id>44c0783a394513107f44b2079a890ebd</model_id>
+        <model_table>sys_hub_step_instance</model_table>
+        <name>var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd</name>
+        <next_element/>
+        <order>5</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_step_ext_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>d8c0783a394513107f44b2079a890efa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_step_ext_output>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=44c0783a394513107f44b2079a890ebd"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>readiness_score</element>
+        <help/>
+        <hint/>
+        <label>Readiness Score</label>
+        <language>en</language>
+        <name>var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>54c0783a394513107f44b2079a890ee7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>eligible_for_approval</element>
+        <help/>
+        <hint/>
+        <label>Eligible for Approval</label>
+        <language>en</language>
+        <name>var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>90c0783a394513107f44b2079a890ee2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>message</element>
+        <help/>
+        <hint/>
+        <label>Message</label>
+        <language>en</language>
+        <name>var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>90c0783a394513107f44b2079a890efe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>success</element>
+        <help/>
+        <hint/>
+        <label>Success</label>
+        <language>en</language>
+        <name>var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:32</sys_created_on>
+        <sys_id>9cc0783a394513107f44b2079a890eda</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:32</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>readiness_state</element>
+        <help/>
+        <hint/>
+        <label>Readiness State</label>
+        <language>en</language>
+        <name>var__m_sys_hub_step_ext_output_44c0783a394513107f44b2079a890ebd</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>dcc0783a394513107f44b2079a890ef8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_hub_action_input action="delete_multiple" query="model=48c0783a394513107f44b2079a890ea0^sys_idNOT IN08c0783a394513107f44b2079a890eb0"/>
+    <sys_hub_action_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=a82ef4ff-2173-4ebd-a81c-a5687b62d371</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>joiner_id</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Joiner ID</label>
+        <mandatory>true</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">48c0783a394513107f44b2079a890ea0</model>
+        <model_id>48c0783a394513107f44b2079a890ea0</model_id>
+        <model_table>sys_hub_action_type_snapshot</model_table>
+        <name>var__m_sys_hub_action_input_48c0783a394513107f44b2079a890ea0</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:32</sys_created_on>
+        <sys_id>08c0783a394513107f44b2079a890eb0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:32</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=08c0783a394513107f44b2079a890eb0"/>
+    <sys_hub_action_output action="delete_multiple" query="model=48c0783a394513107f44b2079a890ea0^sys_idNOT IN18c0b83a394513107f44b2079a890e24,1cc0b83a394513107f44b2079a890e0b,20c0b83a394513107f44b2079a890e39,58c0b83a394513107f44b2079a890e1b,64c0b83a394513107f44b2079a890e2d,98c0b83a394513107f44b2079a890e15,a0c0b83a394513107f44b2079a890e33"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=8b614f60-7a85-4b38-baa9-687eb258d65b</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>false</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>eligible_for_approval</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>Eligible for Approval</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">48c0783a394513107f44b2079a890ea0</model>
+        <model_id>48c0783a394513107f44b2079a890ea0</model_id>
+        <model_table>sys_hub_action_type_snapshot</model_table>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <next_element/>
+        <order>4</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>18c0b83a394513107f44b2079a890e24</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:21:06</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=18c0b83a394513107f44b2079a890e24"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=18c0b83a394513107f44b2079a890e24"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=161a07e5-af65-438d-804f-d65bfffe2d58</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>false</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>sucess</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>success</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">48c0783a394513107f44b2079a890ea0</model>
+        <model_id>48c0783a394513107f44b2079a890ea0</model_id>
+        <model_table>sys_hub_action_type_snapshot</model_table>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>1cc0b83a394513107f44b2079a890e0b</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:21:06</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=1cc0b83a394513107f44b2079a890e0b"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=1cc0b83a394513107f44b2079a890e0b"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=string,uiTypeLabel=String,uiUniqueId=49f1b9b7-fb75-4969-849d-2f89db68f535</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>message</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Message</label>
+        <mandatory>false</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">48c0783a394513107f44b2079a890ea0</model>
+        <model_id>48c0783a394513107f44b2079a890ea0</model_id>
+        <model_table>sys_hub_action_type_snapshot</model_table>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <next_element/>
+        <order>7</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>20c0b83a394513107f44b2079a890e39</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=20c0b83a394513107f44b2079a890e39"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=20c0b83a394513107f44b2079a890e39"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>action_error_output=true,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=6f5b9af9-5dc7-4058-aa35-c0f2539f0abe,visible_in_ui=false</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>true</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>__dont_treat_as_error__</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>Don't Treat as Error</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">48c0783a394513107f44b2079a890ea0</model>
+        <model_id>48c0783a394513107f44b2079a890ea0</model_id>
+        <model_table>sys_hub_action_type_snapshot</model_table>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <next_element/>
+        <order>3</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>58c0b83a394513107f44b2079a890e1b</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:21:06</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=58c0b83a394513107f44b2079a890e1b"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=58c0b83a394513107f44b2079a890e1b"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=integer,uiTypeLabel=Integer,uiUniqueId=fec529ca-88aa-4790-b0e0-7d7197133618</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>readiness_score</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="Integer">integer</internal_type>
+        <label>Readiness Score</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">48c0783a394513107f44b2079a890ea0</model>
+        <model_id>48c0783a394513107f44b2079a890ea0</model_id>
+        <model_table>sys_hub_action_type_snapshot</model_table>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <next_element/>
+        <order>5</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>64c0b83a394513107f44b2079a890e2d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=64c0b83a394513107f44b2079a890e2d"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=64c0b83a394513107f44b2079a890e2d"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>action_error_output=true,co_type_name=FDACTIONSTATUS,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=object,uiTypeLabel=Object,uiUniqueId=a3f4462d-76df-44f9-b5a2-2e8e82925402</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>__action_status__</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Action Status</label>
+        <mandatory>false</mandatory>
+        <max_length>65000</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">48c0783a394513107f44b2079a890ea0</model>
+        <model_id>48c0783a394513107f44b2079a890ea0</model_id>
+        <model_table>sys_hub_action_type_snapshot</model_table>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <next_element/>
+        <order>2</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>98c0b83a394513107f44b2079a890e15</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=98c0b83a394513107f44b2079a890e15"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=98c0b83a394513107f44b2079a890e15"/>
+    <sys_hub_action_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=string,uiTypeLabel=String,uiUniqueId=f27634f6-9c48-4526-a18e-2761cb188b4f</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>readiness_state</element>
+        <element_prototype/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Readiness State</label>
+        <mandatory>false</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="ONBOARD-X Validate Readiness">48c0783a394513107f44b2079a890ea0</model>
+        <model_id>48c0783a394513107f44b2079a890ea0</model_id>
+        <model_table>sys_hub_action_type_snapshot</model_table>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <next_element/>
+        <order>6</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_action_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>a0c0b83a394513107f44b2079a890e33</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_action_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=a0c0b83a394513107f44b2079a890e33"/>
+    <sys_hub_input_scripts action="delete_multiple" query="instance=a0c0b83a394513107f44b2079a890e33"/>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=48c0783a394513107f44b2079a890ea0"/>
+    <sys_hub_action_status_metadata action="delete_multiple" query="action_type_id=48c0783a394513107f44b2079a890ea0^sys_idNOT IN24c0b83a394513107f44b2079a890e4a"/>
+    <sys_hub_action_status_metadata action="INSERT_OR_UPDATE">
+        <action_type_id display_value="ONBOARD-X Validate Readiness">48c0783a394513107f44b2079a890ea0</action_type_id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:34</sys_created_on>
+        <sys_id>24c0b83a394513107f44b2079a890e4a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:34</sys_updated_on>
+    </sys_hub_action_status_metadata>
+    <sys_hub_status_condition action="delete_multiple" query="action_status_metadata_id=24c0b83a394513107f44b2079a890e4a"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>joiner_id</element>
+        <help/>
+        <hint/>
+        <label>Joiner ID</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_input_48c0783a394513107f44b2079a890ea0</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:32</sys_created_on>
+        <sys_id>80c0783a394513107f44b2079a890eb6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:32</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_action_input_48c0783a394513107f44b2079a890ea0"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>__dont_treat_as_error__</element>
+        <help/>
+        <hint/>
+        <label>Don't Treat as Error</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>1cc0b83a394513107f44b2079a890e22</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>readiness_state</element>
+        <help/>
+        <hint/>
+        <label>Readiness State</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>24c0b83a394513107f44b2079a890e37</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>__action_status__</element>
+        <help/>
+        <hint/>
+        <label>Action Status</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>5cc0b83a394513107f44b2079a890e19</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>eligible_for_approval</element>
+        <help/>
+        <hint/>
+        <label>Eligible for Approval</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>68c0b83a394513107f44b2079a890e2b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>sucess</element>
+        <help/>
+        <hint/>
+        <label>success</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>9cc0b83a394513107f44b2079a890e13</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>message</element>
+        <help/>
+        <hint/>
+        <label>Message</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>a0c0b83a394513107f44b2079a890e3d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>readiness_score</element>
+        <help/>
+        <hint/>
+        <label>Readiness Score</label>
+        <language>en</language>
+        <name>var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:02:33</sys_created_on>
+        <sys_id>a4c0b83a394513107f44b2079a890e31</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:02:33</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_action_output_48c0783a394513107f44b2079a890ea0"/>
+    <sys_hub_action_type_definition action="UPDATE">
+        <sys_id>4adeafa32cf413107f448119a4a484f8</sys_id>
+        <latest_snapshot>48c0783a394513107f44b2079a890ea0</latest_snapshot>
+        <compiler_build>glide-australia-02-11-2026__patch3-hotfix1-06-18-2026_06-19-2026_0938.zip</compiler_build>
+    </sys_hub_action_type_definition>
 </record_update>

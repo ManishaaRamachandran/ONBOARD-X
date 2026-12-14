@@ -16,7 +16,7 @@
         <inactive>false</inactive>
         <kb_knowledge_base/>
         <kb_knowledge_page/>
-        <login_page display_value="login">6995a144cb11120000f8d856634c9c25</login_page>
+        <login_page/>
         <logo/>
         <logo_alt_text>ONBOARD-X Employee Portal</logo_alt_text>
         <notfound_page/>
@@ -33,15 +33,15 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 08:16:05</sys_created_on>
         <sys_id>b34600f32cb813107f448119a4a48448</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>ONBOARD-X Employee Portal</sys_name>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
         <sys_policy/>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sp_portal_b34600f32cb813107f448119a4a48448</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 10:34:15</sys_updated_on>
-        <theme display_value="Mobile Employee">e7f07bbb77322300454792718a1061ed</theme>
+        <sys_updated_on>2026-12-14 09:27:37</sys_updated_on>
+        <theme display_value="Coral">281507c44317d210ca4c1f425db8f2fd</theme>
         <title>ONBOARD-X Employee Portal</title>
         <ts_index_group/>
         <url_suffix>onboardx</url_suffix>

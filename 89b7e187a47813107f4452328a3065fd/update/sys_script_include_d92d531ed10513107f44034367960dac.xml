@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDJoinerPolicyService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Database-driven onboarding policy validation</description>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDJoinerPolicyService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDJoinerPolicyService = Class.create();
+
+HRSDJoinerPolicyService.prototype = {
+
+    initialize: function() {
+
+        this.TABLE = "x_snc_onboard_x_joiner";
+
+        this.TEST_USERS = [
+
+            "f420b871d88113107f443c123ae5b065",
+
+            "22f261dee8c113107f44a6d14960b78a",
+
+            "1e34791ee80913107f44a6d14960b7fa"
+        ];
+    },
+
+    parseChoice: function(value) {
+
+        if (value === "yes") {
+            return true;
+        }
+
+        if (value === "no") {
+            return false;
+        }
+
+        return null;
+    },
+
+    parseDocuments: function(value) {
+
+        if (!value) {
+            return [];
+        }
+
+        var items = String(value).split(",");
+        var documents = [];
+
+        for (var i = 0; i < items.length; i++) {
+
+            var item = items[i].trim().toLowerCase();
+
+            if (item &&
+                documents.indexOf(item) === -1) {
+
+                documents.push(item);
+            }
+        }
+
+        return documents;
+    },
+
+    validatePolicy: function(data) {
+
+        data = data || {};
+
+        var result = {
+
+            success: false,
+
+            generationAllowed: false,
+
+            readinessPolicyComplete: false,
+
+            offerAccepted: false,
+
+            workMode: "",
+
+            pfEligible: null,
+
+            esiEligible: null,
+
+            statutoryRequired: null,
+
+            facilitiesRequired: null,
+
+            slaBreached: null,
+
+            requiredDocumentTypes: [],
+
+            errors: [],
+
+            warnings: []
+        };
+
+        // Offer acceptance validation.
+
+        result.offerAccepted =
+            data.offerAcceptance === "accepted";
+
+        if (!result.offerAccepted) {
+
+            result.errors.push(
+                "Offer acceptance not confirmed"
+            );
+        }
+
+        // Validate stage consistency.
+
+        var stageAccepted =
+            data.stage === "100" ||
+            data.stage === "offer_accepted";
+
+        if (stageAccepted !== result.offerAccepted) {
+
+            result.errors.push(
+                "Offer acceptance and stage mismatch"
+            );
+        }
+
+        // Validate work mode.
+
+        if (data.workMode === "office" ||
+            data.workMode === "hybrid" ||
+            data.workMode === "remote") {
+
+            result.workMode = data.workMode;
+
+        } else {
+
+            result.errors.push(
+                "Invalid or missing work mode"
+            );
+        }
+
+        // Facilities policy.
+
+        if (result.workMode === "office") {
+
+            result.facilitiesRequired = true;
+
+        } else if (result.workMode === "remote") {
+
+            result.facilitiesRequired = false;
+
+        } else if (result.workMode === "hybrid") {
+
+            if (typeof data.facilitiesRequired ===
+                "boolean") {
+
+                result.facilitiesRequired =
+                    data.facilitiesRequired;
+
+            } else {
+
+                result.errors.push(
+                    "Hybrid facilities policy missing"
+                );
+            }
+        }
+
+        // Statutory requirements.
+
+        result.pfEligible =
+            this.parseChoice(data.pfRequired);
+
+        result.esiEligible =
+            this.parseChoice(data.esiRequired);
+
+        if (result.pfEligible === null) {
+
+            result.errors.push(
+                "PF requirement not confirmed"
+            );
+        }
+
+        if (result.esiEligible === null) {
+
+            result.errors.push(
+                "ESI requirement not confirmed"
+            );
+        }
+
+        if (result.pfEligible !== null &&
+            result.esiEligible !== null) {
+
+            result.statutoryRequired =
+                result.pfEligible ||
+                result.esiEligible;
+        }
+
+        // Generation eligibility.
+
+        result.generationAllowed =
+            result.errors.length === 0;
+
+        // Document policy.
+
+        result.requiredDocumentTypes =
+            this.parseDocuments(
+                data.requiredDocumentTypes
+            );
+
+        if (result.requiredDocumentTypes.length === 0) {
+
+            result.warnings.push(
+                "Required document policy missing"
+            );
+        }
+
+        // SLA policy.
+
+        result.slaBreached =
+            this.parseChoice(data.slaBreached);
+
+        if (result.slaBreached === null) {
+
+            result.warnings.push(
+                "SLA breach information unknown"
+            );
+        }
+
+        // Readiness requires complete policy information.
+
+        result.readinessPolicyComplete =
+
+            result.generationAllowed &&
+
+            result.requiredDocumentTypes.length > 0 &&
+
+            result.slaBreached !== null;
+
+        result.success =
+            result.generationAllowed;
+
+        return result;
+    },
+
+    getTestJoinerPolicy: function(joinerId) {
+
+        if (this.TEST_USERS.indexOf(joinerId) === -1) {
+
+            return {
+
+                success: false,
+
+                generationAllowed: false,
+
+                readinessPolicyComplete: false,
+
+                errors: ["Unauthorized test Joiner"]
+            };
+        }
+
+        var gr = new GlideRecordSecure(this.TABLE);
+
+        if (!gr.get(joinerId)) {
+
+            return {
+
+                success: false,
+
+                generationAllowed: false,
+
+                readinessPolicyComplete: false,
+
+                errors: ["Joiner not found"]
+            };
+        }
+
+        var email =
+            gr.getValue("personal_email") || "";
+
+        if (!email.endsWith("@example.invalid") ||
+            gr.getValue("employee")) {
+
+            return {
+
+                success: false,
+
+                generationAllowed: false,
+
+                readinessPolicyComplete: false,
+
+                errors: ["Non-synthetic employee denied"]
+            };
+        }
+
+        var result = this.validatePolicy({
+
+            stage:
+                gr.getValue("stage"),
+
+            offerAcceptance:
+                gr.getValue("offer_acceptance"),
+
+            workMode:
+                gr.getValue("work_mode"),
+
+            pfRequired:
+                gr.getValue("pf_required"),
+
+            esiRequired:
+                gr.getValue("esi_required"),
+
+            requiredDocumentTypes:
+                gr.getValue("required_document_types"),
+
+            slaBreached:
+                gr.getValue("sla_breached")
+
+        });
+
+        result.joinerId = joinerId;
+
+        result.employeeName =
+            gr.getValue("employee_name");
+
+        result.testOnly = true;
+
+        return result;
+    },
+
+    type: "HRSDJoinerPolicyService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 18:19:46</sys_created_on>
+        <sys_id>d92d531ed10513107f44034367960dac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDJoinerPolicyService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_d92d531ed10513107f44034367960dac</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 18:19:46</sys_updated_on>
+    </sys_script_include>
+</record_update>

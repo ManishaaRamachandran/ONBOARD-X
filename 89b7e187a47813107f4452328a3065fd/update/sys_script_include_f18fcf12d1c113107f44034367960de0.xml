@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDNotificationRecoveryService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDNotificationRecoveryService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDNotificationRecoveryService = Class.create();
+
+HRSDNotificationRecoveryService.prototype = {
+
+    initialize: function() {
+
+        this.TABLE =
+            "x_snc_onboard_x_hrsd_notification_log";
+
+        this.JOINER =
+            "1e34791ee80913107f44a6d14960b7fa";
+    },
+
+    evaluateStatus: function(status) {
+
+        var result = {
+
+            success: true,
+            status: status,
+            action: "",
+            reviewRequired: false,
+            retryAllowed: false,
+            resendAllowed: false
+        };
+
+        switch (status) {
+
+            case "pending":
+
+                result.action = "REVIEW_QUEUE_STATUS";
+                result.reviewRequired = true;
+                break;
+
+            case "failed":
+
+                result.action = "REVIEW_FAILURE";
+                result.reviewRequired = true;
+                break;
+
+            case "queued":
+
+                result.action = "VERIFY_PROCESSING";
+                break;
+
+            case "sent":
+
+                result.action = "NO_ACTION";
+                break;
+
+            case "skipped":
+
+                result.action = "NO_ACTION";
+                break;
+
+            default:
+
+                result.success = false;
+                result.action = "INVALID_STATUS";
+                result.reviewRequired = true;
+        }
+
+        return result;
+    },
+
+    inspectTestLogs: function() {
+
+        var result = {
+
+            success: false,
+            totalLogs: 0,
+            pending: 0,
+            failed: 0,
+            queued: 0,
+            sent: 0,
+            skipped: 0,
+            reviewRequired: 0,
+            invalid: 0,
+            retriesRequested: 0,
+            emailsSent: 0,
+            errors: [],
+            details: []
+        };
+
+        try {
+
+            var gr = new GlideRecordSecure(
+                this.TABLE
+            );
+
+            gr.addQuery("joiner", this.JOINER);
+
+            gr.addQuery(
+                "notification_date",
+                "2026-12-23"
+            );
+
+            var condition = gr.addQuery(
+                "notification_key",
+                "STARTSWITH",
+                "TEST|"
+            );
+
+            condition.addOrCondition(
+                "notification_key",
+                "STARTSWITH",
+                "EVENT_TEST|"
+            );
+
+            gr.query();
+
+            while (gr.next()) {
+
+                result.totalLogs++;
+
+                var status =
+                    gr.getValue("delivery_status");
+
+                var evaluation =
+                    this.evaluateStatus(status);
+
+                if (evaluation.success) {
+
+                    result[status]++;
+
+                } else {
+
+                    result.invalid++;
+                }
+
+                if (evaluation.reviewRequired) {
+
+                    result.reviewRequired++;
+                }
+
+                result.details.push({
+
+                    logId: gr.getUniqueValue(),
+
+                    status: status,
+
+                    action: evaluation.action,
+
+                    reviewRequired:
+                        evaluation.reviewRequired,
+
+                    retryAllowed:
+                        evaluation.retryAllowed
+                });
+            }
+
+            result.success = result.invalid === 0;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    type: "HRSDNotificationRecoveryService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 17:20:54</sys_created_on>
+        <sys_id>f18fcf12d1c113107f44034367960de0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDNotificationRecoveryService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_f18fcf12d1c113107f44034367960de0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:20:54</sys_updated_on>
+    </sys_script_include>
+</record_update>

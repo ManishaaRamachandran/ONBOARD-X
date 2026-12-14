@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+    c.answer = '';
+    c.ask = function(key) {
+        c.answer = c.data.answers[key];
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ox-card { background:#fff; border:1px solid #d6e0ee; border-radius:8px; padding:16px; margin-bottom:16px; }&#13;
+.ox-card h3 { color:#1F3864; margin-top:0; }&#13;
+.ox-q { margin:0 8px 8px 0; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>onboardx_help</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>OnboardX Help</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var helper = new x_snc_onboard_x.OnboardXPortalHelper();
+    var s = helper.getSummary(gs.getUserID());
+
+    var j = new GlideRecord('x_snc_onboard_x_joiner');
+    j.addQuery('employee', gs.getUserID());
+    j.setLimit(1);
+    j.query();
+    var joinDate = j.next() ? j.getDisplayValue('joining_date') : '';
+
+    var status = 'Your readiness is still being checked.';
+    if (s.readiness == 'ready') status = 'You are ready for day one.';
+    if (s.readiness == 'at_risk') status = 'Action is needed.' +
+        (s.blocking ? ' Waiting for: ' + s.blocking + '.' : '') +
+        (s.reason ? ' ' + s.reason : '') + ' HR is working on it.';
+    if (s.readiness == 'needs_revalidation') status = 'Some of your details are being re-checked by HR.';
+
+    data.questions = [
+        { key: 'joining', text: 'What is my joining date?' },
+        { key: 'docs', text: 'Which documents do I need?' },
+        { key: 'status', text: 'Why is my status Action needed?' },
+        { key: 'pf', text: 'How does PF work?' }
+    ];
+    data.answers = {
+        joining: joinDate ? 'Your joining date is ' + joinDate + '.' : 'Your joining date is not set yet. Please contact HR.',
+        docs: 'Upload your ID proof, education certificates, address proof and a passport photo on the My Documents page. Formats: PDF, JPG or PNG, up to 5 MB each.',
+        status: status,
+        pf: 'Your PF and ESI enrolment starts after your background verification is cleared. It is a statutory requirement and cannot be skipped. HR will contact you if more details are needed.'
+    };
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 06:06:03</sys_created_on>
+        <sys_id>fd6895d5490513107f4459e743ab40ad</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>OnboardX Help</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sp_widget_fd6895d5490513107f4459e743ab40ad</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 06:06:03</sys_updated_on>
+        <template><![CDATA[<div class="ox-wrap">
+  <div class="ox-card">
+    <h3>How can we help?</h3>
+    <p>Choose a question:</p>
+    <button class="btn btn-default ox-q" ng-repeat="q in c.data.questions" ng-click="c.ask(q.key)">{{q.text}}</button>
+  </div>
+
+  <div class="ox-card" ng-if="c.answer">
+    <h3>Answer</h3>
+    <p>{{c.answer}}</p>
+  </div>
+
+  <div class="ox-card">
+    <p><a href="?id=kb_home">Browse help articles</a></p>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

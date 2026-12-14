@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="required_document_types" label="Required Document Types" language="en" table="x_snc_onboard_x_joiner">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>required_document_types</element>
+            <help/>
+            <hint/>
+            <label>Required Document Types</label>
+            <language>en</language>
+            <name>x_snc_onboard_x_joiner</name>
+            <plural>Required Document Types</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-10 05:13:31</sys_created_on>
+            <sys_id>c9df9fb9898113107f4470295420d4bb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Required Document Types</sys_name>
+            <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+            <sys_update_name>sys_documentation_x_snc_onboard_x_joiner_required_document_types_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-10 05:13:31</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDRecoveryGuard</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDRecoveryGuard</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDRecoveryGuard = Class.create();
+
+HRSDRecoveryGuard.prototype = {
+
+    initialize: function() {
+    },
+
+    evaluate: function(data) {
+
+        var result = {
+
+            success: true,
+            executionAllowed: false,
+            executionPerformed: false,
+            mandatoryGateBypass: false,
+            simulationOnly: true,
+            state: "pending",
+            reason: ""
+        };
+
+        data = data || {};
+
+        var allowedOptions = [
+            "expedite",
+            "temporary_alternative",
+            "reschedule"
+        ];
+
+        // 1. Validate recovery option
+
+        if (allowedOptions.indexOf(data.option) === -1) {
+
+            result.state = "invalid";
+            result.reason = "Invalid recovery option";
+
+            return result;
+        }
+
+        // 2. Validate decision and task mapping
+
+        if (data.validTaskMapping !== true) {
+
+            result.state = "invalid";
+            result.reason = "Invalid task reference";
+
+            return result;
+        }
+
+        // 3. Prevent duplicate execution
+
+        if (data.alreadyExecuted === true) {
+
+            result.state = "duplicate";
+            result.reason = "Recovery already executed";
+
+            return result;
+        }
+
+        // 4. Prevent mandatory gate bypass
+
+        if (data.bypassRequested !== false) {
+
+            result.state = "blocked";
+            result.reason = "Mandatory gate bypass denied";
+
+            return result;
+        }
+
+        // 5. Verify task still requires recovery
+
+        if (data.taskCompleted !== false ||
+            data.gatePending !== true) {
+
+            result.state = "not_required";
+            result.reason = "Recovery requirement not confirmed";
+
+            return result;
+        }
+
+        // 6. Check rejected approval
+
+        if (data.approvalState === "rejected") {
+
+            result.state = "rejected";
+            result.reason = "Recovery approval rejected";
+
+            return result;
+        }
+
+        // 7. Check missing or pending approval
+
+        if (data.approvalState !== "approved") {
+
+            result.state = "pending";
+            result.reason = "Waiting for valid approval";
+
+            return result;
+        }
+
+        // 8. Validate approval evidence
+
+        if (data.approvalAuthorized !== true ||
+            data.approvalMatchesDecision !== true ||
+            data.approverActive !== true) {
+
+            result.state = "unauthorized";
+            result.reason = "Approval validation failed";
+
+            return result;
+        }
+
+        // 9. Validate execution history
+
+        if (data.alreadyExecuted !== false) {
+
+            result.state = "blocked";
+            result.reason = "Execution history unconfirmed";
+
+            return result;
+        }
+
+        // 10. Recovery passes simulated validation
+
+        result.state = "eligible";
+        result.executionAllowed = true;
+
+        result.reason =
+            "Recovery eligible in simulated validation";
+
+        return result;
+    },
+
+    type: "HRSDRecoveryGuard"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:19:10</sys_created_on>
+        <sys_id>7ac3d192e88113107f44a6d14960b7c0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDRecoveryGuard</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_7ac3d192e88113107f44a6d14960b7c0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:19:10</sys_updated_on>
+    </sys_script_include>
+</record_update>

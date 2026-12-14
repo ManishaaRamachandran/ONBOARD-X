@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDRecipientService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Safe database-based notification recipient validation</description>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDRecipientService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDRecipientService = Class.create();
+
+HRSDRecipientService.prototype = {
+
+    initialize: function() {
+
+        this.TEST_JOINER =
+            "1e34791ee80913107f44a6d14960b7fa";
+
+        this.TEST_USER =
+            "c1970f12d18113107f44034367960df3";
+    },
+
+    resolveTestRecipient: function(taskId) {
+
+        var result = {
+
+            success: false,
+            recipientValid: false,
+            recipientId: "",
+            recipient: null,
+            deliveryAllowed: false,
+            testOnly: true,
+            reason: ""
+        };
+
+        var joiner = new GlideRecordSecure(
+            "x_snc_onboard_x_joiner"
+        );
+
+        if (!joiner.get(this.TEST_JOINER) ||
+            joiner.getValue("employee_name") !==
+                "HRSD_GEN_TEST_002" ||
+            joiner.getValue("personal_email") !==
+                "hrsd.gen.test002@example.invalid" ||
+            joiner.getValue("employee")) {
+
+            result.reason = "Invalid test employee";
+            return result;
+        }
+
+        var task = new GlideRecordSecure(
+            "x_snc_onboard_x_onboarding_task"
+        );
+
+        if (!taskId || !task.get(taskId)) {
+
+            result.reason = "Task not found";
+            return result;
+        }
+
+        if (task.getValue("joiner") !==
+            this.TEST_JOINER) {
+
+            result.reason = "Unauthorized task";
+            return result;
+        }
+
+        var assigned = task.getValue("assigned_to");
+
+        if (!assigned) {
+
+            result.reason = "Task is unassigned";
+            return result;
+        }
+
+        if (assigned !== this.TEST_USER) {
+
+            result.reason = "Unauthorized recipient";
+            return result;
+        }
+
+        var user = new GlideRecordSecure("sys_user");
+
+        if (!user.get(assigned)) {
+
+            result.reason = "Recipient not found";
+            return result;
+        }
+
+        if (user.getValue("active") !== "1") {
+
+            result.reason = "Recipient inactive";
+            return result;
+        }
+
+        if (user.getValue("user_name") !==
+                "hrsd_notification_test001" ||
+
+            user.getValue("email") !==
+                "hrsd.notification.test@example.invalid" ||
+
+            user.getValue("locked_out") !== "1") {
+
+            result.reason = "Invalid test recipient";
+            return result;
+        }
+
+        result.recipient = {
+
+            id: user.getUniqueValue(),
+
+            active: true,
+
+            authorized: true,
+
+            email: user.getValue("email")
+        };
+
+        var service = new HRSDNotificationService();
+
+        result.recipientValid =
+            service.isValidRecipient(result.recipient);
+
+        result.success = result.recipientValid;
+
+        if (result.success) {
+
+            result.recipientId =
+                user.getUniqueValue();
+
+            result.reason =
+                "Synthetic recipient validated";
+
+        } else {
+
+            result.recipient = null;
+
+            result.reason =
+                "Recipient validation failed";
+        }
+
+        // Real delivery remains disabled.
+
+        return result;
+    },
+
+    type: "HRSDRecipientService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 16:46:57</sys_created_on>
+        <sys_id>2008cb52d18113107f44034367960d30</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDRecipientService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_2008cb52d18113107f44034367960d30</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 16:46:57</sys_updated_on>
+    </sys_script_include>
+</record_update>

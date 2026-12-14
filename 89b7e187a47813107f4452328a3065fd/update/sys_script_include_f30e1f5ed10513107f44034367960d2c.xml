@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDPolicyGenerationService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Database-driven onboarding task generation integration</description>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDPolicyGenerationService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDPolicyGenerationService = Class.create();
+
+HRSDPolicyGenerationService.prototype = {
+
+    initialize: function() {
+
+        this.policyService =
+            new HRSDJoinerPolicyService();
+
+        this.generationService =
+            new HRSDTaskGenerationService();
+    },
+
+    previewGeneration: function(joinerId) {
+
+        var result = {
+
+            success: false,
+
+            dryRun: true,
+
+            generationAllowed: false,
+
+            generationInvoked: false,
+
+            policy: null,
+
+            generationResult: null,
+
+            errors: []
+        };
+
+        try {
+
+            var policy =
+                this.policyService
+                    .getTestJoinerPolicy(joinerId);
+
+            result.policy = policy;
+
+            if (!policy.success ||
+                !policy.generationAllowed) {
+
+                result.errors =
+                    policy.errors || [
+                        "Invalid onboarding policy"
+                    ];
+
+                return result;
+            }
+
+            result.generationAllowed = true;
+
+            // Map actual database policy values.
+
+            var generationPolicy = {
+
+                workMode: policy.workMode,
+
+                pfEligible: policy.pfEligible,
+
+                esiEligible: policy.esiEligible,
+
+                facilitiesRequired:
+                    policy.facilitiesRequired
+            };
+
+            result.generationInvoked = true;
+
+            // Preview only. Do not insert tasks.
+
+            var generation =
+                this.generationService.generate(
+
+                    joinerId,
+
+                    generationPolicy,
+
+                    false
+                );
+
+            result.generationResult = generation;
+
+            result.success =
+                generation.success === true;
+
+            if (!result.success) {
+
+                result.errors =
+                    generation.errors || [
+                        "Task generation preview failed"
+                    ];
+            }
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    type: "HRSDPolicyGenerationService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 18:23:07</sys_created_on>
+        <sys_id>f30e1f5ed10513107f44034367960d2c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDPolicyGenerationService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_f30e1f5ed10513107f44034367960d2c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 18:23:07</sys_updated_on>
+    </sys_script_include>
+</record_update>

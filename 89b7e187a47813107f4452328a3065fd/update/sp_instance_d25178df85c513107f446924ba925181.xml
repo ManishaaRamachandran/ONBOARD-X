@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced_placeholder_dimensions>false</advanced_placeholder_dimensions>
+        <async_load>false</async_load>
+        <async_load_device_type>desktop,tablet,mobile</async_load_device_type>
+        <async_load_trigger>viewport</async_load_trigger>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph>empty</glyph>
+        <id>onboardx_welcome</id>
+        <order>1</order>
+        <placeholder_dimensions>{&#13;	"mobile": {&#13;		"height": "250px",&#13;		"width": "100%"&#13;	},&#13;	"desktop": {&#13;		"height": "250px",&#13;		"width": "100%"&#13;	},&#13;	"tablet": {&#13;		"height": "250px",&#13;		"width": "100%"&#13;	}&#13;}</placeholder_dimensions>
+        <placeholder_dimensions_script><![CDATA[function evaluateConfig(options) { return {	"mobile": {		"height": "250px",		"width": "100%"	},	"desktop": {		"height": "250px",		"width": "100%"	},	"tablet": {		"height": "250px",		"width": "100%"	}}; }]]></placeholder_dimensions_script>
+        <placeholder_template>&lt;!-- 
+	AngularJS template with configurable options.
+	Use the `options` object to control dynamic behavior.
+	Example: Display an element when max row count is 10:
+	&lt;div ng-if="options.maxRowCount === 10"&gt;&lt;/div&gt;
+	The `skeleton-container` class is used for loading placeholders.
+--&gt;
+	&lt;div class="skeleton-container"&gt;
+	&lt;!-- Header Skeleton --&gt;
+	&lt;div class="skeleton-box skeleton-header"&gt;&lt;/div&gt;
+	&lt;!-- Body Skeleton --&gt;
+	&lt;div class="skeleton-box skeleton-line"&gt;&lt;/div&gt;
+	&lt;div class="skeleton-box skeleton-line small"&gt;&lt;/div&gt;
+	&lt;div class="skeleton-box skeleton-line medium"&gt;&lt;/div&gt;
+&lt;/div&gt;</placeholder_template>
+        <preserve_placeholder_size>false</preserve_placeholder_size>
+        <roles/>
+        <short_description>Welcome to the ONBOARD-X Employee Onboarding Portal</short_description>
+        <size>md</size>
+        <sp_column display_value="1">f3f0389f85c513107f446924ba9251f9</sp_column>
+        <sp_widget display_value="HTML">8679ef89cb21120000f8d856634c9c4f</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 08:24:31</sys_created_on>
+        <sys_id>d25178df85c513107f446924ba925181</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Welcome to ONBOARD-X</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sp_instance_d25178df85c513107f446924ba925181</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 08:36:18</sys_updated_on>
+        <title>Welcome to ONBOARD-X</title>
+        <url/>
+        <widget_parameters><![CDATA[{
+	"html": {
+		"value": "<div style=\"background: #102a43; color: #ffffff; padding: 40px; border-radius: 12px;\">\r\n<p style=\"color: #7dd3cf; font-size: 14px; letter-spacing: 2px;\">INTELLIGENT EMPLOYEE ONBOARDING</p>\r\n<h1 style=\"font-size: 36px; color: #ffffff;\">Welcome to ONBOARD-X</h1>\r\n<p style=\"font-size: 18px;\">Your journey starts here. Experience a seamless, intelligent and connected onboarding process.</p>\r\n<hr style=\"border-color: #52758a;\">\r\n<h2 style=\"color: #7dd3cf;\">Your Onboarding AI Assistant</h2>\r\n<p>Get assistance with onboarding requirements, document verification, HR policies and day-one readiness.</p>\r\n<h3 style=\"color: #ffffff;\">How can we help you?</h3>\r\n<ul style=\"font-size: 16px; line-height: 2;\">\r\n<li>Document verification guidance</li>\r\n<li>Onboarding status and readiness</li>\r\n<li>PF and ESI information</li>\r\n<li>Leave and probation policies</li>\r\n<li>First-day preparation</li>\r\n</ul>\r\n<p style=\"background: #087f8c; padding: 15px; border-radius: 6px;\">Use the chat assistant when available to get personalized onboarding guidance.</p>\r\n</div>",
+		"displayValue": "<div style=\"background: #102a43; color: #ffffff; padding: 40px; border-radius: 12px;\">\n<p style=\"color: #7dd3cf; font-size: 14px; letter-spacing: 2px;\">INTELLIGENT EMPLOYEE ONBOARDING</p>\n<h1 style=\"font-size: 36px; color: #ffffff;\">Welcome to ONBOARD-X</h1>\n<p style=\"font-size: 18px;\">Your journey starts here. Experience a seamless, intelligent and connected onboarding process.</p>\n<hr style=\"border-color: #52758a;\">\n<h2 style=\"color: #7dd3cf;\">Your Onboarding AI Assistant</h2>\n<p>Get assistance with onboarding requirements, document verification, HR policies and day-one readiness.</p>\n<h3 style=\"color: #ffffff;\">How can we help you?</h3>\n<ul style=\"font-size: 16px; line-height: 2;\">\n<li>Document verification guidance</li>\n<li>Onboarding status and readiness</li>\n<li>PF and ESI information</li>\n<li>Leave and probation policies</li>\n<li>First-day preparation</li>\n</ul>\n<p style=\"background: #087f8c; padding: 15px; border-radius: 6px;\">Use the chat assistant when available to get personalized onboarding guidance.</p>\n</div>"
+	}
+}]]></widget_parameters>
+    </sp_instance>
+    <sys_translated_text action="delete_multiple" query="documentkey=d25178df85c513107f446924ba925181"/>
+</record_update>

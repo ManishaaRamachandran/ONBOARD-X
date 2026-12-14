@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_ai_search_results_action_config">
+    <sp_ai_search_results_action_config action="INSERT_OR_UPDATE">
+        <action_name display_value="ec_navigation">5b201a246b69111050bdc141ee44af04</action_name>
+        <active>true</active>
+        <additional_query_parameters/>
+        <ai_search_source display_value="ONBOARD-X HR Knowledge Search">4b8b0b5d494953107f4459e743ab4034</ai_search_source>
+        <order>10</order>
+        <payload_field_table>var__m_sys_declarative_action_payload_field_fe601a646b69111050bdc141ee44af5c</payload_field_table>
+        <payload_query_parameters>number=sysparm_article^EQ</payload_query_parameters>
+        <portal_page display_value="kb_article">dea5792147132100ba13a5554ee4902d</portal_page>
+        <portals>70cd9f3b734b13001fdae9c54cf6a72f</portals>
+        <short_description>ONBOARD-X Knowledge Navigation</short_description>
+        <sys_class_name>sp_ai_search_results_action_config</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 18:09:41</sys_created_on>
+        <sys_id>68fdff95490193107f4459e743ab401b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ONBOARD-X Knowledge Navigation</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sp_ai_search_results_action_config_68fdff95490193107f4459e743ab401b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 18:09:41</sys_updated_on>
+    </sp_ai_search_results_action_config>
+</record_update>

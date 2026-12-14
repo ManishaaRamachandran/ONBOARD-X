@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="ais_search_profile">
+    <ais_search_profile action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <creator_source/>
+        <description/>
+        <exclude_from_evaluation>true</exclude_from_evaluation>
+        <genius_result_assembly/>
+        <label>ONBOARD-X Employee AI Assistant</label>
+        <name>x_snc_onboard_x_now_assist_in_virtual_agent_2aca78f15494953107f4459e743ab400e</name>
+        <publish_id>3aa1589d-6894-468c-b7b1-5310ac36762c</publish_id>
+        <qna_model_id>bert-qa-model-1.1.6</qna_model_id>
+        <state>DRAFT</state>
+        <sys_class_name>ais_search_profile</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:10:53</sys_created_on>
+        <sys_id>11a70355494953107f4459e743ab4011</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>ONBOARD-X Employee AI Assistant</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>ais_search_profile_11a70355494953107f4459e743ab4011</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:35:38</sys_updated_on>
+    </ais_search_profile>
+</record_update>

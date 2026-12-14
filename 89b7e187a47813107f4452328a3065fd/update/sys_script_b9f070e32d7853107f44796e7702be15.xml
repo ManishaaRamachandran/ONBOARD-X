@@ -3,10 +3,10 @@
         <abort_action>false</abort_action>
         <access>package_private</access>
         <action_delete>false</action_delete>
-        <action_insert>false</action_insert>
+        <action_insert>true</action_insert>
         <action_query>false</action_query>
         <action_update>true</action_update>
-        <active>false</active>
+        <active>true</active>
         <add_message>false</add_message>
         <advanced>true</advanced>
         <change_fields>false</change_fields>
@@ -19,7 +19,7 @@
         <is_rest>false</is_rest>
         <message/>
         <name>ONBOARD-X Recalculate Readiness</name>
-        <order>200</order>
+        <order>100</order>
         <priority>100</priority>
         <rest_method/>
         <rest_method_text/>
@@ -27,129 +27,51 @@
         <rest_service_text/>
         <rest_variables/>
         <role_conditions/>
-        <script><![CDATA[
-(function executeRule(current, previous) {
+        <script><![CDATA[(function executeRule(current, previous) {
+
+    if (current.getValue("readiness_state") !== "ready") {
+        return;
+    }
+
+    if (current.operation() !== "insert" &&
+        !current.readiness_state.changes()) {
+        return;
+    }
 
     try {
 
-        var joinerId = current.getUniqueValue();
+        var result = new ReadinessIntegrationService()
+            .evaluateJoiner(current.getUniqueValue());
 
-        if (!joinerId) {
-            return;
-        }
+        if (current.operation() === "insert" ||
+            current.getValue("hr_approval_state") !== "approved" ||
+            !result ||
+            result.success !== true ||
+            result.preliminaryApprovalCandidate !== true ||
+            result.readinessScore !== 100) {
 
-        // Trusted policy mapping is pending.
-        // Do not assume employee eligibility.
-
-        var policy = {
-
-            workMode: null,
-
-            statutoryRequired: null,
-
-            offerAccepted: null,
-
-            requiredDocumentTypes: [],
-
-            slaBreached: null
-        };
-
-        // Evaluate the employee.
-
-        var service =
-            new ReadinessIntegrationService();
-
-        var result =
-            service.evaluateJoiner(
-                joinerId,
-                policy
+            gs.addErrorMessage(
+                "Ready requires valid HR approval and completed mandatory gates."
             );
 
-        // Stop if required data is unavailable.
-
-        if (!result.success ||
-            result.integrationComplete !== true) {
-
-            gs.warn(
-                "[ONBOARD-X] Readiness evaluation incomplete"
-            );
-
-            return;
+            current.setAbortAction(true);
         }
-
-        var score = result.readinessScore;
-
-        // Validate calculated score.
-
-        if (typeof score !== "number" ||
-            !isFinite(score) ||
-            score < 0 ||
-            score > 100 ||
-            Math.floor(score) !== score) {
-
-            gs.warn(
-                "[ONBOARD-X] Invalid readiness score"
-            );
-
-            return;
-        }
-
-        // Prevent premature Ready status.
-
-        if (result.state === "ready" &&
-            result.dayOneReady !== true) {
-
-            return;
-        }
-
-        // Approved readiness state values.
-
-        var allowedStates = [
-
-            "not_evaluated",
-            "on_track",
-            "at_risk",
-            "blocked",
-            "delayed",
-            "needs_revalidation",
-            "awaiting_hr_approval",
-            "ready"
-        ];
-
-        if (allowedStates.indexOf(
-            result.state) === -1) {
-
-            return;
-        }
-
-        // Store the calculated results.
-
-        current.setValue(
-            "readiness_score",
-            score
-        );
-
-        current.setValue(
-            "readiness_state",
-            result.state
-        );
 
     } catch (e) {
 
-        gs.error(
-            "[ONBOARD-X] Readiness recalculation failed"
-        );
+        gs.error("[ONBOARD-X] Ready validation failed: " + e);
+
+        current.setAbortAction(true);
     }
 
-})(current, previous);
-]]></script>
+})(current, previous);]]></script>
         <sys_class_name>sys_script</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-02 16:46:16</sys_created_on>
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>b9f070e32d7853107f44796e7702be15</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_name>ONBOARD-X Recalculate Readiness</sys_name>
         <sys_overrides/>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
@@ -157,7 +79,7 @@
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_script_b9f070e32d7853107f44796e7702be15</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-02 17:55:48</sys_updated_on>
+        <sys_updated_on>2026-12-13 16:16:19</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>

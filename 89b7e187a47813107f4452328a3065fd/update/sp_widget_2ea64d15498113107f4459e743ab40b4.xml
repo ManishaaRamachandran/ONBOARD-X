@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ox-row { background:#fff; border:1px solid #d6e0ee; border-radius:8px; padding:12px 16px; margin-top:12px; }&#13;
+.ox-title { font-weight:600; color:#1F3864; }&#13;
+.ox-meta { color:#666; font-size:13px; margin-bottom:6px; }&#13;
+.ox-chip { display:inline-block; padding:2px 10px; border-radius:12px; color:#fff; font-size:12px; margin-right:6px; background:#7f7f7f; }&#13;
+.ox-st-not_started { background:#7f7f7f; }&#13;
+.ox-st-in_progress { background:#2E75B6; }&#13;
+.ox-st-blocked { background:#C0392B; }&#13;
+.ox-st-submitted { background:#E67E22; }&#13;
+.ox-st-completed { background:#2E8B57; }&#13;
+.ox-overdue { background:#C0392B; }&#13;
+.ox-wait { color:#C0392B; margin-top:6px; font-size:13px; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>onboardx_tasks</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>OnboardX Tasks</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    data.pending = [];
+    data.completed = [];
+
+    // 1. Find which tasks are waiting on another task
+    var waiting = {};
+    var d = new GlideRecord('x_snc_onboard_x_task_dependency');
+    d.addQuery('downstream_task.onboarding.employee', gs.getUserID());
+    d.addQuery('active', true);
+    d.addQuery('upstream_task.status', '!=', 'completed');
+    d.query();
+    while (d.next()) {
+        waiting[d.getValue('downstream_task')] =
+            d.upstream_task.portal_label.toString() || d.upstream_task.task.toString();
+    }
+
+    // 2. Get this joiner's tasks
+    var today = new GlideDate().getValue();
+    var t = new GlideRecord('x_snc_onboard_x_onboarding_task');
+    t.addQuery('onboarding.employee', gs.getUserID());
+    t.addQuery('status', '!=', 'cancelled');
+    t.orderBy('due_date');
+    t.query();
+    while (t.next()) {
+        var due = t.getValue('due_date') ? t.getValue('due_date').substring(0, 10) : '';
+        var row = {
+            sys_id: t.getUniqueValue(),
+            label: t.getValue('portal_label') || t.getValue('task'),
+            owner: t.getDisplayValue('owner_team'),
+            due: due,
+            status: t.getValue('status'),
+            statusLabel: t.getDisplayValue('status'),
+            overdue: (due && due < today && t.getValue('status') != 'completed'),
+            waitingOn: waiting[t.getUniqueValue()] || ''
+        };
+        if (row.status == 'completed') data.completed.push(row);
+        else data.pending.push(row);
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 04:48:46</sys_created_on>
+        <sys_id>2ea64d15498113107f4459e743ab40b4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>OnboardX Tasks</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sp_widget_2ea64d15498113107f4459e743ab40b4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 04:48:46</sys_updated_on>
+        <template><![CDATA[<div class="ox-wrap" ng-init="tab='pending'">
+  <ul class="nav nav-tabs">
+    <li ng-class="{active: tab=='pending'}"><a href="" ng-click="tab='pending'">Pending ({{c.data.pending.length}})</a></li>
+    <li ng-class="{active: tab=='completed'}"><a href="" ng-click="tab='completed'">Completed ({{c.data.completed.length}})</a></li>
+  </ul>
+
+  <div ng-show="tab=='pending'">
+    <p ng-if="!c.data.pending.length" class="text-muted">Nothing pending.</p>
+    <div class="ox-row" ng-repeat="t in c.data.pending">
+      <div class="ox-title">{{t.label}}</div>
+      <div class="ox-meta">Owner: {{t.owner}} &nbsp;|&nbsp; Due: {{t.due || 'not set'}}</div>
+      <span class="ox-chip ox-st-{{t.status}}">{{t.statusLabel}}</span>
+      <span class="ox-chip ox-overdue" ng-if="t.overdue">Overdue</span>
+      <div class="ox-wait" ng-if="t.waitingOn">Waiting on: {{t.waitingOn}}</div>
+    </div>
+  </div>
+
+  <div ng-show="tab=='completed'">
+    <p ng-if="!c.data.completed.length" class="text-muted">Nothing completed yet.</p>
+    <div class="ox-row" ng-repeat="t in c.data.completed">
+      <div class="ox-title">{{t.label}}</div>
+      <div class="ox-meta">Owner: {{t.owner}}</div>
+      <span class="ox-chip ox-st-completed">Completed</span>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -89,8 +89,14 @@ AssetDataService.prototype = {
 
             result.totalAssets++;
 
-            var type = gr.getValue("asset_type");
-            var status = gr.getValue("status");
+var type = String(
+    gr.getValue("asset_type") || ""
+).trim().toLowerCase();
+
+var status = String(
+    gr.getValue("status") || ""
+).trim().toLowerCase();
+
             var tag = gr.getValue("asset_tag");
             var assignedDate = gr.getValue("assigned_date");
 
@@ -178,13 +184,13 @@ AssetDataService.prototype = {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-02 17:26:41</sys_created_on>
         <sys_id>7cca3c232db853107f44796e7702be24</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>AssetDataService</sys_name>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_script_include_7cca3c232db853107f44796e7702be24</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-02 17:26:41</sys_updated_on>
+        <sys_updated_on>2026-12-10 04:44:14</sys_updated_on>
     </sys_script_include>
 </record_update>

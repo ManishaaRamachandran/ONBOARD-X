@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_now_assist_deployment">
+    <sys_now_assist_deployment action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <assistant_type>nava</assistant_type>
+        <description>A native ServiceNow AI-powered employee onboarding assistant for ONBOARD-X. It helps new joiners understand onboarding requirements, verification documents, onboarding readiness, PF, ESI, leave, probation, bench and allocation, and relocation policies. It provides guidance grounded in approved HR knowledge articles and directs unresolved queries to authorized HR support. Employee-specific information must be accessed only through authorized, identity-validated mechanisms. The assistant must not modify verification records, bypass mandatory readiness gates, or perform final HR approvals.</description>
+        <name>ONBOARD-X Employee AI Assistant</name>
+        <relationship_type/>
+        <sys_class_name>sys_now_assist_deployment</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:10:51</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>aca78f15494953107f4459e743ab400e</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>ONBOARD-X Employee AI Assistant</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_now_assist_deployment_aca78f15494953107f4459e743ab400e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 07:58:58</sys_updated_on>
+    </sys_now_assist_deployment>
+</record_update>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDNotificationScheduler</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDNotificationScheduler</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDNotificationScheduler = Class.create();
+
+HRSDNotificationScheduler.prototype = {
+
+    initialize: function() {
+
+        this.TEST_JOINER =
+            "1e34791ee80913107f44a6d14960b7fa";
+
+        this.notification =
+            new HRSDNotificationService();
+
+        this.logService =
+            new HRSDNotificationLogService();
+    },
+
+    runTest: function(today) {
+
+        var result = {
+
+            success: false,
+
+            evaluationDate: today,
+
+            totalTasks: 0,
+
+            reminders: 0,
+
+            escalations: 0,
+
+            logsCreated: 0,
+
+            duplicatesPrevented: 0,
+
+            recipientExceptions: 0,
+
+            eventsQueued: 0,
+
+            notificationsSent: 0,
+
+            dryRun: true,
+
+            errors: []
+        };
+
+        try {
+
+            var preview =
+                this.notification.previewJoiner(
+                    this.TEST_JOINER,
+                    today
+                );
+
+            if (!preview.success) {
+
+                result.errors = preview.errors;
+                return result;
+            }
+
+            result.totalTasks = preview.totalTasks;
+
+            result.reminders = preview.reminders;
+
+            result.escalations = preview.escalations;
+
+            result.recipientExceptions =
+                preview.recipientExceptions;
+
+            for (var i = 0;
+                 i < preview.taskResults.length;
+                 i++) {
+
+                var item = preview.taskResults[i];
+
+                if (!item.success) {
+
+                    result.errors.push(
+                        item.taskName + ": " + item.reason
+                    );
+
+                    continue;
+                }
+
+                if (!item.reminderRequired &&
+                    !item.escalationRequired) {
+
+                    continue;
+                }
+				// Prevent processing without a validated recipient.
+
+if (item.recipientValid !== true) {
+
+    result.errors.push(
+        item.taskName +
+        ": Authorized recipient unavailable"
+    );
+
+    continue;
+}
+
+                if (!item.notificationKey) {
+
+                    result.errors.push(
+                        "Missing notification key"
+                    );
+
+                    continue;
+                }
+
+                var taskId =
+                    item.notificationKey.split("|")[0];
+
+                var reservation =
+                    this.logService.reserveTestNotification(
+
+                        taskId,
+
+                        item.eventName,
+
+                        today
+                    );
+
+                if (!reservation.success) {
+
+                    result.errors.push(
+                        item.taskName + ": " +
+                        reservation.reason
+                    );
+
+                    continue;
+                }
+
+                if (reservation.created) {
+
+                    result.logsCreated++;
+                }
+
+                if (reservation.duplicate) {
+
+                    result.duplicatesPrevented++;
+                }
+            }
+
+            result.success = result.errors.length === 0;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    type: "HRSDNotificationScheduler"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 16:35:41</sys_created_on>
+        <sys_id>e175c31ed14113107f44034367960d5c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>HRSDNotificationScheduler</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_e175c31ed14113107f44034367960d5c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 16:51:20</sys_updated_on>
+    </sys_script_include>
+</record_update>

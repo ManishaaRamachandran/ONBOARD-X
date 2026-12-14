@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDExceptionService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDExceptionService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDExceptionService = Class.create();
+
+HRSDExceptionService.prototype = {
+
+    initialize: function() {
+
+        this.JOINER = "x_snc_onboard_x_joiner";
+
+        this.TASK = "x_snc_onboard_x_onboarding_task";
+
+        this.TEST_ID =
+            "f420b871d88113107f443c123ae5b065";
+    },
+
+    // Validate calendar date
+
+    parseDate: function(value) {
+
+        value = String(value || "");
+
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+            return null;
+        }
+
+        var parts = value.split("-");
+
+        var year = Number(parts[0]);
+        var month = Number(parts[1]);
+        var day = Number(parts[2]);
+
+        var date = new Date(
+            Date.UTC(year, month - 1, day)
+        );
+
+        if (!isFinite(date.getTime()) ||
+            date.getUTCFullYear() !== year ||
+            date.getUTCMonth() !== month - 1 ||
+            date.getUTCDate() !== day) {
+
+            return null;
+        }
+
+        return date;
+    },
+
+    // Calculate joining date difference
+
+    getDateDifference: function(oldDate, newDate) {
+
+        var oldValue = this.parseDate(oldDate);
+
+        var newValue = this.parseDate(newDate);
+
+        if (!oldValue || !newValue) {
+            return null;
+        }
+
+        return Math.round(
+
+            (newValue.getTime() -
+             oldValue.getTime()) / 86400000
+        );
+    },
+
+    // Shift a deadline by calendar days
+
+    shiftDate: function(value, days) {
+
+        var date = this.parseDate(value);
+
+        if (!date ||
+            typeof days !== "number" ||
+            !isFinite(days) ||
+            Math.floor(days) !== days) {
+
+            return null;
+        }
+
+        date.setUTCDate(
+            date.getUTCDate() + days
+        );
+
+        if (!isFinite(date.getTime()) ||
+            date.getUTCFullYear() < 1000 ||
+            date.getUTCFullYear() > 9999) {
+
+            return null;
+        }
+
+        var year = date.getUTCFullYear();
+
+        var month = String(
+            date.getUTCMonth() + 1
+        );
+
+        var day = String(
+            date.getUTCDate()
+        );
+
+        if (month.length === 1) {
+            month = "0" + month;
+        }
+
+        if (day.length === 1) {
+            day = "0" + day;
+        }
+
+        return year + "-" + month + "-" + day;
+    },
+
+    // Evaluate individual deadline change
+
+    evaluateTask: function(task, oldDate, newDate) {
+
+        task = task || {};
+
+        var result = {
+
+            success: false,
+            taskName: task.name || "",
+            originalDueDate: task.dueDate || "",
+            revisedDueDate: task.dueDate || "",
+            changed: false,
+            state: "unchanged",
+            reason: ""
+        };
+
+        var difference = this.getDateDifference(
+            oldDate, newDate
+        );
+
+        if (difference === null) {
+
+            result.state = "invalid_date";
+            result.reason = "Invalid joining date";
+
+            return result;
+        }
+
+        var status = String(
+            task.status || ""
+        ).trim().toLowerCase();
+
+        // Preserve completed tasks
+
+        if (status === "complete" ||
+            status === "completed") {
+
+            result.success = true;
+
+            result.state = "preserved";
+
+            result.reason =
+                "Completed task deadline preserved";
+
+            return result;
+        }
+
+        // Preserve cancelled tasks
+
+        if (status === "cancelled") {
+
+            result.success = true;
+
+            result.state = "preserved";
+
+            result.reason =
+                "Cancelled task deadline preserved";
+
+            return result;
+        }
+
+        // Validate incomplete task status
+
+        if (status !== "not_started" &&
+            status !== "in_progress" &&
+            status !== "blocked") {
+
+            result.state = "invalid_status";
+
+            result.reason = "Unsupported task status";
+
+            return result;
+        }
+
+        if (!this.parseDate(task.dueDate)) {
+
+            result.state = "missing_deadline";
+
+            result.reason =
+                "Task deadline missing or invalid";
+
+            return result;
+        }
+
+        if (difference === 0) {
+
+            result.success = true;
+
+            result.reason =
+                "Joining date unchanged";
+
+            return result;
+        }
+
+        var revised = this.shiftDate(
+            task.dueDate, difference
+        );
+
+        if (!revised) {
+
+            result.state = "invalid_date";
+
+            result.reason =
+                "Unable to calculate revised deadline";
+
+            return result;
+        }
+
+        result.success = true;
+
+        result.revisedDueDate = revised;
+
+        result.changed = true;
+
+        result.state = "rescheduled";
+
+        result.reason =
+            "Deadline shifted by " +
+            difference + " calendar days";
+
+        return result;
+    },
+
+    // Build read-only rescheduling plan
+
+    buildReschedulePlan: function(joinerId, newDate) {
+
+        var result = {
+
+            success: false,
+            dryRun: true,
+            databaseUpdated: false,
+
+            originalJoiningDate: "",
+            newJoiningDate: newDate,
+
+            daysChanged: 0,
+            totalTasks: 0,
+            tasksToUpdate: 0,
+            preservedTasks: 0,
+            unchangedTasks: 0,
+            exceptions: 0,
+
+            taskResults: [],
+            errors: []
+        };
+
+        try {
+
+            // Restrict to synthetic test employee
+
+            if (joinerId !== this.TEST_ID) {
+
+                result.errors.push(
+                    "Restricted to synthetic test employee"
+                );
+
+                return result;
+            }
+
+            var joiner =
+                new GlideRecordSecure(this.JOINER);
+
+            if (!joiner.get(joinerId) ||
+
+                joiner.getValue("employee_name") !==
+                    "HRSD_WF_TEST_001" ||
+
+                joiner.getValue("personal_email") !==
+                    "hrsd.wf.test001@example.invalid") {
+
+                result.errors.push(
+                    "Invalid synthetic employee"
+                );
+
+                return result;
+            }
+
+            var oldDate =
+                joiner.getValue("joining_date");
+
+            var difference =
+                this.getDateDifference(oldDate, newDate);
+
+            if (difference === null) {
+
+                result.errors.push(
+                    "Invalid joining date"
+                );
+
+                return result;
+            }
+
+            result.originalJoiningDate = oldDate;
+
+            result.daysChanged = difference;
+
+            var task =
+                new GlideRecordSecure(this.TASK);
+
+            task.addQuery("joiner", joinerId);
+
+            task.query();
+
+            while (task.next()) {
+
+                result.totalTasks++;
+
+                var detail = this.evaluateTask({
+
+                    name: task.getValue("task"),
+
+                    status: task.getValue("status"),
+
+                    dueDate: task.getValue("due_date")
+
+                }, oldDate, newDate);
+
+                detail.taskId = task.getUniqueValue();
+
+                if (!detail.success) {
+
+                    result.exceptions++;
+
+                    result.errors.push(
+                        detail.taskName +
+                        ": " + detail.reason
+                    );
+
+                } else if (detail.changed) {
+
+                    result.tasksToUpdate++;
+
+                } else if (detail.state === "preserved") {
+
+                    result.preservedTasks++;
+
+                } else {
+
+                    result.unchangedTasks++;
+                }
+
+                result.taskResults.push(detail);
+            }
+
+            if (result.totalTasks === 0) {
+
+                result.errors.push(
+                    "No accessible onboarding tasks found"
+                );
+            }
+
+            result.success =
+                result.errors.length === 0;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    type: "HRSDExceptionService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 09:04:29</sys_created_on>
+        <sys_id>ee3e5dd2e8c113107f44a6d14960b72d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDExceptionService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_ee3e5dd2e8c113107f44a6d14960b72d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 09:04:29</sys_updated_on>
+    </sys_script_include>
+</record_update>

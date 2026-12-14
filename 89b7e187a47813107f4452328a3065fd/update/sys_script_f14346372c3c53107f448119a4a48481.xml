@@ -15,9 +15,7 @@
         <condition/>
         <description/>
         <execute_function>false</execute_function>
-        <filter_condition table="x_snc_onboard_x_joiner">joining_dateVALCHANGES^EQ<item endquery="false" field="joining_date" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
-            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
-        </filter_condition>
+        <filter_condition/>
         <is_rest>false</is_rest>
         <message/>
         <name>Recalculate Readiness on Joiner Change</name>
@@ -31,38 +29,48 @@
         <role_conditions/>
         <script><![CDATA[(function executeRule(current, previous) {
 
-    var TEST_JOINER =
-        "dfa701272d3c53107f44796e7702bea2";
+    // Recalculate only when onboarding policy changes.
+    // Prevent recursion from readiness score/state updates.
 
-    var joinerId =
-        current.getUniqueValue();
+    if (current.operation() === "update") {
 
-    if (joinerId !== TEST_JOINER) {
-        return;
+        var fields = [
+            "joining_date",
+            "work_mode",
+            "offer_acceptance",
+            "pf_required",
+            "esi_required",
+            "required_document_types",
+            "sla_breached"
+        ];
+
+        var relevantChange = false;
+
+        for (var i = 0; i < fields.length; i++) {
+
+            if (current.isValidField(fields[i]) &&
+                current.getElement(fields[i]).changes()) {
+
+                relevantChange = true;
+                break;
+            }
+        }
+
+        if (!relevantChange) {
+            return;
+        }
     }
 
-    if (current.operation() !== "update") {
-        return;
-    }
-
-    // Recalculate only when joining date changes.
-    // Readiness score and state updates must not
-    // trigger another evaluation.
-
-    if (!current.joining_date.changes()) {
-        return;
-    }
+    var joinerId = current.getUniqueValue();
 
     try {
 
-        var service =
-            new ReadinessAutomationService();
+        var service = new ReadinessAutomationService();
 
-        var result =
-            service.recalculateReadiness(
-                TEST_JOINER,
-                "joiner_change"
-            );
+        var result = service.recalculateReadiness(
+            joinerId,
+            "joiner_change"
+        );
 
         if (result.success !== true) {
 
@@ -75,8 +83,7 @@
     } catch (e) {
 
         gs.error(
-            "[ONBOARD-X JOINER RULE] " +
-            e.message
+            "[ONBOARD-X JOINER RULE] " + e.message
         );
     }
 
@@ -87,7 +94,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>f14346372c3c53107f448119a4a48481</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>Recalculate Readiness on Joiner Change</sys_name>
         <sys_overrides/>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
@@ -95,7 +102,7 @@
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_script_f14346372c3c53107f448119a4a48481</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 18:09:20</sys_updated_on>
+        <sys_updated_on>2026-12-13 15:16:25</sys_updated_on>
         <template/>
         <when>after</when>
     </sys_script>

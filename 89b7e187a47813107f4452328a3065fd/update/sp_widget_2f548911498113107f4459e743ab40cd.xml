@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ox-card { background:#fff; border:1px solid #d6e0ee; border-radius:8px; padding:16px; margin-bottom:16px; }&#13;
+.ox-card h3 { color:#1F3864; margin-top:0; }&#13;
+.progress-bar { background:#2E75B6; }&#13;
+.ox-badge { display:inline-block; padding:6px 14px; border-radius:16px; color:#fff; font-weight:600; }&#13;
+.ox-ready { background:#2E8B57; }&#13;
+.ox-at_risk { background:#C0392B; }&#13;
+.ox-needs_revalidation { background:#E67E22; }&#13;
+.ox-not_evaluated { background:#7f7f7f; }&#13;
+.ox-card .btn { margin-right:8px; margin-bottom:6px; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>onboardx_home</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>OnboardX Home</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var helper = new x_snc_onboard_x.OnboardXPortalHelper();
+    data.s = helper.getSummary(gs.getUserID());
+
+    var labels = {
+        ready: 'Ready for Day 1',
+        at_risk: 'Action needed',
+        needs_revalidation: 'Under review',
+        not_evaluated: 'Being checked'
+    };
+    data.label = labels[data.s.readiness] || 'Being checked';
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 04:39:34</sys_created_on>
+        <sys_id>2f548911498113107f4459e743ab40cd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>OnboardX Home</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sp_widget_2f548911498113107f4459e743ab40cd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 04:39:34</sys_updated_on>
+        <template><![CDATA[<div class="ox-wrap">
+  <div ng-if="!c.data.s.found" class="alert alert-info">
+    We could not find your onboarding record yet. Please contact HR.
+  </div>
+
+  <div ng-if="c.data.s.found">
+    <div class="ox-card">
+      <h3>Your onboarding progress</h3>
+      <div class="progress">
+        <div class="progress-bar" role="progressbar"
+             ng-style="{width: c.data.s.percent + '%'}">
+          {{c.data.s.percent}}%
+        </div>
+      </div>
+      <p>{{c.data.s.done}} of {{c.data.s.total}} required tasks done</p>
+    </div>
+
+    <div class="ox-card">
+      <h3>Day-one readiness</h3>
+      <span class="ox-badge ox-{{c.data.s.readiness}}">{{c.data.label}}</span>
+      <p ng-if="c.data.s.readiness != 'ready' && c.data.s.blocking">
+        Waiting for: <strong>{{c.data.s.blocking}}</strong>
+      </p>
+      <p ng-if="c.data.s.readiness != 'ready' && c.data.s.reason">
+        {{c.data.s.reason}}
+      </p>
+    </div>
+
+    <div class="ox-card">
+      <h3>Next step</h3>
+      <p ng-if="c.data.s.nextTask">{{c.data.s.nextTask}} (due {{c.data.s.nextDue}})</p>
+      <p ng-if="!c.data.s.nextTask">No pending tasks.</p>
+      <p ng-if="c.data.s.daysToJoin !== ''">{{c.data.s.daysToJoin}} days to your joining date</p>
+    </div>
+
+    <div class="ox-card">
+      <a class="btn btn-primary" href="?id=ox_tasks">My Tasks</a>
+      <a class="btn btn-primary" href="?id=ox_documents">My Documents</a>
+      <a class="btn btn-primary" href="?id=ox_joining">Joining Details</a>
+      <a class="btn btn-primary" href="?id=ox_help">Get Help</a>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

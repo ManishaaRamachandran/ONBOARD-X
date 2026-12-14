@@ -6,7 +6,7 @@
         <action_insert>true</action_insert>
         <action_query>false</action_query>
         <action_update>true</action_update>
-        <active>false</active>
+        <active>true</active>
         <add_message>false</add_message>
         <advanced>true</advanced>
         <change_fields>false</change_fields>
@@ -27,10 +27,16 @@
         <rest_service_text/>
         <rest_variables/>
         <role_conditions/>
-        <script><![CDATA[
-(function executeRule(current, previous) {
+        <script><![CDATA[(function executeRule(current, previous) {
+
+	gs.info("[ONBOARD-X] TASK_TRIGGER_STARTED");
+
+    var TEST_JOINER =
+        "619cd06b2db453107f44796e7702be27";
 
     try {
+
+        // Identify affected Joiners.
 
         var joinerIds = [];
 
@@ -40,7 +46,7 @@
             joinerIds.push(joinerId);
         }
 
-        // Handle reassignment to another Joiner.
+        // Handle task reassignment.
 
         if (current.operation() === "update" &&
             previous) {
@@ -55,7 +61,7 @@
             }
         }
 
-        // Check whether relevant fields changed.
+        // Ignore unrelated field changes.
 
         if (current.operation() === "update") {
 
@@ -69,59 +75,167 @@
             }
         }
 
-        // Initiate readiness evaluation.
-
-        var service =
-            new ReadinessIntegrationService();
-
         for (var i = 0; i < joinerIds.length; i++) {
 
-            // Trusted policy mapping pending.
+            // Restrict execution to test employee.
 
-            var policy = {
-                workMode: null,
-                statutoryRequired: null,
-                offerAccepted: null,
-                requiredDocumentTypes: [],
-                slaBreached: null
-            };
+            if (joinerIds[i] !== TEST_JOINER) {
+                continue;
+            }
 
-            var result = service.evaluateJoiner(
-                joinerIds[i],
-                policy
+            // Retrieve Joiner securely.
+
+            var joinerGR = new GlideRecordSecure(
+                "x_snc_onboard_x_joiner"
             );
 
-            if (!result.success ||
-                result.integrationComplete !== true) {
+            if (!joinerGR.get(joinerIds[i])) {
 
                 gs.warn(
-                    "[ONBOARD-X] Task change evaluation incomplete"
+                    "[ONBOARD-X] Joiner not accessible"
                 );
 
                 continue;
             }
 
-            // Database updates will be connected
-            // after final integration validation.
+            // Respect existing access controls.
 
+            if (!joinerGR.canWrite() ||
+                !joinerGR.getElement(
+                    "readiness_score"
+                ).canWrite() ||
+                !joinerGR.getElement(
+                    "readiness_state"
+                ).canWrite()) {
+
+                gs.warn(
+                    "[ONBOARD-X] Joiner update denied"
+                );
+
+                continue;
+            }
+
+            // Evaluate current onboarding information.
+
+            var service =
+                new ReadinessIntegrationService();
+
+            var result =
+                service.evaluateJoiner(joinerIds[i]);
+
+            var score = "";
+            var state = "not_evaluated";
+
+            var allowedStates = [
+                "not_evaluated",
+                "on_track",
+                "at_risk",
+                "blocked",
+                "delayed",
+                "needs_revalidation",
+                "awaiting_hr_approval"
+            ];
+
+            // Validate evaluation results.
+
+            if (result && result.success === true) {
+
+                var calculatedScore =
+                    result.readinessScore;
+
+                var calculatedState =
+                    String(result.state || "");
+
+                if (
+                    typeof calculatedScore === "number" &&
+                    isFinite(calculatedScore) &&
+                    calculatedScore >= 0 &&
+                    calculatedScore <= 100 &&
+                    Math.floor(calculatedScore) ===
+                        calculatedScore &&
+                    allowedStates.indexOf(
+                        calculatedState
+                    ) !== -1
+                ) {
+
+                    score = calculatedScore;
+                    state = calculatedState;
+                }
+            }
+
+            // Avoid unnecessary database updates.
+
+            var oldScore = String(
+                joinerGR.getValue(
+                    "readiness_score"
+                ) || ""
+            );
+
+            var oldState = String(
+                joinerGR.getValue(
+                    "readiness_state"
+                ) || ""
+            );
+
+            if (oldScore === String(score) &&
+                oldState === state) {
+
+                gs.info(
+                    "[ONBOARD-X] Task change evaluated" +
+                    " | Readiness unchanged" +
+                    " | Score: " + score +
+                    " | State: " + state
+                );
+
+                continue;
+            }
+
+            // Save calculated readiness.
+
+            joinerGR.setValue(
+                "readiness_score",
+                score
+            );
+
+            joinerGR.setValue(
+                "readiness_state",
+                state
+            );
+
+            var updatedId = joinerGR.update();
+
+            if (!updatedId) {
+
+                gs.warn(
+                    "[ONBOARD-X] Joiner update failed"
+                );
+
+                continue;
+            }
+
+            gs.info(
+                "[ONBOARD-X] Task change recalculated" +
+                " | Score: " + score +
+                " | State: " + state
+            );
         }
 
     } catch (e) {
 
         gs.error(
-            "[ONBOARD-X] Task change trigger failed"
+            "[ONBOARD-X] Task change trigger failed: " +
+            String(e.message || e)
         );
     }
 
-})(current, previous);
-]]></script>
+})(current, previous);]]></script>
         <sys_class_name>sys_script</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 05:58:37</sys_created_on>
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>dfa667a32cb413107f448119a4a48478</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>ONBOARD-X Task Change Trigger</sys_name>
         <sys_overrides/>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
@@ -129,7 +243,7 @@
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_script_dfa667a32cb413107f448119a4a48478</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 05:58:37</sys_updated_on>
+        <sys_updated_on>2026-12-12 17:46:17</sys_updated_on>
         <template/>
         <when>after</when>
     </sys_script>

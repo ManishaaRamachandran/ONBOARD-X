@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDJoinerHubService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDJoinerHubService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDJoinerHubService = Class.create();
+
+HRSDJoinerHubService.prototype = {
+
+    initialize: function() {
+
+        this.JOINER =
+            "x_snc_onboard_x_joiner";
+
+        this.TASK =
+            "x_snc_onboard_x_onboarding_task";
+    },
+
+    getMyDashboard: function() {
+
+        var result = {
+            success: false,
+            employeeName: "",
+            joiningDate: "",
+            readinessScore: null,
+            readinessState: "",
+            totalTasks: 0,
+            completedTasks: 0,
+            pendingTasks: 0,
+            inProgressTasks: 0,
+            blockedTasks: 0,
+            cancelledTasks: 0,
+            completionPercentage: 0,
+            tasks: [],
+            errors: []
+        };
+
+        try {
+
+            // 1. Identify logged-in employee
+
+            var userId = gs.getUserID();
+
+            if (!userId || gs.getUserName() === "guest") {
+
+                result.errors.push(
+                    "Authentication required"
+                );
+
+                return result;
+            }
+
+            // 2. Retrieve only their Joiner record
+
+            var joiner =
+                new GlideRecordSecure(this.JOINER);
+
+            joiner.addQuery("employee", userId);
+            joiner.setLimit(2);
+            joiner.query();
+
+            if (!joiner.next()) {
+
+                result.errors.push(
+                    "No accessible onboarding record found"
+                );
+
+                return result;
+            }
+
+            var joinerId = joiner.getUniqueValue();
+
+            var fields = [
+                "employee",
+                "employee_name",
+                "joining_date",
+                "readiness_score",
+                "readiness_state"
+            ];
+
+            for (var i = 0; i < fields.length; i++) {
+
+                if (!joiner.isValidField(fields[i]) ||
+                    !joiner.getElement(fields[i]).canRead()) {
+
+                    result.errors.push(
+                        "Onboarding field access denied"
+                    );
+
+                    return result;
+                }
+            }
+
+            var employeeName =
+                joiner.getValue("employee_name");
+
+            var joiningDate =
+                joiner.getValue("joining_date");
+
+            var readinessScore =
+                joiner.getValue("readiness_score");
+
+            var readinessState =
+                joiner.getDisplayValue("readiness_state");
+
+            // Prevent ambiguous employee mapping
+
+            if (joiner.next()) {
+
+                result.errors.push(
+                    "Multiple onboarding records found"
+                );
+
+                return result;
+            }
+
+            // 3. Retrieve employee's onboarding tasks
+
+            var task =
+                new GlideRecordSecure(this.TASK);
+
+            task.addQuery("joiner", joinerId);
+            task.orderBy("due_date");
+            task.query();
+
+            var tasks = [];
+
+            var completed = 0;
+            var pending = 0;
+            var progress = 0;
+            var blocked = 0;
+            var cancelled = 0;
+
+            while (task.next()) {
+
+                var taskFields = [
+                    "task",
+                    "status",
+                    "due_date",
+                    "completion"
+                ];
+
+                for (var j = 0; j < taskFields.length; j++) {
+
+                    if (!task.isValidField(taskFields[j]) ||
+                        !task.getElement(taskFields[j]).canRead()) {
+
+                        result.errors.push(
+                            "Task field access denied"
+                        );
+
+                        return result;
+                    }
+                }
+
+                var status = String(
+                    task.getValue("status") || ""
+                ).trim().toLowerCase();
+
+                if (status === "complete" ||
+                    status === "completed") {
+
+                    completed++;
+
+                } else if (status === "in_progress") {
+
+                    progress++;
+
+                } else if (status === "blocked") {
+
+                    blocked++;
+
+                } else if (status === "cancelled") {
+
+                    cancelled++;
+
+                } else {
+
+                    pending++;
+                }
+
+                tasks.push({
+
+                    name:
+                        task.getValue("task"),
+
+                    status:
+                        task.getDisplayValue("status"),
+
+                    dueDate:
+                        task.getValue("due_date"),
+
+                    completion:
+                        Number(
+                            task.getValue("completion") || 0
+                        )
+                });
+            }
+
+            // 4. Calculate dashboard summary
+
+            var applicable =
+                tasks.length - cancelled;
+
+            result.employeeName = employeeName;
+
+            result.joiningDate = joiningDate;
+
+            result.readinessScore =
+                readinessScore === null ||
+                readinessScore === ""
+                    ? null : Number(readinessScore);
+
+            result.readinessState = readinessState;
+
+            result.totalTasks = tasks.length;
+
+            result.completedTasks = completed;
+
+            result.pendingTasks = pending;
+
+            result.inProgressTasks = progress;
+
+            result.blockedTasks = blocked;
+
+            result.cancelledTasks = cancelled;
+
+            result.completionPercentage =
+                applicable > 0
+                    ? Math.round(
+                        completed / applicable * 100
+                    )
+                    : 0;
+
+            result.tasks = tasks;
+
+            result.success = true;
+
+        } catch (e) {
+
+            result.errors.push(
+                "Dashboard retrieval failed"
+            );
+
+            gs.error(
+                "[ONBOARD-X WF-22] " + e.message
+            );
+        }
+
+        return result;
+    },
+
+    type: "HRSDJoinerHubService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:42:54</sys_created_on>
+        <sys_id>b6389d9ae88113107f44a6d14960b781</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDJoinerHubService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_b6389d9ae88113107f44a6d14960b781</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:42:54</sys_updated_on>
+    </sys_script_include>
+</record_update>

@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDNotificationLogService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Persistent notification logging and duplicate prevention</description>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDNotificationLogService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDNotificationLogService = Class.create();
+
+HRSDNotificationLogService.prototype = {
+
+    initialize: function() {
+
+        this.TABLE =
+            "x_snc_onboard_x_hrsd_notification_log";
+
+        this.TASK_TABLE =
+            "x_snc_onboard_x_onboarding_task";
+
+        this.TEST_JOINER =
+            "1e34791ee80913107f44a6d14960b7fa";
+
+        this.REMINDER =
+            "x_snc_onboard_x.task.reminder";
+
+        this.ESCALATION =
+            "x_snc_onboard_x.task.escalation";
+    },
+
+    findNotification: function(key) {
+
+        var gr = new GlideRecordSecure(this.TABLE);
+
+        gr.addQuery("notification_key", key);
+        gr.setLimit(1);
+        gr.query();
+
+        if (gr.next()) {
+
+            return {
+                exists: true,
+                id: gr.getUniqueValue(),
+                status: gr.getValue("delivery_status")
+            };
+        }
+
+        return {
+            exists: false,
+            id: "",
+            status: ""
+        };
+    },
+
+    reserveTestNotification: function(taskId, eventName, date) {
+
+        var result = {
+            success: false,
+            created: false,
+            duplicate: false,
+            notificationKey: "",
+            logId: "",
+            eventQueued: false,
+            notificationSent: false,
+            reason: ""
+        };
+
+        try {
+
+            // Validate event.
+
+            if (eventName !== this.REMINDER &&
+                eventName !== this.ESCALATION) {
+
+                result.reason = "Invalid event";
+                return result;
+            }
+
+            var service = new HRSDNotificationService();
+
+            if (service.parseDate(date) === null) {
+
+                result.reason = "Invalid notification date";
+                return result;
+            }
+
+            // Restrict testing to our synthetic employee.
+
+            var joiner = new GlideRecordSecure(
+                "x_snc_onboard_x_joiner"
+            );
+
+            if (!joiner.get(this.TEST_JOINER) ||
+
+                joiner.getValue("employee_name") !==
+                    "HRSD_GEN_TEST_002" ||
+
+                joiner.getValue("personal_email") !==
+                    "hrsd.gen.test002@example.invalid" ||
+
+                joiner.getValue("employee")) {
+
+                result.reason = "Invalid test employee";
+                return result;
+            }
+
+            // Validate task ownership.
+
+            var task = new GlideRecordSecure(
+                this.TASK_TABLE
+            );
+
+            if (!taskId ||
+                !task.get(taskId) ||
+                task.getValue("joiner") !==
+                    this.TEST_JOINER) {
+
+                result.reason = "Unauthorized task";
+                return result;
+            }
+
+            // Re-evaluate notification eligibility.
+
+            var evaluation = service.evaluateTask({
+
+                id: taskId,
+
+                status: task.getValue("status"),
+
+                dueDate: task.getValue("due_date"),
+
+                recipient: null
+
+            }, date);
+
+            if (!evaluation.success ||
+                evaluation.eventName !== eventName) {
+
+                result.reason =
+                    "Notification not applicable";
+
+                return result;
+            }
+
+            // Use a separate namespace for test records.
+
+            var key = "TEST|" +
+                evaluation.notificationKey;
+
+            result.notificationKey = key;
+
+            var existing = this.findNotification(key);
+
+            if (existing.exists) {
+
+                result.success = true;
+                result.duplicate = true;
+                result.logId = existing.id;
+
+                result.reason =
+                    "Duplicate notification prevented";
+
+                return result;
+            }
+
+            var gr = new GlideRecordSecure(this.TABLE);
+
+            gr.initialize();
+
+            if (!gr.canCreate()) {
+
+                result.reason = "Log creation denied";
+                return result;
+            }
+
+            var values = {
+
+                notification_key: key,
+
+                onboarding_task: taskId,
+
+                joiner: this.TEST_JOINER,
+
+                event_name: eventName,
+
+                notification_date: date,
+
+                delivery_status: "skipped",
+
+                reason: "HRSD test reservation - no delivery"
+            };
+
+            for (var field in values) {
+
+                if (!gr.isValidField(field) ||
+                    !gr.getElement(field).canWrite()) {
+
+                    result.reason =
+                        "Field access denied: " + field;
+
+                    return result;
+                }
+
+                gr.setValue(field, values[field]);
+            }
+
+            var id = null;
+
+            try {
+
+                id = gr.insert();
+
+            } catch (insertError) {
+
+                gs.warn(
+                    "[HRSD LOG] Insert rejected: " +
+                    insertError.message
+                );
+            }
+
+            if (!id) {
+
+                // Recheck after database insert rejection.
+
+                existing = this.findNotification(key);
+
+                if (existing.exists) {
+
+                    result.success = true;
+                    result.duplicate = true;
+                    result.logId = existing.id;
+
+                    result.reason =
+                        "Duplicate reservation prevented";
+
+                } else {
+
+                    result.reason =
+                        "Notification log insertion failed";
+                }
+
+                return result;
+            }
+
+            result.success = true;
+            result.created = true;
+            result.logId = String(id);
+
+            result.reason =
+                "Test notification reservation created";
+
+            return result;
+
+        } catch (e) {
+
+            result.reason = e.message;
+
+            return result;
+        }
+    },
+
+    type: "HRSDNotificationLogService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 16:34:28</sys_created_on>
+        <sys_id>02250fdad14113107f44034367960d5a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDNotificationLogService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_02250fdad14113107f44034367960d5a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 16:34:28</sys_updated_on>
+    </sys_script_include>
+</record_update>

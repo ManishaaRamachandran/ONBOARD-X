@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_message">
+    <sys_ui_message action="INSERT_OR_UPDATE">
+        <application>Virtual Agent</application>
+        <code/>
+        <commented_message/>
+        <key>va:topic:af8d85df850d13107f446924ba9251a9:node:aceb3080da864bd3b274cda141280a95:field:0</key>
+        <language>en</language>
+        <message>Welcome to ONBOARD-X Onboarding Support!
+
+I can assist you with:
+
+• Employee onboarding document requirements.
+• Verification status and outstanding documents.
+• Pending, rejected and overdue verification requirements.
+• Day-One Readiness guidance.
+• Recommended onboarding follow-up actions.
+
+For employee-specific verification analysis, you may request assistance using your Joiner Number, subject to access permissions.
+
+For document approval, corrections or readiness confirmation, please contact your authorized HR onboarding team.
+
+I provide advisory assistance only and cannot modify onboarding records or bypass HR approval.</message>
+        <sys_class_name>sys_ui_message</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 10:26:09</sys_created_on>
+        <sys_id>a7bd4153854d13107f446924ba92514e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>va:topic:af8d85df850d13107f446924ba9251a9:node:aceb3080da864bd3b274cda141280a95:field:0</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_ui_message_a7bd4153854d13107f446924ba92514e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 10:26:09</sys_updated_on>
+    </sys_ui_message>
+</record_update>

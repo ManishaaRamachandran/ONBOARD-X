@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDNotificationOrchestrator</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDNotificationOrchestrator</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDNotificationOrchestrator = Class.create();
+
+HRSDNotificationOrchestrator.prototype = {
+
+    initialize: function() {
+
+        this.JOINER =
+            "1e34791ee80913107f44a6d14960b7fa";
+
+        this.notification =
+            new HRSDNotificationService();
+
+        this.dispatch =
+            new HRSDNotificationDispatchService();
+    },
+
+    run: function(today) {
+
+        var result = {
+
+            success: false,
+            dryRun: true,
+            evaluationDate: today,
+            totalTasks: 0,
+            reminders: 0,
+            escalations: 0,
+            eligibleNotifications: 0,
+            validRecipients: 0,
+            dispatchPreviews: 0,
+            duplicatesPrevented: 0,
+            recipientExceptions: 0,
+            eventsQueued: 0,
+            emailsSent: 0,
+            errors: [],
+            details: []
+        };
+
+        try {
+
+            var preview =
+                this.notification.previewJoiner(
+                    this.JOINER,
+                    today
+                );
+
+            if (!preview.success) {
+
+                result.errors.push(
+                    "Notification evaluation failed"
+                );
+
+                return result;
+            }
+
+            result.totalTasks = preview.totalTasks;
+            result.reminders = preview.reminders;
+            result.escalations = preview.escalations;
+
+            for (var i = 0;
+                 i < preview.taskResults.length;
+                 i++) {
+
+                var item = preview.taskResults[i];
+
+                if (!item.success) {
+
+                    result.errors.push(
+                        item.taskName +
+                        ": Evaluation failed"
+                    );
+
+                    continue;
+                }
+
+                if (!item.reminderRequired &&
+                    !item.escalationRequired) {
+
+                    continue;
+                }
+
+                result.eligibleNotifications++;
+
+                if (item.recipientValid !== true) {
+
+                    result.recipientExceptions++;
+
+                    result.errors.push(
+                        item.taskName +
+                        ": Invalid recipient"
+                    );
+
+                    continue;
+                }
+
+                result.validRecipients++;
+
+                if (!item.notificationKey) {
+
+                    result.errors.push(
+                        "Notification key unavailable"
+                    );
+
+                    continue;
+                }
+
+                var taskId =
+                    item.notificationKey.split("|")[0];
+
+                // Preview only. Never dispatch events.
+
+                var dispatchResult =
+                    this.dispatch.dispatchTest(
+                        taskId,
+                        today,
+                        false
+                    );
+
+                result.details.push({
+
+                    task: item.taskName,
+
+                    event: dispatchResult.eventName,
+
+                    success: dispatchResult.success,
+
+                    duplicate: dispatchResult.duplicate,
+
+                    reason: dispatchResult.reason
+                });
+
+                if (dispatchResult.queueRequested) {
+                    result.eventsQueued++;
+                }
+
+                if (dispatchResult.notificationSent) {
+                    result.emailsSent++;
+                }
+
+                if (!dispatchResult.success) {
+
+                    result.errors.push(
+                        item.taskName + ": " +
+                        dispatchResult.reason
+                    );
+
+                    continue;
+                }
+
+                if (dispatchResult.duplicate) {
+
+                    result.duplicatesPrevented++;
+
+                } else {
+
+                    result.dispatchPreviews++;
+                }
+            }
+
+            result.success =
+                result.errors.length === 0 &&
+                result.eventsQueued === 0 &&
+                result.emailsSent === 0;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    type: "HRSDNotificationOrchestrator"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 17:14:22</sys_created_on>
+        <sys_id>bd5e4f12d18113107f44034367960daa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDNotificationOrchestrator</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_bd5e4f12d18113107f44034367960daa</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:14:22</sys_updated_on>
+    </sys_script_include>
+</record_update>

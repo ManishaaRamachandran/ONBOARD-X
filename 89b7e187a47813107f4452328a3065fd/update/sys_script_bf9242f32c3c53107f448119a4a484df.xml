@@ -2,7 +2,7 @@
     <sys_script action="INSERT_OR_UPDATE">
         <abort_action>false</abort_action>
         <access>package_private</access>
-        <action_delete>false</action_delete>
+        <action_delete>true</action_delete>
         <action_insert>true</action_insert>
         <action_query>false</action_query>
         <action_update>true</action_update>
@@ -29,52 +29,79 @@
         <role_conditions/>
         <script><![CDATA[(function executeRule(current, previous) {
 
-    var TEST_JOINER =
-        "dfa701272d3c53107f44796e7702bea2";
+    // Ignore reminder-only and unrelated updates.
 
-    var joinerId =
-        current.getValue("joiner");
+    if (current.operation() === "update") {
 
-    var previousJoinerId = "";
+        var fields = [
+            "joiner",
+            "document_type",
+            "verification_status",
+            "mandatory",
+            "active",
+            "due_date",
+            "verified_by",
+            "verified_on"
+        ];
 
-    if (previous) {
+        var relevantChange = false;
 
-        previousJoinerId =
-            previous.getValue("joiner");
+        for (var i = 0; i < fields.length; i++) {
+
+            if (current.isValidField(fields[i]) &&
+                current.getElement(fields[i]).changes()) {
+
+                relevantChange = true;
+                break;
+            }
+        }
+
+        if (!relevantChange) {
+            return;
+        }
     }
 
-    // Restrict automation to test Joiner
+    var joinerId = current.getValue("joiner");
 
-    if (joinerId !== TEST_JOINER &&
-        previousJoinerId !== TEST_JOINER) {
+    var previousJoinerId = previous ?
+        previous.getValue("joiner") : "";
 
-        return;
-    }
+    var service = new ReadinessAutomationService();
 
-    try {
+    function recalculate(id) {
 
-        var service =
-            new ReadinessAutomationService();
+        if (!id) {
+            return;
+        }
 
-        var result =
-            service.recalculateReadiness(
-                TEST_JOINER,
-                "verification_document_change"
-            );
+        var result = service.recalculateReadiness(
+            id,
+            "verification_document_change"
+        );
 
         if (result.success !== true) {
 
             gs.error(
-                "[ONBOARD-X VERIFICATION RULE] " +
+                "[ONBOARD-X VERIFICATION] " +
                 JSON.stringify(result.errors)
             );
+        }
+    }
+
+    try {
+
+        recalculate(joinerId);
+
+        if (previousJoinerId &&
+            previousJoinerId !== joinerId) {
+
+            recalculate(previousJoinerId);
         }
 
     } catch (e) {
 
         gs.error(
-            "[ONBOARD-X VERIFICATION RULE] " +
-            e.message
+            "[ONBOARD-X VERIFICATION] " + e.message
         );
     }
 
@@ -85,7 +112,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>bf9242f32c3c53107f448119a4a484df</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>Recalculate Readiness on Verification Ch</sys_name>
         <sys_overrides/>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
@@ -93,7 +120,7 @@
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_script_bf9242f32c3c53107f448119a4a484df</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 17:19:07</sys_updated_on>
+        <sys_updated_on>2026-12-13 15:12:11</sys_updated_on>
         <template/>
         <when>after</when>
     </sys_script>

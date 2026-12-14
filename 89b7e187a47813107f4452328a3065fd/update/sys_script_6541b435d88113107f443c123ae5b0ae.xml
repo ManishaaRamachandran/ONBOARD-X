@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_snc_onboard_x_onboarding_task</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>ONBOARD-X HRSD Dependency Enforcement</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+
+    var TEST_ID =
+        "f420b871d88113107f443c123ae5b065";
+
+    var PREFIX = "[ONBOARD-X WF-12] ";
+
+    // Restrict to synthetic employee
+
+    if (current.getValue("joiner") !== TEST_ID) {
+        return;
+    }
+
+    // Execute only when status changes
+
+    if (!current.status.changes()) {
+        return;
+    }
+
+    function normalize(value) {
+
+        return String(value || "")
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, "_");
+    }
+
+    var newStatus = normalize(
+        current.getValue("status")
+    );
+
+    // Check starting or completing a task
+
+    if (newStatus !== "in_progress" &&
+        newStatus !== "complete" &&
+        newStatus !== "completed") {
+
+        return;
+    }
+
+    try {
+
+        var blockers = [];
+        var warnings = [];
+
+        var dependency = new GlideRecord(
+            "x_snc_onboard_x_task_dependency"
+        );
+
+        dependency.addQuery(
+            "downstream_task",
+            current.getUniqueValue()
+        );
+
+        dependency.addQuery("active", true);
+
+        dependency.query();
+
+        while (dependency.next()) {
+
+            var upstream = new GlideRecord(
+                "x_snc_onboard_x_onboarding_task"
+            );
+
+            var upstreamId =
+                dependency.getValue("upstream_task");
+
+            if (!upstream.get(upstreamId) ||
+                upstream.getValue("joiner") !== TEST_ID) {
+
+                blockers.push(
+                    "Invalid prerequisite reference"
+                );
+
+                continue;
+            }
+
+            var status = normalize(
+                upstream.getValue("status")
+            );
+
+            var completed =
+
+                status === "complete" ||
+
+                status === "completed";
+
+            if (completed) {
+                continue;
+            }
+
+            var name = upstream.getValue("task");
+
+            var type = normalize(
+                dependency.getValue("dependency_type")
+            );
+
+            if (type === "hard_block") {
+
+                blockers.push(name);
+
+            } else if (type === "soft_block") {
+
+                warnings.push(name);
+
+            } else {
+
+                blockers.push(
+                    "Unknown dependency type: " + name
+                );
+            }
+        }
+
+        // Hard dependency enforcement
+
+        if (blockers.length > 0) {
+
+            var message =
+
+                "Task cannot proceed. " +
+
+                "Complete prerequisites: " +
+
+                blockers.join(", ");
+
+            gs.addErrorMessage(message);
+
+            gs.warn(
+                PREFIX +
+                "BLOCKED: " +
+                current.getValue("task") +
+                " | " + message
+            );
+
+            current.setAbortAction(true);
+
+            return;
+        }
+
+        // Soft dependency warning
+
+        if (warnings.length > 0) {
+
+            var warning =
+
+                "Recommended prerequisites pending: " +
+
+                warnings.join(", ");
+
+            gs.addInfoMessage(warning);
+
+            gs.warn(
+                PREFIX +
+                "SOFT WARNING: " + warning
+            );
+        }
+
+        // Eligible to proceed
+
+        gs.info(
+
+            PREFIX +
+
+            "ALLOWED: " +
+
+            current.getValue("task") +
+
+            " | Status: " + newStatus
+        );
+
+    } catch (e) {
+
+        gs.error(
+            PREFIX + "Validation error: " + e.message
+        );
+
+        gs.addErrorMessage(
+            "Dependency validation failed."
+        );
+
+        current.setAbortAction(true);
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:33:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>6541b435d88113107f443c123ae5b0ae</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>ONBOARD-X HRSD Dependency Enforcement</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_6541b435d88113107f443c123ae5b0ae</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:37:17</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=6541b435d88113107f443c123ae5b0ae"/>
+</record_update>

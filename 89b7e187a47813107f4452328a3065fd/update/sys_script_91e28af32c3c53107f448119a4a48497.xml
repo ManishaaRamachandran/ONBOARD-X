@@ -2,7 +2,7 @@
     <sys_script action="INSERT_OR_UPDATE">
         <abort_action>false</abort_action>
         <access>package_private</access>
-        <action_delete>false</action_delete>
+        <action_delete>true</action_delete>
         <action_insert>true</action_insert>
         <action_query>false</action_query>
         <action_update>true</action_update>
@@ -29,13 +29,38 @@
         <role_conditions/>
         <script><![CDATA[(function executeRule(current, previous) {
 
-    var TEST_JOINER =
-        "dfa701272d3c53107f44796e7702bea2";
+    if (current.operation() === "update") {
 
-    function belongsToTestJoiner(taskId) {
+        var fields = [
+            "upstream_task",
+            "downstream_task",
+            "dependency_type",
+            "active"
+        ];
+
+        var relevantChange = false;
+
+        for (var i = 0; i < fields.length; i++) {
+
+            if (current.isValidField(fields[i]) &&
+                current.getElement(fields[i]).changes()) {
+
+                relevantChange = true;
+                break;
+            }
+        }
+
+        if (!relevantChange) {
+            return;
+        }
+    }
+
+    var joinerIds = [];
+
+    function collectJoiner(taskId) {
 
         if (!taskId) {
-            return false;
+            return;
         }
 
         var task = new GlideRecordSecure(
@@ -44,78 +69,59 @@
 
         if (task.get(taskId)) {
 
-            return task.getValue("joiner") ===
-                TEST_JOINER;
-        }
+            var joinerId = task.getValue("joiner");
 
-        return false;
+            if (joinerId &&
+                joinerIds.indexOf(joinerId) === -1) {
+
+                joinerIds.push(joinerId);
+            }
+        }
     }
 
     try {
 
-        var related =
+        collectJoiner(
+            current.getValue("upstream_task")
+        );
 
-            belongsToTestJoiner(
-                current.getValue("upstream_task")
-            ) ||
+        collectJoiner(
+            current.getValue("downstream_task")
+        );
 
-            belongsToTestJoiner(
-                current.getValue("downstream_task")
+        if (previous) {
+
+            collectJoiner(
+                previous.getValue("upstream_task")
             );
 
-        if (!related && previous) {
-
-            related =
-
-                belongsToTestJoiner(
-                    previous.getValue("upstream_task")
-                ) ||
-
-                belongsToTestJoiner(
-                    previous.getValue("downstream_task")
-                );
+            collectJoiner(
+                previous.getValue("downstream_task")
+            );
         }
 
-        if (!related) {
-            return;
-        }
+        var service = new ReadinessAutomationService();
 
-        if (current.operation() === "update") {
+        for (var j = 0; j < joinerIds.length; j++) {
 
-            var relevantChange =
-
-                current.upstream_task.changes() ||
-                current.downstream_task.changes() ||
-                current.dependency_type.changes() ||
-                current.active.changes();
-
-            if (!relevantChange) {
-                return;
-            }
-        }
-
-        var service =
-            new ReadinessAutomationService();
-
-        var result =
-            service.recalculateReadiness(
-                TEST_JOINER,
+            var result = service.recalculateReadiness(
+                joinerIds[j],
                 "dependency_change"
             );
 
-        if (result.success !== true) {
+            if (result.success !== true) {
 
-            gs.error(
-                "[ONBOARD-X DEPENDENCY RULE] " +
-                JSON.stringify(result.errors)
-            );
+                gs.error(
+                    "[ONBOARD-X DEPENDENCY RULE] " +
+                    JSON.stringify(result.errors)
+                );
+            }
         }
 
     } catch (e) {
 
         gs.error(
-            "[ONBOARD-X DEPENDENCY RULE] " +
-            e.message
+            "[ONBOARD-X DEPENDENCY RULE] " + e.message
         );
     }
 
@@ -126,7 +132,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>91e28af32c3c53107f448119a4a48497</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>Recalculate Readiness on Dependency Chan</sys_name>
         <sys_overrides/>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
@@ -134,7 +140,7 @@
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_script_91e28af32c3c53107f448119a4a48497</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 17:20:21</sys_updated_on>
+        <sys_updated_on>2026-12-13 15:14:24</sys_updated_on>
         <template/>
         <when>after</when>
     </sys_script>

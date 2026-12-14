@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDTaskSyncPlanner</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Dependency-aware fulfilment synchronization planner</description>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDTaskSyncPlanner</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDTaskSyncPlanner = Class.create();
+
+HRSDTaskSyncPlanner.prototype = {
+
+    initialize: function() {
+
+        this.JOINER =
+            "1e34791ee80913107f44a6d14960b7fa";
+
+        this.TASK =
+            "x_snc_onboard_x_onboarding_task";
+
+        this.DEPENDENCY =
+            "x_snc_onboard_x_task_dependency";
+    },
+
+    isComplete: function(status) {
+
+        return status === "complete" ||
+               status === "completed";
+    },
+
+    evaluateTransition: function(task, evidence, dependencies) {
+
+        var result = {
+
+            success: true,
+
+            currentStatus: task.status,
+
+            proposedStatus: task.status,
+
+            updateRequired: false,
+
+            dependencyBlocked: false,
+
+            reviewRequired: false,
+
+            blockers: [],
+
+            warnings: [],
+
+            reason: ""
+        };
+
+        dependencies = dependencies || [];
+
+        if (task.status === "cancelled") {
+
+            result.reason = "Cancelled task preserved";
+
+            return result;
+        }
+
+        if (!evidence || evidence.success !== true) {
+
+            result.success = false;
+
+            result.reviewRequired = true;
+
+            result.reason = "Invalid fulfilment evidence";
+
+            return result;
+        }
+
+        // Never automatically reopen a completed task.
+
+        if (this.isComplete(task.status)) {
+
+            if (!evidence.complete || evidence.blocked) {
+
+                result.reviewRequired = true;
+
+                result.reason =
+                    "Completed task evidence requires review";
+
+            } else {
+
+                result.reason =
+                    "Task already completed";
+            }
+
+            return result;
+        }
+
+        // Evaluate prerequisite dependencies.
+
+        for (var i = 0; i < dependencies.length; i++) {
+
+            var dep = dependencies[i];
+
+            if (dep.active === false) {
+                continue;
+            }
+
+            if (dep.type !== "hard_block" &&
+                dep.type !== "soft_block") {
+
+                result.success = false;
+
+                result.reviewRequired = true;
+
+                result.reason =
+                    "Invalid dependency type";
+
+                return result;
+            }
+
+            if (!dep.found ||
+                !this.isComplete(dep.status)) {
+
+                if (dep.type === "hard_block") {
+
+                    result.blockers.push(dep.name);
+
+                } else {
+
+                    result.warnings.push(dep.name);
+                }
+            }
+        }
+
+        result.dependencyBlocked =
+            result.blockers.length > 0;
+
+        if (evidence.blocked ||
+            result.dependencyBlocked) {
+
+            result.proposedStatus = "blocked";
+
+            result.reason = evidence.blocked
+                ? "Fulfilment evidence blocked"
+                : "Mandatory dependency incomplete";
+
+        } else if (evidence.complete) {
+
+            result.proposedStatus = "complete";
+
+            result.reason =
+                "Evidence and dependencies satisfied";
+
+        } else {
+
+            // Preserve existing status when evidence
+            // is incomplete.
+
+            result.reason =
+                "Fulfilment evidence incomplete";
+        }
+
+        result.updateRequired =
+
+            result.proposedStatus !==
+                task.status;
+
+        return result;
+    },
+
+    getDependencies: function(taskId, joinerId) {
+
+        var dependencies = [];
+
+        var gr = new GlideRecordSecure(
+            this.DEPENDENCY
+        );
+
+        gr.addQuery("downstream_task", taskId);
+
+        gr.addQuery("active", true);
+
+        gr.query();
+
+        while (gr.next()) {
+
+            var upstream = new GlideRecordSecure(
+                this.TASK
+            );
+
+            var upstreamId =
+                gr.getValue("upstream_task");
+
+            var found = !!upstreamId &&
+
+                upstream.get(upstreamId) &&
+
+                upstream.getValue("joiner") ===
+                    joinerId;
+
+            dependencies.push({
+
+                type:
+                    gr.getValue("dependency_type"),
+
+                active: true,
+
+                found: !!found,
+
+                name: found
+                    ? upstream.getValue("task")
+                    : "Missing or invalid prerequisite",
+
+                status: found
+                    ? upstream.getValue("status")
+                    : ""
+            });
+        }
+
+        return dependencies;
+    },
+
+    previewJoiner: function(joinerId) {
+
+        var result = {
+
+            success: false,
+
+            dryRun: true,
+
+            totalTasks: 0,
+
+            mappedTasks: 0,
+
+            unmappedTasks: 0,
+
+            completionCandidates: 0,
+
+            blockedCandidates: 0,
+
+            unchangedTasks: 0,
+
+            reviewRequired: 0,
+
+            tasksUpdated: 0,
+
+            details: [],
+
+            errors: []
+        };
+
+        try {
+
+            if (joinerId !== this.JOINER) {
+
+                result.errors.push(
+                    "Unauthorized test Joiner"
+                );
+
+                return result;
+            }
+
+            var evidence =
+                new HRSDFulfilmentSyncService()
+                    .previewJoiner(joinerId);
+
+            if (!evidence.success) {
+
+                result.errors.push(
+                    "Fulfilment evaluation failed"
+                );
+
+                return result;
+            }
+
+            var mappings = {
+
+                "Document Collection": {
+
+                    success:
+                        evidence.documents.success,
+
+                    complete:
+                        evidence.documents.collectionComplete,
+
+                    blocked:
+                        evidence.documents.blocked
+                },
+
+                "Background Verification": {
+
+                    success:
+                        evidence.documents.success,
+
+                    complete:
+                        evidence.documents.verificationComplete,
+
+                    blocked:
+                        evidence.documents.blocked
+                },
+
+                "Laptop Allocation":
+                    evidence.laptop,
+
+                "Seat Allocation":
+                    evidence.seat,
+
+                "Physical Access Card":
+                    evidence.accessCard
+            };
+
+            var gr = new GlideRecordSecure(this.TASK);
+
+            gr.addQuery("joiner", joinerId);
+
+            gr.query();
+
+            var seen = {};
+
+            while (gr.next()) {
+
+                result.totalTasks++;
+
+                var name = gr.getValue("task");
+
+                if (seen[name]) {
+
+                    result.errors.push(
+                        "Duplicate onboarding task: " +
+                        name
+                    );
+
+                    continue;
+                }
+
+                seen[name] = true;
+
+                var item = mappings[name];
+
+                if (!item) {
+
+                    result.unmappedTasks++;
+
+                    continue;
+                }
+
+                result.mappedTasks++;
+
+                var dependencies =
+                    this.getDependencies(
+
+                        gr.getUniqueValue(),
+
+                        joinerId
+                    );
+
+                var evaluation =
+                    this.evaluateTransition({
+
+                        status: gr.getValue("status")
+
+                    }, item, dependencies);
+
+                evaluation.task = name;
+
+                evaluation.taskId =
+                    gr.getUniqueValue();
+
+                result.details.push(evaluation);
+
+                if (!evaluation.success) {
+
+                    result.errors.push(
+
+                        name + ": " +
+
+                        evaluation.reason
+                    );
+                }
+
+                if (evaluation.reviewRequired) {
+
+                    result.reviewRequired++;
+                }
+
+                if (!evaluation.updateRequired) {
+
+                    result.unchangedTasks++;
+
+                } else if (
+                    evaluation.proposedStatus ===
+                    "complete"
+                ) {
+
+                    result.completionCandidates++;
+
+                } else if (
+                    evaluation.proposedStatus ===
+                    "blocked"
+                ) {
+
+                    result.blockedCandidates++;
+                }
+            }
+
+            result.success =
+                result.errors.length === 0;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    type: "HRSDTaskSyncPlanner"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 18:46:36</sys_created_on>
+        <sys_id>bf02af56d14513107f44034367960d76</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDTaskSyncPlanner</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_bf02af56d14513107f44034367960d76</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 18:46:36</sys_updated_on>
+    </sys_script_include>
+</record_update>

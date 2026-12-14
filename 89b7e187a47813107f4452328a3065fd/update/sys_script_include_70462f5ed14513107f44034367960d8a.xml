@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDTaskSynchronizationService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDTaskSynchronizationService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDTaskSynchronizationService = Class.create();
+
+HRSDTaskSynchronizationService.prototype = {
+
+    initialize: function() {
+
+        this.JOINER =
+            "1e34791ee80913107f44a6d14960b7fa";
+
+        this.TASK =
+            "x_snc_onboard_x_onboarding_task";
+
+        this.DOCUMENT =
+            "x_snc_onboard_x_verification_document";
+
+        this.planner = new HRSDTaskSyncPlanner();
+
+        this.guard =
+            new HRSDFulfilmentEvidenceGuard();
+    },
+
+    synchronize: function(joinerId, applyChanges) {
+
+        var result = {
+
+            success: false,
+            dryRun: applyChanges !== true,
+            totalTasks: 0,
+            mappedTasks: 0,
+            tasksUpdated: 0,
+            completionCandidates: 0,
+            unchangedTasks: 0,
+            protectedTasks: 0,
+            reviewRequired: 0,
+            details: [],
+            errors: []
+        };
+
+        try {
+
+            // 1. Protect real employee records.
+
+            if (joinerId !== this.JOINER) {
+
+                result.errors.push(
+                    "Unauthorized Joiner"
+                );
+
+                return result;
+            }
+
+            var joiner = new GlideRecordSecure(
+                "x_snc_onboard_x_joiner"
+            );
+
+            if (!joiner.get(joinerId) ||
+
+                joiner.getValue("employee_name") !==
+                    "HRSD_GEN_TEST_002" ||
+
+                joiner.getValue("personal_email") !==
+                    "hrsd.gen.test002@example.invalid" ||
+
+                joiner.getValue("employee")) {
+
+                result.errors.push(
+                    "Invalid synthetic employee"
+                );
+
+                return result;
+            }
+
+            // 2. Validate database policy.
+
+            var policy =
+                new HRSDJoinerPolicyService()
+                    .getTestJoinerPolicy(joinerId);
+
+            if (!policy.success ||
+                !policy.readinessPolicyComplete) {
+
+                result.errors.push(
+                    "Incomplete Joiner policy"
+                );
+
+                return result;
+            }
+
+            // 3. Evaluate fulfilment and dependencies.
+
+            var plan =
+                this.planner.previewJoiner(joinerId);
+
+            if (!plan.success ||
+                plan.totalTasks !== 10 ||
+                plan.mappedTasks !== 5) {
+
+                result.errors.push(
+                    "Invalid synchronization plan"
+                );
+
+                return result;
+            }
+
+            result.totalTasks = plan.totalTasks;
+            result.mappedTasks = plan.mappedTasks;
+
+            // 4. Validate actual document evidence.
+
+            var documentsAllowed =
+                this.validateCollection(
+                    joinerId,
+                    policy.requiredDocumentTypes
+                );
+
+            // 5. Process mapped tasks.
+
+            for (var i = 0;
+                 i < plan.details.length;
+                 i++) {
+
+                var item = plan.details[i];
+
+                var detail = {
+
+                    task: item.task,
+
+                    currentStatus:
+                        item.currentStatus,
+
+                    proposedStatus:
+                        item.proposedStatus,
+
+                    updated: false,
+
+                    reason: ""
+                };
+
+                // Only document collection has sufficient
+                // validated evidence for this test.
+
+                if (item.task !== "Document Collection") {
+
+                    result.protectedTasks++;
+                    result.reviewRequired++;
+
+                    detail.reason =
+                        "Further evidence authorization required";
+
+                    result.details.push(detail);
+
+                    continue;
+                }
+
+                if (!documentsAllowed ||
+                    !item.success ||
+                    item.dependencyBlocked ||
+                    item.reviewRequired) {
+
+                    result.protectedTasks++;
+                    result.reviewRequired++;
+
+                    detail.reason =
+                        "Evidence or dependency review required";
+
+                    result.details.push(detail);
+
+                    continue;
+                }
+
+                if (!item.updateRequired) {
+
+                    result.unchangedTasks++;
+
+                    detail.reason =
+                        "No update required";
+
+                    result.details.push(detail);
+
+                    continue;
+                }
+
+                if (item.proposedStatus !== "complete") {
+
+                    result.protectedTasks++;
+
+                    detail.reason =
+                        "Completion conditions not satisfied";
+
+                    result.details.push(detail);
+
+                    continue;
+                }
+
+                result.completionCandidates++;
+
+                if (applyChanges !== true) {
+
+                    detail.reason =
+                        "Preview only";
+
+                    result.details.push(detail);
+
+                    continue;
+                }
+
+                // 6. Recheck task before applying update.
+
+                var task = new GlideRecordSecure(
+                    this.TASK
+                );
+
+                if (!task.get(item.taskId) ||
+
+                    task.getValue("joiner") !==
+                        joinerId ||
+
+                    task.getValue("task") !==
+                        "Document Collection" ||
+
+                    task.getValue("status") !==
+                        item.currentStatus ||
+
+                    !task.canWrite() ||
+
+                    !task.getElement("status").canWrite() ||
+
+                    !task.getElement("completion").canWrite()) {
+
+                    result.errors.push(
+                        "Task validation or access failed"
+                    );
+
+                    return result;
+                }
+
+                // Recheck evidence and dependencies.
+
+                var dependencies =
+                    this.planner.getDependencies(
+                        item.taskId,
+                        joinerId
+                    );
+
+                if (dependencies.length !== 0 ||
+
+                    !this.validateCollection(
+                        joinerId,
+                        policy.requiredDocumentTypes
+                    )) {
+
+                    result.errors.push(
+                        "Evidence or dependency changed"
+                    );
+
+                    return result;
+                }
+
+                // 7. Apply permitted synthetic update.
+
+                task.setValue("status", "complete");
+
+                task.setValue("completion", 100);
+
+                if (!task.update() ||
+
+                    !task.get(item.taskId) ||
+
+                    task.getValue("status") !==
+                        "complete" ||
+
+                    task.getValue("completion") !==
+                        "100") {
+
+                    result.errors.push(
+                        "Task synchronization failed"
+                    );
+
+                    return result;
+                }
+
+                result.tasksUpdated++;
+
+                detail.updated = true;
+
+                detail.reason =
+                    "Synthetic collection task synchronized";
+
+                result.details.push(detail);
+            }
+
+            result.success =
+                result.errors.length === 0;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    validateCollection: function(joinerId, required) {
+
+        if (joinerId !== this.JOINER ||
+            !Array.isArray(required) ||
+            required.length !== 5) {
+
+            return false;
+        }
+
+        var gr = new GlideRecordSecure(
+            this.DOCUMENT
+        );
+
+        gr.addQuery("joiner", joinerId);
+        gr.query();
+
+        var seen = {};
+        var count = 0;
+
+        while (gr.next()) {
+
+            var type = gr.getValue("document_type");
+
+            var status =
+                gr.getValue("verification_status");
+
+            var submitted =
+                gr.getValue("submitted_on");
+
+            if (required.indexOf(type) === -1 ||
+
+                seen[type] ||
+
+                gr.getValue("remarks") !==
+                    "HRSD synthetic document test 002" ||
+
+                (status !== "submitted" &&
+                 status !== "under_review")) {
+
+                return false;
+            }
+
+            // Require a valid, non-future submission time.
+
+            if (!submitted ||
+
+                !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/
+                    .test(submitted)) {
+
+                return false;
+            }
+
+            var date = new Date(
+                submitted.replace(" ", "T") + "Z"
+            );
+
+            if (isNaN(date.getTime()) ||
+
+                date.toISOString().substring(0, 19)
+                    .replace("T", " ") !== submitted ||
+
+                date.getTime() > new Date().getTime()) {
+
+                return false;
+            }
+
+            var validation =
+                this.guard.validateDocument({
+
+                    type: type,
+
+                    status: status,
+
+                    active:
+                        gr.getValue("active") === "1" ||
+                        gr.getValue("active") === "true",
+
+                    submittedOn: submitted,
+
+                    verifierAuthorized: false,
+
+                    freshnessConfirmed: false
+                });
+
+            if (!validation.success ||
+                !validation.collectionAllowed) {
+
+                return false;
+            }
+
+            seen[type] = true;
+
+            count++;
+        }
+
+        return count === required.length;
+    },
+
+    type: "HRSDTaskSynchronizationService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 19:02:27</sys_created_on>
+        <sys_id>70462f5ed14513107f44034367960d8a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDTaskSynchronizationService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_70462f5ed14513107f44034367960d8a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 19:02:27</sys_updated_on>
+    </sys_script_include>
+</record_update>

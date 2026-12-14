@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDSLAService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDSLAService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDSLAService = Class.create();
+
+HRSDSLAService.prototype = {
+
+    initialize: function() {
+
+        this.TASK =
+            "x_snc_onboard_x_onboarding_task";
+
+        this.JOINER =
+            "x_snc_onboard_x_joiner";
+
+        this.REMINDER_DAYS = 2;
+    },
+
+    // Normalize existing status values
+
+    normalize: function(value) {
+
+        return String(value || "")
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, "_");
+    },
+
+    // Validate calendar dates
+
+    parseDate: function(value) {
+
+        if (!value ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+
+            throw new Error("Invalid date");
+        }
+
+        var date = new GlideDateTime(
+            value + " 00:00:00"
+        );
+
+        if (date.getDate().getValue() !== value) {
+
+            throw new Error("Invalid calendar date");
+        }
+
+        return date;
+    },
+
+    // Calculate remaining calendar days
+
+    daysRemaining: function(today, dueDate) {
+
+        var start = this.parseDate(today);
+
+        var end = this.parseDate(dueDate);
+
+        return Math.round(
+
+            (Number(end.getNumericValue()) -
+
+             Number(start.getNumericValue())) /
+
+            86400000
+        );
+    },
+
+    // Evaluate one onboarding task
+
+    evaluateTask: function(task, today) {
+
+        this.parseDate(today);
+
+        var result = {
+
+            task: task.name,
+
+            state: "on_track",
+
+            remainingDays: null,
+
+            overdue: false,
+
+            reminderRequired: false,
+
+            escalationRequired: false,
+
+            assignmentMissing: false,
+
+            deadlineMissing: false,
+
+            reasons: []
+        };
+
+        var status = this.normalize(task.status);
+
+        // Completed tasks
+
+        if (status === "complete" ||
+            status === "completed") {
+
+            result.state = "completed";
+
+            return result;
+        }
+
+        // Cancelled tasks
+
+        if (status === "cancelled") {
+
+            result.state = "cancelled";
+
+            return result;
+        }
+
+        // Missing assignee
+
+        if (!task.assignedTo) {
+
+            result.assignmentMissing = true;
+
+            result.reasons.push(
+                "Assignment missing"
+            );
+        }
+
+        // Deadline evaluation
+
+        if (!task.dueDate) {
+
+            result.deadlineMissing = true;
+
+            result.state = "missing_deadline";
+
+            result.reasons.push(
+                "Deadline missing"
+            );
+
+        } else {
+
+            result.remainingDays =
+                this.daysRemaining(
+                    today, task.dueDate
+                );
+
+            if (result.remainingDays < 0) {
+
+                result.state = "breached";
+
+                result.overdue = true;
+
+                result.escalationRequired = true;
+
+                result.reasons.push(
+                    "Deadline exceeded"
+                );
+
+            } else if (result.remainingDays === 0) {
+
+                result.state = "due_today";
+
+                result.reminderRequired = true;
+
+                result.reasons.push(
+                    "Task due today"
+                );
+
+            } else if (
+                result.remainingDays <=
+                this.REMINDER_DAYS
+            ) {
+
+                result.state = "approaching_due";
+
+                result.reminderRequired = true;
+
+                result.reasons.push(
+                    "Deadline approaching"
+                );
+            }
+        }
+
+        // Blocked task escalation
+
+        if (status === "blocked") {
+
+            if (!result.overdue) {
+
+                result.state = "blocked";
+            }
+
+            result.escalationRequired = true;
+
+            result.reasons.push(
+                "Task blocked"
+            );
+        }
+
+        return result;
+    },
+
+    // Evaluate all tasks for a Joiner
+
+    evaluateJoiner: function(joinerId, today) {
+
+        var result = {
+
+            success: false,
+
+            totalTasks: 0,
+
+            completed: 0,
+
+            cancelled: 0,
+
+            breached: 0,
+
+            reminders: [],
+
+            escalations: [],
+
+            assignmentExceptions: [],
+
+            deadlineExceptions: [],
+
+            taskResults: [],
+
+            errors: []
+        };
+
+        try {
+
+            var joiner =
+                new GlideRecordSecure(this.JOINER);
+
+            if (!joiner.get(joinerId)) {
+
+                throw new Error("Joiner not found");
+            }
+
+            today = today ||
+                new GlideDateTime()
+                    .getLocalDate().getValue();
+
+            this.parseDate(today);
+
+            var gr = new GlideRecordSecure(
+                this.TASK
+            );
+
+            gr.addQuery("joiner", joinerId);
+
+            gr.query();
+
+            while (gr.next()) {
+
+                result.totalTasks++;
+
+                var task = {
+
+                    name: gr.getValue("task"),
+
+                    status: gr.getValue("status"),
+
+                    dueDate: gr.getValue("due_date"),
+
+                    assignedTo:
+                        gr.getValue("assigned_to")
+                };
+
+                var evaluation =
+                    this.evaluateTask(task, today);
+
+                evaluation.taskId =
+                    gr.getUniqueValue();
+
+                result.taskResults.push(evaluation);
+
+                if (evaluation.state === "completed") {
+
+                    result.completed++;
+                }
+
+                if (evaluation.state === "cancelled") {
+
+                    result.cancelled++;
+                }
+
+                if (evaluation.overdue) {
+
+                    result.breached++;
+                }
+
+                if (evaluation.reminderRequired) {
+
+                    result.reminders.push(evaluation);
+                }
+
+                if (evaluation.escalationRequired) {
+
+                    result.escalations.push(evaluation);
+                }
+
+                if (evaluation.assignmentMissing) {
+
+                    result.assignmentExceptions.push(
+                        evaluation
+                    );
+                }
+
+                if (evaluation.deadlineMissing) {
+
+                    result.deadlineExceptions.push(
+                        evaluation
+                    );
+                }
+            }
+
+            result.success = true;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    type: "HRSDSLAService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 07:31:19</sys_created_on>
+        <sys_id>cdc84d9ae80113107f44a6d14960b7d4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDSLAService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_cdc84d9ae80113107f44a6d14960b7d4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 07:31:19</sys_updated_on>
+    </sys_script_include>
+</record_update>

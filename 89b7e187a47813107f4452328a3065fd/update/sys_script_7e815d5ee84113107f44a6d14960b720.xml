@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>false</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_snc_onboard_x_onboarding_task</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>HRSD Readiness Auto Sync</name>
+        <order>300</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+
+    var TEST_ID =
+        "f420b871d88113107f443c123ae5b065";
+
+    var PREFIX = "[ONBOARD-X WF-19] ";
+
+    // 1. Restrict execution to our test employee
+
+    if (current.getValue("joiner") !== TEST_ID) {
+        return;
+    }
+
+    // 2. Check relevant task changes
+
+    if (!current.status.changes() &&
+        !current.completion.changes() &&
+        !current.due_date.changes() &&
+        !current.task_type.changes()) {
+
+        return;
+    }
+
+    try {
+
+        // 3. Verify synthetic employee
+
+        var joiner = new GlideRecordSecure(
+            "x_snc_onboard_x_joiner"
+        );
+
+        if (!joiner.get(TEST_ID) ||
+
+            joiner.getValue("employee_name") !==
+                "HRSD_WF_TEST_001" ||
+
+            joiner.getValue("personal_email") !==
+                "hrsd.wf.test001@example.invalid") {
+
+            gs.error(PREFIX + "Invalid test Joiner");
+            return;
+        }
+
+        // 4. Retrieve offer acceptance
+
+        var workflow = new HRSDWorkflowService();
+
+        var offerAccepted =
+            workflow.isOfferAccepted(
+                joiner.getValue("stage")
+            );
+
+        // 5. Retrieve deadline breach information
+
+        var slaService = new HRSDSLAService();
+
+        var sla = slaService.evaluateJoiner(TEST_ID);
+
+        if (sla.success !== true) {
+
+            gs.error(
+                PREFIX +
+                "Deadline evaluation failed: " +
+                JSON.stringify(sla.errors)
+            );
+
+            return;
+        }
+
+        // 6. Prepare synthetic test policy
+
+        var policy = {
+
+            workMode: "office",
+
+            statutoryRequired: false,
+
+            offerAccepted: offerAccepted,
+
+            slaBreached: sla.breached > 0,
+
+            requiredDocumentTypes: [
+
+                "identity_proof",
+
+                "address_proof",
+
+                "pan_card",
+
+                "education_certificate",
+
+                "bank_details"
+            ]
+        };
+
+        // 7. Recalculate and save readiness
+
+        var service =
+            new ReadinessPersistenceService();
+
+        var result = service.evaluateAndSave(
+            TEST_ID,
+            policy
+        );
+
+        if (result.success !== true) {
+
+            gs.error(
+                PREFIX +
+                "Readiness evaluation failed: " +
+                JSON.stringify(result.errors)
+            );
+
+            return;
+        }
+
+        // 8. Record successful recalculation
+
+        gs.info(
+
+            PREFIX +
+
+            "AUTOMATIC RECALCULATION SUCCESS" +
+
+            " | Task: " +
+            current.getValue("task") +
+
+            " | Score: " +
+            result.readinessScore +
+
+            " | State: " +
+            result.readinessState +
+
+            " | Database Updated: " +
+            result.databaseUpdated
+        );
+
+    } catch (e) {
+
+        gs.error(
+            PREFIX +
+            "Automation failed: " +
+            e.message
+        );
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:09:43</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>7e815d5ee84113107f44a6d14960b720</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>HRSD Readiness Auto Sync</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_7e815d5ee84113107f44a6d14960b720</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:18:17</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=7e815d5ee84113107f44a6d14960b720"/>
+</record_update>

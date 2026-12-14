@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDFinalApprovalGuard</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDFinalApprovalGuard</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDFinalApprovalGuard = Class.create();
+
+HRSDFinalApprovalGuard.prototype = {
+
+    initialize: function() {
+    },
+
+    evaluate: function(data) {
+
+        data = data || {};
+
+        var result = {
+            success: true,
+            eligibleForApproval: false,
+            approvalAllowed: false,
+            dayOneReady: false,
+            databaseUpdated: false,
+            simulationOnly: true,
+            state: "not_eligible",
+            reason: ""
+        };
+
+        // 1. Validate readiness evaluation
+
+        if (data.evaluationSuccess !== true) {
+
+            result.reason =
+                "Readiness evaluation failed";
+
+            return result;
+        }
+
+        // 2. Confirm onboarding policy
+
+        if (data.policyConfirmed !== true) {
+
+            result.reason =
+                "Onboarding policy not confirmed";
+
+            return result;
+        }
+
+        // 3. Confirm offer acceptance
+
+        if (data.offerAccepted !== true) {
+
+            result.reason =
+                "Offer not accepted";
+
+            return result;
+        }
+
+        // 4. Validate applicable gate counts
+
+        if (typeof data.totalGates !== "number" ||
+            !isFinite(data.totalGates) ||
+            Math.floor(data.totalGates) !== data.totalGates ||
+            data.totalGates <= 0 ||
+
+            typeof data.completedGates !== "number" ||
+            data.completedGates !== data.totalGates) {
+
+            result.reason =
+                "Mandatory gates incomplete";
+
+            return result;
+        }
+
+        // 5. Confirm no pending gates
+
+        if (!Array.isArray(data.pendingGates) ||
+            data.pendingGates.length !== 0) {
+
+            result.reason =
+                "Pending mandatory gates";
+
+            return result;
+        }
+
+        // 6. Confirm readiness score
+
+        if (data.readinessScore !== 100) {
+
+            result.reason =
+                "Readiness score below 100%";
+
+            return result;
+        }
+
+        // 7. Validate risk conditions
+
+        if (data.dependencyBlocked !== false ||
+            data.verificationFailed !== false ||
+            data.evidenceStale !== false ||
+            data.slaBreached !== false) {
+
+            result.reason =
+                "Unresolved or unconfirmed risk conditions";
+
+            return result;
+        }
+
+        // 8. Confirm engine approval candidate
+
+        if (data.preliminaryApprovalCandidate !== true ||
+            data.readinessState !== "awaiting_hr_approval") {
+
+            result.reason =
+                "Readiness Engine has not confirmed eligibility";
+
+            return result;
+        }
+
+        // 9. Prevent duplicate approval requests
+
+        if (data.existingApproval !== false) {
+
+            result.state = "approval_exists";
+
+            result.reason =
+                "Approval already exists or history unconfirmed";
+
+            return result;
+        }
+
+        // 10. Eligible for approval routing
+
+        result.eligibleForApproval = true;
+
+        result.state = "awaiting_hr_approval";
+
+        // 11. Validate HR approver
+
+        if (data.hrApproverAuthorized !== true) {
+
+            result.reason =
+                "Authorized HR approver unavailable";
+
+            return result;
+        }
+
+        result.approvalAllowed = true;
+
+        result.reason =
+            "Eligible for HR approval routing";
+
+        // Final Ready status must never be set here.
+
+        return result;
+    },
+
+    type: "HRSDFinalApprovalGuard"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:35:51</sys_created_on>
+        <sys_id>8997915ae88113107f44a6d14960b7b0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDFinalApprovalGuard</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_8997915ae88113107f44a6d14960b7b0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:35:51</sys_updated_on>
+    </sys_script_include>
+</record_update>

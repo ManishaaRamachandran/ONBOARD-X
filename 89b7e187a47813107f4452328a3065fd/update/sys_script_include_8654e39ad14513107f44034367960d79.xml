@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDFulfilmentEvidenceGuard</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Validate fulfilment evidence before task synchronization</description>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDFulfilmentEvidenceGuard</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDFulfilmentEvidenceGuard = Class.create();
+
+HRSDFulfilmentEvidenceGuard.prototype = {
+
+    initialize: function() {},
+
+    validateDocument: function(doc) {
+
+        doc = doc || {};
+
+        var result = {
+
+            success: true,
+
+            collectionAllowed: false,
+
+            verificationAllowed: false,
+
+            reviewRequired: false,
+
+            errors: []
+        };
+
+        if (doc.active !== true) {
+
+            result.errors.push(
+                "Inactive document evidence"
+            );
+        }
+
+        if (!doc.type) {
+
+            result.errors.push(
+                "Document type missing"
+            );
+        }
+
+        var allowed = [
+
+            "pending",
+
+            "missing",
+
+            "submitted",
+
+            "under_review",
+
+            "verified",
+
+            "rejected"
+        ];
+
+        if (allowed.indexOf(doc.status) === -1) {
+
+            result.errors.push(
+                "Invalid verification status"
+            );
+        }
+
+        if (doc.status === "submitted" ||
+            doc.status === "under_review" ||
+            doc.status === "verified") {
+
+            if (!doc.submittedOn) {
+
+                result.errors.push(
+                    "Submission date missing"
+                );
+
+            } else {
+
+                result.collectionAllowed = true;
+            }
+        }
+
+        if (doc.status === "verified") {
+
+            if (!doc.verifiedOn) {
+
+                result.errors.push(
+                    "Verification date missing"
+                );
+            }
+
+            if (!doc.verifiedBy) {
+
+                result.errors.push(
+                    "Verifier missing"
+                );
+            }
+
+            if (doc.verifierAuthorized !== true) {
+
+                result.errors.push(
+                    "Verifier authorization unconfirmed"
+                );
+            }
+
+            if (doc.freshnessConfirmed !== true) {
+
+                result.errors.push(
+                    "Evidence freshness unconfirmed"
+                );
+            }
+
+            if (doc.submittedOn &&
+                doc.verifiedOn &&
+                doc.verifiedOn < doc.submittedOn) {
+
+                result.errors.push(
+                    "Verification precedes submission"
+                );
+            }
+
+            result.verificationAllowed =
+                result.errors.length === 0;
+        }
+
+        if (doc.status === "rejected") {
+
+            result.reviewRequired = true;
+
+            if (!doc.rejectionReason) {
+
+                result.errors.push(
+                    "Rejection reason missing"
+                );
+            }
+        }
+
+        if (result.errors.length > 0) {
+
+            result.success = false;
+
+            result.collectionAllowed = false;
+
+            result.verificationAllowed = false;
+
+            result.reviewRequired = true;
+        }
+
+        return result;
+    },
+
+    validateAsset: function(asset) {
+
+        asset = asset || {};
+
+        var result = {
+
+            success: true,
+
+            completionAllowed: false,
+
+            reviewRequired: false,
+
+            errors: []
+        };
+
+        var allowedTypes = [
+
+            "laptop",
+
+            "seat",
+
+            "access_card",
+
+            "vpn_token"
+        ];
+
+        var allowedStatuses = [
+
+            "requested",
+
+            "assigned",
+
+            "unavailable",
+
+            "delivered",
+
+            "in_stock"
+        ];
+
+        if (allowedTypes.indexOf(asset.type) === -1) {
+
+            result.errors.push(
+                "Invalid asset type"
+            );
+        }
+
+        if (allowedStatuses.indexOf(asset.status) === -1) {
+
+            result.errors.push(
+                "Invalid asset status"
+            );
+        }
+
+        var fulfilled =
+
+            asset.status === "delivered" ||
+
+            (asset.status === "assigned" &&
+
+                (asset.type === "laptop" ||
+                 asset.type === "seat"));
+
+        if (fulfilled) {
+
+            if (!asset.tag) {
+
+                result.errors.push(
+                    "Asset identifier missing"
+                );
+            }
+
+            if (!asset.assignedDate) {
+
+                result.errors.push(
+                    "Assignment date missing"
+                );
+            }
+
+            if (asset.authorizationConfirmed !== true) {
+
+                result.errors.push(
+                    "Asset authorization unconfirmed"
+                );
+            }
+
+            if (asset.freshnessConfirmed !== true) {
+
+                result.errors.push(
+                    "Asset freshness unconfirmed"
+                );
+            }
+        }
+
+        if (asset.status === "unavailable") {
+
+            result.reviewRequired = true;
+        }
+
+        result.success =
+            result.errors.length === 0;
+
+        result.completionAllowed =
+
+            fulfilled && result.success;
+
+        if (!result.success) {
+
+            result.reviewRequired = true;
+        }
+
+        return result;
+    },
+
+    type: "HRSDFulfilmentEvidenceGuard"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 18:50:31</sys_created_on>
+        <sys_id>8654e39ad14513107f44034367960d79</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDFulfilmentEvidenceGuard</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_8654e39ad14513107f44034367960d79</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 18:50:31</sys_updated_on>
+    </sys_script_include>
+</record_update>

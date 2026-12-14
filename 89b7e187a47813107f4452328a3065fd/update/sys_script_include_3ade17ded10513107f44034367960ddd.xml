@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDFulfilmentSyncService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Evaluate departmental fulfilment evidence</description>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDFulfilmentSyncService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDFulfilmentSyncService = Class.create();
+
+HRSDFulfilmentSyncService.prototype = {
+
+    initialize: function() {
+
+        this.JOINER =
+            "1e34791ee80913107f44a6d14960b7fa";
+
+        this.ASSET =
+            "x_snc_onboard_x_asset";
+
+        this.DOCUMENT =
+            "x_snc_onboard_x_verification_document";
+    },
+
+    evaluateDocuments: function(required, documents) {
+
+        var result = {
+
+            success: false,
+
+            totalRequired: 0,
+
+            collected: 0,
+
+            verified: 0,
+
+            collectionComplete: false,
+
+            verificationComplete: false,
+
+            blocked: false,
+
+            missing: [],
+
+            rejected: [],
+
+            duplicates: [],
+
+            pending: [],
+
+            errors: []
+        };
+
+        if (!Array.isArray(required) ||
+            required.length === 0) {
+
+            result.errors.push(
+                "Required document policy missing"
+            );
+
+            return result;
+        }
+
+        documents = documents || [];
+
+        result.totalRequired = required.length;
+
+        for (var i = 0; i < required.length; i++) {
+
+            var type = required[i];
+
+            var matching = [];
+
+            for (var j = 0;
+                 j < documents.length;
+                 j++) {
+
+                var doc = documents[j];
+
+                if (doc.type === type &&
+                    doc.active === true) {
+
+                    matching.push(doc);
+                }
+            }
+
+            if (matching.length === 0) {
+
+                result.missing.push(type);
+
+                continue;
+            }
+
+            if (matching.length > 1) {
+
+                result.duplicates.push(type);
+
+                result.blocked = true;
+
+                continue;
+            }
+
+            var item = matching[0];
+
+            var status = item.status;
+
+            if (status === "verified") {
+
+                result.collected++;
+
+                result.verified++;
+
+            } else if (
+
+                status === "submitted" ||
+
+                status === "under_review"
+
+            ) {
+
+                result.collected++;
+
+                result.pending.push(type);
+
+            } else if (status === "rejected") {
+
+                result.rejected.push(type);
+
+                result.blocked = true;
+
+            } else if (
+
+                status === "pending" ||
+
+                status === "missing"
+
+            ) {
+
+                result.pending.push(type);
+
+            } else {
+
+                result.errors.push(
+                    "Unknown document status: " +
+                    type
+                );
+
+                result.blocked = true;
+            }
+        }
+
+        result.collectionComplete =
+
+            result.collected ===
+                result.totalRequired &&
+
+            !result.blocked;
+
+        result.verificationComplete =
+
+            result.verified ===
+                result.totalRequired &&
+
+            !result.blocked;
+
+        result.success =
+
+            result.errors.length === 0 &&
+
+            result.duplicates.length === 0;
+
+        return result;
+    },
+
+    evaluateAsset: function(type, assets) {
+
+        var result = {
+
+            success: true,
+
+            assetType: type,
+
+            found: false,
+
+            complete: false,
+
+            blocked: false,
+
+            proposedStatus: "not_started",
+
+            reason: ""
+        };
+
+        var allowed = [
+
+            "laptop",
+
+            "seat",
+
+            "access_card",
+
+            "vpn_token"
+        ];
+
+        if (allowed.indexOf(type) === -1) {
+
+            result.success = false;
+
+            result.reason = "Invalid asset type";
+
+            return result;
+        }
+
+        assets = assets || [];
+
+        var matching = [];
+
+        for (var i = 0; i < assets.length; i++) {
+
+            if (assets[i].type === type) {
+
+                matching.push(assets[i]);
+            }
+        }
+
+        if (matching.length === 0) {
+
+            result.reason = "Asset evidence missing";
+
+            return result;
+        }
+
+        result.found = true;
+
+        if (matching.length > 1) {
+
+            result.success = false;
+
+            result.blocked = true;
+
+            result.proposedStatus = "blocked";
+
+            result.reason =
+                "Multiple asset records require review";
+
+            return result;
+        }
+
+        var status = matching[0].status;
+
+        if (status === "unavailable") {
+
+            result.blocked = true;
+
+            result.proposedStatus = "blocked";
+
+            result.reason = "Asset unavailable";
+
+            return result;
+        }
+
+        if (status === "delivered" ||
+
+            (status === "assigned" &&
+
+                (type === "laptop" ||
+                 type === "seat"))) {
+
+            result.complete = true;
+
+            result.proposedStatus = "complete";
+
+            result.reason =
+                "Asset fulfilment condition satisfied";
+
+            return result;
+        }
+
+        if (status === "assigned" ||
+            status === "requested" ||
+            status === "in_stock") {
+
+            result.proposedStatus = "in_progress";
+
+            result.reason =
+                "Asset fulfilment incomplete";
+
+            return result;
+        }
+
+        result.success = false;
+
+        result.blocked = true;
+
+        result.proposedStatus = "blocked";
+
+        result.reason = "Invalid asset status";
+
+        return result;
+    },
+
+    previewJoiner: function(joinerId) {
+
+        var result = {
+
+            success: false,
+
+            dryRun: true,
+
+            totalAssets: 0,
+
+            totalDocuments: 0,
+
+            tasksUpdated: 0,
+
+            documents: null,
+
+            laptop: null,
+
+            seat: null,
+
+            accessCard: null,
+
+            vpnToken: null,
+
+            errors: []
+        };
+
+        try {
+
+            if (joinerId !== this.JOINER) {
+
+                result.errors.push(
+                    "Unauthorized test Joiner"
+                );
+
+                return result;
+            }
+
+            var policy =
+                new HRSDJoinerPolicyService()
+                    .getTestJoinerPolicy(joinerId);
+
+            if (!policy.success ||
+                !policy.readinessPolicyComplete) {
+
+                result.errors.push(
+                    "Incomplete Joiner policy"
+                );
+
+                return result;
+            }
+
+            var assets = [];
+
+            var documents = [];
+
+            var asset = new GlideRecordSecure(
+                this.ASSET
+            );
+
+            asset.addQuery("joiner", joinerId);
+
+            asset.query();
+
+            while (asset.next()) {
+
+                assets.push({
+
+                    type:
+                        asset.getValue("asset_type"),
+
+                    status:
+                        asset.getValue("status")
+                });
+            }
+
+            var doc = new GlideRecordSecure(
+                this.DOCUMENT
+            );
+
+            doc.addQuery("joiner", joinerId);
+
+            doc.query();
+
+            while (doc.next()) {
+
+                documents.push({
+
+                    type:
+                        doc.getValue("document_type"),
+
+                    status:
+                        doc.getValue(
+                            "verification_status"
+                        ),
+
+                    active:
+
+                        doc.getValue("active") === "1" ||
+
+                        doc.getValue("active") === "true"
+                });
+            }
+
+            result.totalAssets = assets.length;
+
+            result.totalDocuments = documents.length;
+
+            result.documents =
+                this.evaluateDocuments(
+
+                    policy.requiredDocumentTypes,
+
+                    documents
+                );
+
+            result.laptop =
+                this.evaluateAsset("laptop", assets);
+
+            result.seat =
+                this.evaluateAsset("seat", assets);
+
+            result.accessCard =
+                this.evaluateAsset("access_card", assets);
+
+            result.vpnToken =
+                this.evaluateAsset("vpn_token", assets);
+
+            result.success =
+
+                result.documents.success &&
+
+                result.laptop.success &&
+
+                result.seat.success &&
+
+                result.accessCard.success &&
+
+                result.vpnToken.success;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+        }
+
+        return result;
+    },
+
+    type: "HRSDFulfilmentSyncService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 18:27:30</sys_created_on>
+        <sys_id>3ade17ded10513107f44034367960ddd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDFulfilmentSyncService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_3ade17ded10513107f44034367960ddd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 18:27:30</sys_updated_on>
+    </sys_script_include>
+</record_update>

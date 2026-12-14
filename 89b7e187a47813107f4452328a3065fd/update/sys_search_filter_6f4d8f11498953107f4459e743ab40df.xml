@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_search_filter">
+    <sys_search_filter action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <ais_search_source display_value="ONBOARD-X HR Knowledge Search">4b8b0b5d494953107f4459e743ab4034</ais_search_source>
+        <label>Knowledge</label>
+        <name>ONBOARD-X HR Knowledge Search</name>
+        <order>300</order>
+        <search_context_config display_value="ONBOARD-X Employee AI Assistant">dda70355494953107f4459e743ab401e</search_context_config>
+        <sys_class_name>sys_search_filter</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:35:38</sys_created_on>
+        <sys_id>6f4d8f11498953107f4459e743ab40df</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>ONBOARD-X HR Knowledge Search</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_search_filter_6f4d8f11498953107f4459e743ab40df</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:35:39</sys_updated_on>
+    </sys_search_filter>
+</record_update>

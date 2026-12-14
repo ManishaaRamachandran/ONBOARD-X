@@ -2,7 +2,7 @@
     <sys_script action="INSERT_OR_UPDATE">
         <abort_action>false</abort_action>
         <access>package_private</access>
-        <action_delete>false</action_delete>
+        <action_delete>true</action_delete>
         <action_insert>true</action_insert>
         <action_query>false</action_query>
         <action_update>true</action_update>
@@ -29,36 +29,23 @@
         <role_conditions/>
         <script><![CDATA[(function executeRule(current, previous) {
 
-    var TEST_JOINER =
-        "dfa701272d3c53107f44796e7702bea2";
+    var joinerId = current.getValue("joiner");
 
-    var joinerId =
-        current.getValue("joiner");
+    var previousJoinerId = previous ?
+        previous.getValue("joiner") : "";
 
-    var previousJoinerId = "";
+    var service = new ReadinessAutomationService();
 
-    if (previous) {
+    function recalculate(id) {
 
-        previousJoinerId =
-            previous.getValue("joiner");
-    }
+        if (!id) {
+            return;
+        }
 
-    if (joinerId !== TEST_JOINER &&
-        previousJoinerId !== TEST_JOINER) {
-
-        return;
-    }
-
-    try {
-
-        var service =
-            new ReadinessAutomationService();
-
-        var result =
-            service.recalculateReadiness(
-                TEST_JOINER,
-                "decision_record_change"
-            );
+        var result = service.recalculateReadiness(
+            id,
+            "decision_record_change"
+        );
 
         if (result.success !== true) {
 
@@ -67,12 +54,22 @@
                 JSON.stringify(result.errors)
             );
         }
+    }
+
+    try {
+
+        recalculate(joinerId);
+
+        if (previousJoinerId &&
+            previousJoinerId !== joinerId) {
+
+            recalculate(previousJoinerId);
+        }
 
     } catch (e) {
 
         gs.error(
-            "[ONBOARD-X DECISION RULE] " +
-            e.message
+            "[ONBOARD-X DECISION RULE] " + e.message
         );
     }
 
@@ -83,7 +80,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>a91342372c3c53107f448119a4a4840b</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>Recalculate Readiness on Decision Change</sys_name>
         <sys_overrides/>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
@@ -91,7 +88,7 @@
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_script_a91342372c3c53107f448119a4a4840b</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 17:21:08</sys_updated_on>
+        <sys_updated_on>2026-12-13 15:13:54</sys_updated_on>
         <template/>
         <when>after</when>
     </sys_script>

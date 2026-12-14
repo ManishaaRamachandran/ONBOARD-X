@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_cb_design_topic">
+    <sys_cb_design_topic action="INSERT_OR_UPDATE">
+        <compiled_topic display_value="_PRVW__7f39bc458e144497ad617352fa129e43">7fbd4153854d13107f446924ba925178</compiled_topic>
+        <design_definition>{"type":"FlowTopic","triggers":[{"type":"Trigger","name":"a15f321a364a4944879d598aa418bba6","triggerType":"request","applicability":{"type":"Applicability","mode":"script","value":"true"},"id":"a15f321a364a4944879d598aa418bba6"}],"goals":[{"name":"primary","trigger_id":"a15f321a364a4944879d598aa418bba6","nodes":[{"type":"StartGoal","goal_id":"primary","greeting_msg":{"type":"String","mode":"string","value":""},"id":"2e745465a41747ee86eec981c996628f","name":"Start","expert_mode":false},{"type":"TerminateGoal","goal_id":"primary","confirmation_msg":{"type":"String","mode":"string","value":""},"id":"efdb59ea1d4743aba7cc335ce5f2476f","name":"End","expert_mode":false},{"type":"TextOutputPrompt","value":[{"type":"String","mode":"string","value":"gs.getMessageLang(\"va:topic:af8d85df850d13107f446924ba9251a9:node:aceb3080da864bd3b274cda141280a95:field:0\", vaContext.getRequesterLang())"}],"request_feedback":true,"isCollapsible":true,"id":"aceb3080da864bd3b274cda141280a95","name":"ONBOARD-X Support Guidance","goal_id":"primary","applicability":{"type":"Applicability","mode":"script","value":"true"},"expert_mode":false,"secure":false}],"edges":[{"type":"Edge","source_node_id":"2e745465a41747ee86eec981c996628f","target_node_id":"aceb3080da864bd3b274cda141280a95","id":"8d768c289a4548cd9c3c086766ea466a"},{"type":"Edge","source_node_id":"aceb3080da864bd3b274cda141280a95","target_node_id":"efdb59ea1d4743aba7cc335ce5f2476f","id":"080ed6eae52b4e4c944e2a335b44bbfe"}],"id":"primary"}],"script_variables":[],"glide_variables":[{"type":"Reference","table":"sys_user","auto_select":false,"id":"current-user","name":"user","formatType":"text","secure":false,"sensitive":false,"aiInput":false,"list":false}],"applicability":{"type":"Applicability","mode":"script","value":"true"},"roles":[],"scope":"89b7e187a47813107f4452328a3065fd","domain":"global","topic_type":"SETUP_TOPIC","channels":[],"dialog_acts_enabled":false,"id":"af8d85df850d13107f446924ba9251a9","name":"_PRVW__7f39bc458e144497ad617352fa129e43","key_phrases":[],"nlu_provider":"","nlu_model":"","nlu_model_label":"","nlu_intent":"","nlu_intent_label":"","flexible_conversation_switching":false,"autopilot_topic":false,"design_categories":[],"triggerable_by_notification":false,"description":"Provides fallback assistance when the ONBOARD-X Employee AI Assistant cannot resolve an onboarding request or when users request information about available onboarding support capabilities. Provides general guidance on verification requirements, readiness blockers and contacting authorized HR personnel. Does not retrieve or modify employee records, create tickets, send notifications or bypass HR approval.","model_type":"llm","foundational":false,"modify_confirmation_enabled":false,"context_profiles":["20a78f15494953107f4459e743ab4012"],"title":"ONBOARD-X HR Support Fallback","library":false,"readOnly":false,"nluMapping":"[]"}</design_definition>
+        <design_topic_id>af8d85df850d13107f446924ba9251a9</design_topic_id>
+        <graph>{
+  "graph_api_version": "1.0.82",
+  "goals": {
+    "primary": {
+      "id": "primary",
+      "trigger": {
+        "type": "primary"
+      },
+      "name": "primary",
+      "applicability": "",
+      "description": "",
+      "nodes": {
+        "2e745465a41747ee86eec981c996628f": {
+          "id": "2e745465a41747ee86eec981c996628f",
+          "stepType": "Start",
+          "name": "Start",
+          "greetingResponse": {
+            "mode": "simple",
+            "value": ""
+          }
+        },
+        "efdb59ea1d4743aba7cc335ce5f2476f": {
+          "id": "efdb59ea1d4743aba7cc335ce5f2476f",
+          "stepType": "TerminateGoal",
+          "name": "End",
+          "confirmationMessage": {
+            "mode": "simple",
+            "value": ""
+          }
+        },
+        "aceb3080da864bd3b274cda141280a95": {
+          "id": "aceb3080da864bd3b274cda141280a95",
+          "stepType": "TextOutput",
+          "name": "ONBOARD-X Support Guidance",
+          "secure": false,
+          "value": [
+            {
+              "value": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Welcome to ONBOARD-X Onboarding Support!"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "I can assist you with:"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Employee onboarding document requirements."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Verification status and outstanding documents."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Pending, rejected and overdue verification requirements."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Day-One Readiness guidance."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "• Recommended onboarding follow-up actions."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "For employee-specific verification analysis, you may request assistance using your Joiner Number, subject to access permissions."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "For document approval, corrections or readiness confirmation, please contact your authorized HR onboarding team."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "I provide advisory assistance only and cannot modify onboarding records or bypass HR approval."
+                    }
+                  ]
+                }
+              ],
+              "mode": "simple",
+              "_key": "3ce9d376f21c478d99d53af9b50b0a5c"
+            }
+          ],
+          "isCollapsible": true,
+          "requestFeedback": true,
+          "applicability": {
+            "value": "",
+            "mode": "query"
+          }
+        }
+      },
+      "edges": [
+        {
+          "id": "8d768c289a4548cd9c3c086766ea466a",
+          "edgeType": "Edge",
+          "source": "2e745465a41747ee86eec981c996628f",
+          "target": "aceb3080da864bd3b274cda141280a95",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "080ed6eae52b4e4c944e2a335b44bbfe",
+          "edgeType": "Edge",
+          "source": "aceb3080da864bd3b274cda141280a95",
+          "target": "efdb59ea1d4743aba7cc335ce5f2476f",
+          "sourcePort": "",
+          "targetPort": ""
+        }
+      ]
+    }
+  },
+  "variables": {
+    "current-user": {
+      "category": "vaInputs",
+      "id": "current-user",
+      "label": "User",
+      "name": "user",
+      "table": "sys_user",
+      "varType": "reference"
+    }
+  }
+}</graph>
+        <name>_PRVW__7f39bc458e144497ad617352fa129e43</name>
+        <sys_class_name>sys_cb_design_topic</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 10:26:10</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>7bbd4153854d13107f446924ba92517c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FlowTopic</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_cb_design_topic_7bbd4153854d13107f446924ba92517c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 10:26:10</sys_updated_on>
+        <type>FlowTopic</type>
+    </sys_cb_design_topic>
+</record_update>

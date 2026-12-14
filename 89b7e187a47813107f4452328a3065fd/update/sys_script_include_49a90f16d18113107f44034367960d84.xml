@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDNotificationDispatchService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Controlled notification event dispatch</description>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDNotificationDispatchService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDNotificationDispatchService = Class.create();
+
+HRSDNotificationDispatchService.prototype = {
+
+    initialize: function() {
+
+        this.LOG =
+            "x_snc_onboard_x_hrsd_notification_log";
+
+        this.TASK =
+            "x_snc_onboard_x_onboarding_task";
+
+        this.JOINER =
+            "1e34791ee80913107f44a6d14960b7fa";
+
+        this.USER =
+            "c1970f12d18113107f44034367960df3";
+
+        this.notification =
+            new HRSDNotificationService();
+
+        this.recipient =
+            new HRSDRecipientService();
+    },
+
+    dispatchTest: function(taskId, date, applyChanges) {
+
+        var result = {
+
+            success: false,
+            dryRun: applyChanges !== true,
+            duplicate: false,
+            queueRequested: false,
+            notificationSent: false,
+            notificationKey: "",
+            logId: "",
+            eventName: "",
+            reason: ""
+        };
+
+        try {
+
+            // Validate task ownership.
+
+            var task = new GlideRecordSecure(
+                this.TASK
+            );
+
+            if (!taskId ||
+                !task.get(taskId) ||
+                task.getValue("joiner") !==
+                    this.JOINER) {
+
+                result.reason = "Unauthorized task";
+                return result;
+            }
+
+            // Validate synthetic recipient.
+
+            var recipient =
+                this.recipient.resolveTestRecipient(
+                    taskId
+                );
+
+            if (!recipient.success ||
+                recipient.recipientId !== this.USER ||
+                !recipient.recipient ||
+                recipient.recipient.email !==
+                    "hrsd.notification.test@example.invalid") {
+
+                result.reason = "Invalid test recipient";
+                return result;
+            }
+
+            // Evaluate notification eligibility.
+
+            var evaluation =
+                this.notification.evaluateTask({
+
+                    id: taskId,
+
+                    status: task.getValue("status"),
+
+                    dueDate: task.getValue("due_date"),
+
+                    recipient: recipient.recipient
+
+                }, date);
+
+            if (!evaluation.success ||
+                !evaluation.recipientValid ||
+                !evaluation.eventName ||
+                !evaluation.notificationKey) {
+
+                result.reason =
+                    "Notification not applicable";
+
+                return result;
+            }
+
+            result.eventName = evaluation.eventName;
+
+            // Separate dispatch keys from preview keys.
+
+            var key = "EVENT_TEST|" +
+                evaluation.notificationKey;
+
+            result.notificationKey = key;
+
+            if (!this._notificationsInactive()) {
+
+                result.reason =
+                    "Notification safety check failed";
+
+                return result;
+            }
+
+            var existing =
+                new HRSDNotificationLogService()
+                    .findNotification(key);
+
+            if (existing.exists) {
+
+                result.duplicate = true;
+                result.logId = existing.id;
+
+                result.success =
+                    existing.status === "queued";
+
+                result.reason = result.success
+                    ? "Duplicate event prevented"
+                    : "Existing reservation requires review";
+
+                return result;
+            }
+
+            if (applyChanges !== true) {
+
+                result.success = true;
+
+                result.reason =
+                    "Event dispatch preview successful";
+
+                return result;
+            }
+
+            // Reserve the unique dispatch key.
+
+            var log = new GlideRecordSecure(this.LOG);
+
+            log.initialize();
+
+            if (!log.canCreate()) {
+
+                result.reason = "Log creation denied";
+                return result;
+            }
+
+            var values = {
+
+                notification_key: key,
+
+                onboarding_task: taskId,
+
+                joiner: this.JOINER,
+
+                recipient: this.USER,
+
+                event_name: evaluation.eventName,
+
+                notification_date: date,
+
+                delivery_status: "pending",
+
+                reason: "Synthetic event dispatch test"
+            };
+
+            for (var field in values) {
+
+                if (!log.isValidField(field) ||
+                    !log.getElement(field).canWrite()) {
+
+                    result.reason =
+                        "Field access denied: " + field;
+
+                    return result;
+                }
+
+                log.setValue(field, values[field]);
+            }
+
+            var id = log.insert();
+
+            if (!id) {
+
+                result.reason =
+                    "Reservation failed or already exists";
+
+                return result;
+            }
+
+            result.logId = String(id);
+
+            // Recheck safety before requesting dispatch.
+
+            if (!this._notificationsInactive()) {
+
+                result.reason =
+                    "Dispatch stopped. Pending log requires review";
+
+                return result;
+            }
+
+            var saved = new GlideRecordSecure(this.LOG);
+
+            if (!saved.get(id) ||
+                !saved.canWrite() ||
+                !saved.getElement("delivery_status").canWrite()) {
+
+                result.reason =
+                    "Log update access denied";
+
+                return result;
+            }
+
+            // Request event queuing.
+            // No real recipient is used.
+
+            gs.eventQueue(
+
+                evaluation.eventName,
+
+                task,
+
+                this.USER,
+
+                key
+            );
+
+            result.queueRequested = true;
+
+            saved.setValue(
+                "delivery_status", "queued"
+            );
+
+            if (!saved.update() ||
+                !saved.get(id) ||
+                saved.getValue("delivery_status") !==
+                    "queued") {
+
+                result.reason =
+                    "Queue requested but log update failed";
+
+                return result;
+            }
+
+            result.success = true;
+
+            result.reason =
+                "Synthetic event queue requested";
+
+        } catch (e) {
+
+            result.reason = e.message;
+        }
+
+        return result;
+    },
+
+    _notificationsInactive: function() {
+
+        var names = [
+
+            "ONBOARD-X Task Reminder",
+
+            "ONBOARD-X Task Escalation"
+        ];
+
+        for (var i = 0; i < names.length; i++) {
+
+            var gr = new GlideRecordSecure(
+                "sysevent_email_action"
+            );
+
+            gr.addQuery("name", names[i]);
+            gr.query();
+
+            if (gr.getRowCount() !== 1 ||
+                !gr.next()) {
+
+                return false;
+            }
+
+            var active = gr.getValue("active");
+
+            if (active !== "0" &&
+                active !== "false") {
+
+                return false;
+            }
+        }
+
+        return true;
+    },
+
+    type: "HRSDNotificationDispatchService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 17:00:49</sys_created_on>
+        <sys_id>49a90f16d18113107f44034367960d84</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HRSDNotificationDispatchService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_49a90f16d18113107f44034367960d84</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:00:49</sys_updated_on>
+    </sys_script_include>
+</record_update>

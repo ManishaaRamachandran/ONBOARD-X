@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_onboard_x.HRSDTaskGenerationService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HRSDTaskGenerationService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HRSDTaskGenerationService = Class.create();
+
+HRSDTaskGenerationService.prototype = {
+
+    initialize: function() {
+
+        this.JOINER = "x_snc_onboard_x_joiner";
+
+        this.TASK = "x_snc_onboard_x_onboarding_task";
+
+        this.DEP = "x_snc_onboard_x_task_dependency";
+
+        this.workflow = new HRSDWorkflowService();
+    },
+
+    // Main persistent generation method
+
+    generate: function(joinerId, policy, applyChanges) {
+
+        var result = {
+
+            success: false,
+
+            dryRun: applyChanges !== true,
+
+            applicableTasks: 0,
+
+            existingTasks: 0,
+
+            tasksCreated: 0,
+
+            dependenciesExisting: 0,
+
+            dependenciesCreated: 0,
+
+            tasksPending: 0,
+
+            dependenciesPending: 0,
+
+            createdTaskIds: [],
+
+            createdDependencyIds: [],
+
+            warnings: [],
+
+            errors: []
+        };
+
+        try {
+
+            // 1. Verify permitted test employee
+
+            var joiner = new GlideRecordSecure(
+                this.JOINER
+            );
+
+            if (!joiner.get(joinerId)) {
+
+                throw new Error("Joiner not found");
+            }
+
+            var originalTest =
+
+                joinerId ===
+                    "f420b871d88113107f443c123ae5b065" &&
+
+                joiner.getValue("employee_name") ===
+                    "HRSD_WF_TEST_001" &&
+
+                joiner.getValue("personal_email") ===
+                    "hrsd.wf.test001@example.invalid";
+
+            var generationTest = (
+
+    (
+        joiner.getValue("employee_name") ===
+            "HRSD_GEN_TEST_001" &&
+
+        joiner.getValue("personal_email") ===
+            "hrsd.gen.test001@example.invalid"
+    ) ||
+
+    (
+        joiner.getValue("employee_name") ===
+            "HRSD_GEN_TEST_002" &&
+
+        joiner.getValue("personal_email") ===
+            "hrsd.gen.test002@example.invalid"
+    )
+
+) && !joiner.getValue("employee");
+
+            if (!originalTest && !generationTest) {
+
+                throw new Error(
+                    "Generation restricted to test employees"
+                );
+            }
+
+            // 2. Build conditional onboarding plan
+
+            var plan = this.workflow.buildOnboardingPlan(
+                joinerId, policy
+            );
+
+            if (!plan.success) {
+
+                throw new Error(
+                    "Planning failed: " +
+                    JSON.stringify(plan.errors)
+                );
+            }
+
+            result.applicableTasks =
+                plan.applicableTasks;
+
+            result.existingTasks =
+                plan.existingTasks.length;
+
+            result.tasksPending =
+                plan.tasksToCreate.length;
+
+            result.warnings = plan.warnings || [];
+
+            // 3. Retrieve existing task mappings
+
+            var config =
+                this.workflow.getDepartmentTasks(policy);
+
+            var taskMap = this._getTaskMap(
+                joinerId, config
+            );
+
+            var joiningDate =
+                joiner.getValue("joining_date");
+
+            // 4. Prepare missing task deadlines
+
+            var missingTasks = plan.tasksToCreate;
+
+            for (var i = 0; i < missingTasks.length; i++) {
+
+                var item = missingTasks[i];
+
+                // Provisional synthetic test deadline
+
+                if (!item.dueDate &&
+                    item.name === "Document Collection") {
+
+                    item.dueDate =
+                        this.workflow.calculateDueDate(
+                            joiningDate, 7
+                        );
+
+                    result.warnings.push(
+                        "Document Collection uses test J-7 deadline"
+                    );
+                }
+
+                if (!item.dueDate) {
+
+                    throw new Error(
+                        "Deadline policy missing: " +
+                        item.name
+                    );
+                }
+            }
+
+            // 5. Check existing dependency conflicts
+
+            var rules = plan.dependencyPlan;
+
+            for (var j = 0; j < rules.length; j++) {
+
+                var rule = rules[j];
+
+                var upstream = taskMap[rule[0]];
+
+                var downstream = taskMap[rule[1]];
+
+                if (upstream && downstream) {
+
+                    if (this._dependencyExists(
+                        upstream, downstream, rule[2]
+                    )) {
+
+                        result.dependenciesExisting++;
+
+                    } else {
+
+                        result.dependenciesPending++;
+                    }
+
+                } else {
+
+                    result.dependenciesPending++;
+                }
+            }
+
+            // Dry run stops before any database writes
+
+            if (applyChanges !== true) {
+
+                result.success = true;
+
+                return result;
+            }
+
+            // 6. Create missing onboarding tasks
+
+            for (var k = 0; k < missingTasks.length; k++) {
+
+                var taskItem = missingTasks[k];
+
+                // Recheck before inserting
+
+                taskMap = this._getTaskMap(
+                    joinerId, config
+                );
+
+                if (taskMap[taskItem.name]) {
+
+                    throw new Error(
+                        "Task appeared during generation: " +
+                        taskItem.name
+                    );
+                }
+
+                var task = new GlideRecordSecure(
+                    this.TASK
+                );
+
+                task.initialize();
+
+                this._setFields(task, {
+
+                    joiner: joinerId,
+
+                    task: taskItem.name,
+
+                    task_type: taskItem.taskType,
+
+                    priority: taskItem.priority,
+
+                    status: "not_started",
+
+                    completion: 0,
+
+                    due_date: taskItem.dueDate,
+
+                    owner_team: taskItem.department
+                });
+
+                var taskId = task.insert();
+
+                if (!taskId) {
+
+                    throw new Error(
+                        "Task creation failed: " +
+                        taskItem.name
+                    );
+                }
+
+                result.createdTaskIds.push(
+                    String(taskId)
+                );
+
+                result.tasksCreated++;
+
+                var saved = new GlideRecordSecure(
+                    this.TASK
+                );
+
+                if (!saved.get(taskId) ||
+
+                    saved.getValue("joiner") !==
+                        joinerId ||
+
+                    saved.getValue("task") !==
+                        taskItem.name ||
+
+                    saved.getValue("task_type") !==
+                        taskItem.taskType ||
+
+                    saved.getValue("due_date") !==
+                        taskItem.dueDate ||
+
+                    saved.getValue("status") !==
+                        "not_started" ||
+
+                    saved.getValue("owner_team") !==
+                        taskItem.department ||
+
+                    saved.getValue("completion") !==
+                        "0") {
+
+                    throw new Error(
+                        "Created task verification failed"
+                    );
+                }
+
+                gs.info(
+
+                    "[HRSD GENERATION] Created: " +
+
+                    taskItem.name
+                );
+            }
+
+            // 7. Refresh task mappings
+
+            taskMap = this._getTaskMap(
+                joinerId, config
+            );
+
+            // 8. Create missing dependencies
+
+            for (var n = 0; n < rules.length; n++) {
+
+                var dependency = rules[n];
+
+                var up = taskMap[dependency[0]];
+
+                var down = taskMap[dependency[1]];
+
+                if (!up || !down || up === down) {
+
+                    throw new Error(
+                        "Invalid dependency mapping"
+                    );
+                }
+
+                if (this._dependencyExists(
+                    up, down, dependency[2]
+                )) {
+
+                    continue;
+                }
+
+                var dep = new GlideRecordSecure(
+                    this.DEP
+                );
+
+                dep.initialize();
+
+                this._setFields(dep, {
+
+                    upstream_task: up,
+
+                    downstream_task: down,
+
+                    dependency_type: dependency[2],
+
+                    active: true
+                });
+
+                var depId = dep.insert();
+
+                if (!depId) {
+
+                    throw new Error(
+                        "Dependency creation failed"
+                    );
+                }
+
+                result.createdDependencyIds.push(
+                    String(depId)
+                );
+
+                result.dependenciesCreated++;
+
+                if (!this._dependencyExists(
+                    up, down, dependency[2]
+                )) {
+
+                    throw new Error(
+                        "Dependency verification failed"
+                    );
+                }
+
+                gs.info(
+
+                    "[HRSD GENERATION] Dependency: " +
+
+                    dependency[0] + " -> " +
+
+                    dependency[1]
+                );
+            }
+
+            // 9. Verify final generation plan
+
+            var finalPlan =
+                this.workflow.buildOnboardingPlan(
+                    joinerId, policy
+                );
+
+            if (!finalPlan.success ||
+
+                finalPlan.tasksToCreate.length !== 0 ||
+
+                finalPlan.duplicateTasks.length !== 0) {
+
+                throw new Error(
+                    "Final generation verification failed"
+                );
+            }
+
+            result.tasksPending = 0;
+
+            result.dependenciesPending = 0;
+
+            result.success = true;
+
+        } catch (e) {
+
+            result.errors.push(e.message);
+
+            gs.error(
+                "[HRSD GENERATION] " + e.message
+            );
+
+            if (result.tasksCreated > 0 ||
+                result.dependenciesCreated > 0) {
+
+                result.warnings.push(
+                    "Partial generation occurred. " +
+                    "Review created record IDs before retrying."
+                );
+            }
+        }
+
+        return result;
+    },
+
+    // Retrieve tasks using names and aliases
+
+    _getTaskMap: function(joinerId, config) {
+
+        var existing = Object.create(null);
+
+        var map = Object.create(null);
+
+        var gr = new GlideRecordSecure(this.TASK);
+
+        gr.addQuery("joiner", joinerId);
+
+        gr.query();
+
+        while (gr.next()) {
+
+            var key = this._normalize(
+                gr.getValue("task")
+            );
+
+            if (!existing[key]) {
+
+                existing[key] = [];
+            }
+
+            existing[key].push({
+
+                id: gr.getUniqueValue(),
+
+                type: gr.getValue("task_type")
+            });
+        }
+
+        for (var i = 0; i < config.length; i++) {
+
+            var item = config[i];
+
+            var names = [item.name];
+
+            if (item.aliases) {
+
+                names = names.concat(item.aliases);
+            }
+
+            var matches = [];
+
+            for (var j = 0; j < names.length; j++) {
+
+                var normalized =
+                    this._normalize(names[j]);
+
+                if (existing[normalized]) {
+
+                    matches = matches.concat(
+                        existing[normalized]
+                    );
+                }
+            }
+
+            if (matches.length > 1) {
+
+                throw new Error(
+                    "Duplicate task: " + item.name
+                );
+            }
+
+            if (matches.length === 1) {
+
+                if (this._normalize(matches[0].type) !==
+                    item.type) {
+
+                    throw new Error(
+                        "Task type conflict: " + item.name
+                    );
+                }
+
+                map[item.name] = matches[0].id;
+            }
+        }
+
+        return map;
+    },
+
+    // Verify dependency existence and consistency
+
+    _dependencyExists: function(up, down, type) {
+
+        var gr = new GlideRecordSecure(this.DEP);
+
+        gr.addQuery("upstream_task", up);
+
+        gr.addQuery("downstream_task", down);
+
+        gr.query();
+
+        var count = 0;
+
+        var correct = false;
+
+        while (gr.next()) {
+
+            count++;
+
+            var active = gr.getValue("active");
+
+            correct =
+
+                gr.getValue("dependency_type") === type &&
+
+                (active === "1" || active === "true");
+        }
+
+        if (count === 0) {
+
+            return false;
+        }
+
+        if (count !== 1 || !correct) {
+
+            throw new Error(
+                "Duplicate or conflicting dependency"
+            );
+        }
+
+        return true;
+    },
+
+    // Secure field assignment
+
+    _setFields: function(gr, values) {
+
+        if (!gr.canCreate()) {
+
+            throw new Error("Record creation denied");
+        }
+
+        for (var field in values) {
+
+            if (!values.hasOwnProperty(field)) {
+
+                continue;
+            }
+
+            if (!gr.isValidField(field) ||
+
+                !gr.getElement(field).canWrite()) {
+
+                throw new Error(
+                    "Field access denied: " + field
+                );
+            }
+
+            gr.setValue(field, values[field]);
+        }
+    },
+
+    _normalize: function(value) {
+
+        return String(value || "")
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, "_");
+    },
+
+    type: "HRSDTaskGenerationService"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 09:23:47</sys_created_on>
+        <sys_id>e992699ee8c113107f44a6d14960b749</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>HRSDTaskGenerationService</sys_name>
+        <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
+        <sys_update_name>sys_script_include_e992699ee8c113107f44a6d14960b749</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 10:40:08</sys_updated_on>
+    </sys_script_include>
+</record_update>

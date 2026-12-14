@@ -6,7 +6,7 @@
         <action_insert>true</action_insert>
         <action_query>false</action_query>
         <action_update>true</action_update>
-        <active>false</active>
+        <active>true</active>
         <add_message>false</add_message>
         <advanced>true</advanced>
         <change_fields>false</change_fields>
@@ -27,14 +27,146 @@
         <rest_service_text/>
         <rest_variables/>
         <role_conditions/>
-        <script><![CDATA[
-(function executeRule(current, previous) {
+        <script><![CDATA[(function executeRule(current, previous) {
+
+    var TEST_JOINER =
+        "619cd06b2db453107f44796e7702be27";
+
+    var table = current.getTableName();
+
+    var operation = current.operation();
+
+    var joinerIds = [];
+
+    var trigger = "";
+
+    var relevantFields = [];
 
     try {
 
-        var joinerIds = [];
+        // 1. Identify the trigger table.
 
-        // Retrieve Joiner from onboarding task.
+        if (table === "x_snc_onboard_x_asset") {
+
+            trigger = "Asset";
+
+            relevantFields = [
+                "asset_type",
+                "status",
+                "asset_tag",
+                "assigned_date",
+                "last_updated_on",
+                "joiner"
+            ];
+
+        } else if (
+            table ===
+            "x_snc_onboard_x_verification_document"
+        ) {
+
+            trigger = "Document";
+
+            relevantFields = [
+                "verification_status",
+                "verified_on",
+                "verified_by",
+                "mandatory",
+                "active",
+                "document_type",
+                "due_date",
+                "submitted_on",
+                "joiner"
+            ];
+
+        } else if (
+            table ===
+            "x_snc_onboard_x_task_dependency"
+        ) {
+
+            trigger = "Dependency";
+
+            relevantFields = [
+                "upstream_task",
+                "downstream_task",
+                "dependency_type",
+                "active"
+            ];
+
+        } else {
+
+            gs.warn(
+                "[ONBOARD-X] Unsupported trigger table"
+            );
+
+            return;
+        }
+
+        // 2. Validate relevant fields.
+
+        for (
+            var f = 0;
+            f < relevantFields.length;
+            f++
+        ) {
+
+            if (
+                !current.isValidField(
+                    relevantFields[f]
+                )
+            ) {
+
+                gs.warn(
+                    "[ONBOARD-X] " + trigger +
+                    " missing field: " +
+                    relevantFields[f]
+                );
+
+                return;
+            }
+        }
+
+        // 3. Ignore unrelated updates.
+
+        if (operation === "update") {
+
+            var relevantChange = false;
+
+            for (
+                var c = 0;
+                c < relevantFields.length;
+                c++
+            ) {
+
+                if (
+                    current.getElement(
+                        relevantFields[c]
+                    ).changes()
+                ) {
+
+                    relevantChange = true;
+                    break;
+                }
+            }
+
+            if (!relevantChange) {
+                return;
+            }
+        }
+
+        // 4. Collect affected test Joiner.
+
+        function addJoiner(id) {
+
+            if (
+                String(id || "") === TEST_JOINER &&
+                joinerIds.indexOf(TEST_JOINER) === -1
+            ) {
+
+                joinerIds.push(TEST_JOINER);
+            }
+        }
+
+        // Resolve Joiner from dependency task.
 
         function addJoinerFromTask(taskId) {
 
@@ -46,114 +178,339 @@
                 "x_snc_onboard_x_onboarding_task"
             );
 
-            if (task.get(taskId)) {
-
-                var joinerId =
-                    task.getValue("joiner");
-
-                if (joinerId &&
-                    joinerIds.indexOf(joinerId) === -1) {
-
-                    joinerIds.push(joinerId);
-                }
-
-            } else {
+            if (!task.get(taskId)) {
 
                 gs.warn(
                     "[ONBOARD-X] Dependency task not accessible"
                 );
-            }
-        }
-
-        // Skip unrelated updates.
-
-        if (current.operation() === "update") {
-
-            if (!current.upstream_task.changes() &&
-                !current.downstream_task.changes() &&
-                !current.dependency_type.changes() &&
-                !current.active.changes()) {
 
                 return;
             }
-        }
 
-        // Retrieve current affected Joiners.
+            if (
+                !task.getElement("joiner").canRead()
+            ) {
 
-        addJoinerFromTask(
-            current.getValue("upstream_task")
-        );
+                gs.warn(
+                    "[ONBOARD-X] Dependency Joiner access denied"
+                );
 
-        addJoinerFromTask(
-            current.getValue("downstream_task")
-        );
+                return;
+            }
 
-        // Retrieve previously affected Joiners.
-
-        if (current.operation() === "update" &&
-            previous) {
-
-            addJoinerFromTask(
-                previous.getValue("upstream_task")
-            );
-
-            addJoinerFromTask(
-                previous.getValue("downstream_task")
+            addJoiner(
+                task.getValue("joiner")
             );
         }
 
-        // Initialize integration service.
+        // 5. Resolve affected records.
+
+        if (trigger === "Dependency") {
+
+            addJoinerFromTask(
+                current.getValue("upstream_task")
+            );
+
+            addJoinerFromTask(
+                current.getValue("downstream_task")
+            );
+
+            if (
+                operation === "update" &&
+                previous
+            ) {
+
+                addJoinerFromTask(
+                    previous.getValue("upstream_task")
+                );
+
+                addJoinerFromTask(
+                    previous.getValue("downstream_task")
+                );
+            }
+
+        } else {
+
+            addJoiner(
+                current.getValue("joiner")
+            );
+
+            if (
+                operation === "update" &&
+                previous
+            ) {
+
+                addJoiner(
+                    previous.getValue("joiner")
+                );
+            }
+        }
+
+        // Ignore other employees during testing.
+
+        if (joinerIds.length === 0) {
+            return;
+        }
+
+        gs.info(
+            "[ONBOARD-X] " +
+            trigger +
+            " trigger started"
+        );
+
+        // 6. Initialize integration service.
 
         var service =
             new ReadinessIntegrationService();
 
-        for (var i = 0; i < joinerIds.length; i++) {
+        var allowedStates = [
+            "not_evaluated",
+            "on_track",
+            "at_risk",
+            "blocked",
+            "delayed",
+            "needs_revalidation",
+            "awaiting_hr_approval"
+        ];
 
-            // Trusted policy mapping pending.
+        // 7. Process affected Joiners.
 
-            var policy = {
-                workMode: null,
-                statutoryRequired: null,
-                offerAccepted: null,
-                requiredDocumentTypes: [],
-                slaBreached: null
-            };
+        for (
+            var i = 0;
+            i < joinerIds.length;
+            i++
+        ) {
 
-            var result = service.evaluateJoiner(
-                joinerIds[i],
-                policy
+            var joinerId = joinerIds[i];
+
+            var joinerGR = new GlideRecordSecure(
+                "x_snc_onboard_x_joiner"
             );
 
-            if (!result.success ||
-                result.integrationComplete !== true) {
+            if (!joinerGR.get(joinerId)) {
 
                 gs.warn(
-                    "[ONBOARD-X] Dependency evaluation incomplete"
+                    "[ONBOARD-X] " + trigger +
+                    " | Joiner not accessible"
                 );
 
                 continue;
             }
 
-            // Readiness database updates will
-            // be connected after final integration.
+            // Validate field permissions.
+
+            if (
+                !joinerGR.canWrite() ||
+                !joinerGR.getElement(
+                    "readiness_score"
+                ).canRead() ||
+                !joinerGR.getElement(
+                    "readiness_state"
+                ).canRead() ||
+                !joinerGR.getElement(
+                    "readiness_score"
+                ).canWrite() ||
+                !joinerGR.getElement(
+                    "readiness_state"
+                ).canWrite()
+            ) {
+
+                gs.warn(
+                    "[ONBOARD-X] " + trigger +
+                    " | Joiner access denied"
+                );
+
+                continue;
+            }
+
+            // 8. Evaluate current database records.
+
+            var result =
+                service.evaluateJoiner(joinerId);
+
+            var score = "";
+
+            var state = "not_evaluated";
+
+            var evaluationValid = false;
+
+            if (
+                result &&
+                result.success === true
+            ) {
+
+                var calculatedScore =
+                    result.readinessScore;
+
+                var calculatedState = String(
+                    result.state || ""
+                );
+
+                if (
+                    typeof calculatedScore === "number" &&
+                    isFinite(calculatedScore) &&
+                    calculatedScore >= 0 &&
+                    calculatedScore <= 100 &&
+                    Math.floor(calculatedScore) ===
+                        calculatedScore &&
+                    allowedStates.indexOf(
+                        calculatedState
+                    ) !== -1
+                ) {
+
+                    score = calculatedScore;
+
+                    state = calculatedState;
+
+                    evaluationValid = true;
+                }
+            }
+
+            // 9. Handle evaluation failure safely.
+
+            if (!evaluationValid) {
+
+                gs.warn(
+                    "[ONBOARD-X] " + trigger +
+                    " evaluation failed"
+                );
+
+                // Invalidate old readiness results.
+
+                score = "";
+                state = "not_evaluated";
+            }
+
+            // 10. Compare existing values.
+
+            var oldScore = String(
+                joinerGR.getValue(
+                    "readiness_score"
+                ) || ""
+            );
+
+            var oldState = String(
+                joinerGR.getValue(
+                    "readiness_state"
+                ) || ""
+            );
+
+            if (
+                oldScore === String(score) &&
+                oldState === state
+            ) {
+
+                gs.info(
+                    "[ONBOARD-X] " + trigger +
+                    " change evaluated" +
+                    " | Readiness unchanged" +
+                    " | Score: " + score +
+                    " | State: " + state
+                );
+
+                continue;
+            }
+
+            // 11. Persist calculated readiness.
+
+            joinerGR.setValue(
+                "readiness_score",
+                score
+            );
+
+            joinerGR.setValue(
+                "readiness_state",
+                state
+            );
+
+            var updatedId = joinerGR.update();
+
+            if (!updatedId) {
+
+                gs.warn(
+                    "[ONBOARD-X] " + trigger +
+                    " | Joiner update failed"
+                );
+
+                continue;
+            }
+
+            // 12. Verify stored results.
+
+            var verifyGR = new GlideRecordSecure(
+                "x_snc_onboard_x_joiner"
+            );
+
+            if (
+                !verifyGR.get(joinerId) ||
+                !verifyGR.getElement(
+                    "readiness_score"
+                ).canRead() ||
+                !verifyGR.getElement(
+                    "readiness_state"
+                ).canRead()
+            ) {
+
+                gs.warn(
+                    "[ONBOARD-X] " + trigger +
+                    " | Update verification failed"
+                );
+
+                continue;
+            }
+
+            var savedScore = String(
+                verifyGR.getValue(
+                    "readiness_score"
+                ) || ""
+            );
+
+            var savedState = String(
+                verifyGR.getValue(
+                    "readiness_state"
+                ) || ""
+            );
+
+            if (
+                savedScore !== String(score) ||
+                savedState !== state
+            ) {
+
+                gs.warn(
+                    "[ONBOARD-X] " + trigger +
+                    " | Stored result differs" +
+                    " | Score: " + savedScore +
+                    " | State: " + savedState
+                );
+
+                continue;
+            }
+
+            gs.info(
+                "[ONBOARD-X] " + trigger +
+                " change recalculated" +
+                " | Score: " + savedScore +
+                " | State: " + savedState
+            );
         }
 
     } catch (e) {
 
         gs.error(
-            "[ONBOARD-X] Dependency change trigger failed"
+            "[ONBOARD-X] " + trigger +
+            " change trigger failed: " +
+            String(e.message || e)
         );
     }
 
-})(current, previous);
-]]></script>
+})(current, previous);]]></script>
         <sys_class_name>sys_script</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 06:04:47</sys_created_on>
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>530863672cb413107f448119a4a4849c</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>ONBOARD-X Dependency Change Trigger</sys_name>
         <sys_overrides/>
         <sys_package display_value="ONBOARD-X" source="x_snc_onboard_x">89b7e187a47813107f4452328a3065fd</sys_package>
@@ -161,7 +518,7 @@
         <sys_scope display_value="ONBOARD-X">89b7e187a47813107f4452328a3065fd</sys_scope>
         <sys_update_name>sys_script_530863672cb413107f448119a4a4849c</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 06:04:47</sys_updated_on>
+        <sys_updated_on>2026-12-12 18:11:30</sys_updated_on>
         <template/>
         <when>after</when>
     </sys_script>
